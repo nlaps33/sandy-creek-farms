@@ -1,0 +1,1050 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sandy Creek Farms Assessment</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<style>
+/* Layout: single measured column of instrument panels, banded by decision gate. Committed dark — a data-room reading surface. */
+:root{
+  --bg:#070b11; --surface:#0d141d; --raise:#131d28; --line:rgba(255,255,255,.085);
+  --ink:#e8eef4; --dim:#93a3b3; --dim2:#677787;
+  --accent:#d98f3d; --blue:#5b9bdd; --green:#5cae87; --amber:#e8c34a; --red:#e2705f;
+  --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+
+/* masthead */
+header{border-bottom:1px solid var(--line);background:linear-gradient(170deg,#0c1724 0%,var(--bg) 70%)}
+header .wrap{padding-block:34px 40px;display:flex;flex-direction:column;gap:26px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.12em}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--dim2)}
+h1{font-size:clamp(30px,5.2vw,50px);font-weight:700;line-height:1.08}
+.sub{color:var(--dim);font-size:clamp(15px,2vw,18px);max-width:62ch}
+.verdictbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font-family:var(--mono);font-size:11px;letter-spacing:.07em;padding:6px 12px;border-radius:3px;border:1px solid var(--line);color:var(--dim)}
+.pill.cond{color:var(--amber);border-color:rgba(232,195,74,.42);background:rgba(232,195,74,.09)}
+.pill.ok{color:var(--green);border-color:rgba(92,174,135,.42);background:rgba(92,174,135,.09)}
+
+/* generic section */
+section{border-bottom:1px solid var(--line)}
+section .wrap{padding-block:46px}
+.shead{display:flex;flex-direction:column;gap:9px;margin-bottom:26px}
+.shead h2{font-size:clamp(21px,3vw,27px);font-weight:600}
+.shead .lede{color:var(--dim);max-width:70ch}
+.lede b{color:var(--ink);font-weight:600}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:#0a121b}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(10,18,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:0;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim2);text-decoration:none;padding:13px 12px;white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.nav a:hover{color:var(--ink)}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+section{scroll-margin-top:60px}
+
+/* exec summary */
+.exec{background:linear-gradient(165deg,#10202f 0%,#0a121b 62%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.exec .wrap{padding-block:44px 50px}
+.exec h2{font-size:clamp(23px,3.6vw,34px);font-weight:700;line-height:1.18;max-width:21ch}
+.exec h2 em{font-style:normal;color:var(--amber)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.vs>div{background:var(--surface);padding:21px 20px;min-width:0;display:flex;flex-direction:column;gap:13px}
+.vs .who{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim2)}
+.vs .big{font-family:var(--display);font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.vs ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.vs li{font-size:13px;color:var(--dim);line-height:1.45;display:flex;gap:9px}
+.vs li i{flex:0 0 4px;height:4px;border-radius:50%;margin-top:8px;display:block}
+.vs .ci{border-top:2px solid var(--accent)}
+.gstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.gs{background:var(--surface);padding:15px 16px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.gs .st{align-self:flex-start}
+.gs .t{font-size:13.5px;font-weight:600;font-family:var(--display)}
+.gs .d{font-size:11.5px;color:var(--dim2);line-height:1.4}
+.act{display:flex;gap:16px;align-items:flex-start;padding:19px 21px;background:rgba(92,174,135,.08);border:1px solid rgba(92,174,135,.3)}
+.act .num{font-family:var(--display);font-size:30px;font-weight:700;color:var(--green);line-height:1}
+.act p{font-size:14px;line-height:1.55;color:#c6d3de}
+.act b{color:var(--ink)}
+
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--surface);padding:19px 20px;min-width:0}
+.kpi .n{font-family:var(--display);font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi .l{font-size:12.5px;color:var(--dim);margin-top:6px;line-height:1.4}
+
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.gate{background:var(--surface);padding:20px 19px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.gate .gn{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim2)}
+.gate h3{font-size:17px;font-weight:600}
+.gate .st{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 9px;border-radius:2px;align-self:flex-start;font-weight:600}
+.s-ok{background:rgba(92,174,135,.16);color:var(--green)}
+.s-cond{background:rgba(232,195,74,.14);color:var(--amber)}
+.s-blk{background:rgba(226,112,95,.15);color:var(--red)}
+.gate p{font-size:13px;color:var(--dim);line-height:1.5}
+
+/* 3d */
+.viewer{position:relative;border:1px solid var(--line);background:var(--surface);aspect-ratio:16/9;max-width:100%;overflow:hidden}
+@media(max-width:620px){.viewer{aspect-ratio:4/3}}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lab{position:absolute;transform:translate(-50%,-50%);font-family:var(--mono);font-size:11px;white-space:nowrap;pointer-events:none;padding:3px 7px;border-radius:2px;background:rgba(7,11,17,.82);border:1px solid var(--line);transition:opacity .2s}
+.vlegend{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;gap:4.5px;background:rgba(7,11,17,.88);border:1px solid var(--line);padding:10px 12px;font-size:11px;color:var(--dim)}
+.vlegend div{display:flex;align-items:center;gap:8px}
+.vlegend i{width:15px;height:8px;border-radius:2px;display:block;flex:0 0 15px}
+.vhint{position:absolute;right:14px;bottom:14px;font-family:var(--mono);font-size:10.5px;color:var(--dim2);background:rgba(7,11,17,.8);padding:5px 9px;border:1px solid var(--line)}
+
+/* phase toggle */
+.ptog{display:flex;gap:7px;flex-wrap:wrap}
+.ptog button{font-family:var(--mono);font-size:11px;letter-spacing:.07em;padding:7px 13px;border-radius:3px;border:1px solid var(--line);background:var(--surface);color:var(--dim);cursor:pointer;transition:all .18s}
+.ptog button:hover{color:var(--ink);border-color:rgba(255,255,255,.22)}
+.ptog button[aria-pressed="true"]{background:rgba(217,143,61,.14);border-color:rgba(217,143,61,.5);color:var(--accent)}
+.ptog button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);min-width:0;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:540px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim2);text-align:left;font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--raise);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--dim)}
+td b{font-weight:600}
+tr.tot td{background:rgba(92,174,135,.07);border-top:1px solid var(--line)}
+.tag{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:2px;font-weight:600;white-space:nowrap}
+.t-open{background:rgba(226,112,95,.15);color:var(--red)}
+.t-part{background:rgba(232,195,74,.14);color:var(--amber)}
+.t-done{background:rgba(92,174,135,.15);color:var(--green)}
+.t-na{background:rgba(91,155,221,.14);color:var(--blue)}
+
+/* bars */
+.rows{display:flex;flex-direction:column;gap:2px}
+.brow{display:grid;grid-template-columns:minmax(130px,196px) 1fr 78px;gap:14px;align-items:center;padding:7px 0}
+.brow .bl{font-size:13px;line-height:1.3;min-width:0}
+.brow .bl span{display:block;font-size:11px;color:var(--dim2);margin-top:2px}
+.track{position:relative;height:16px;min-width:0}
+.track .bg{position:absolute;inset:6px 0 auto;height:4px;background:rgba(255,255,255,.06);border-radius:2px}
+.track .fill{position:absolute;top:3px;height:10px;border-radius:2px}
+.track .vl,.track .vh{position:absolute;top:0;line-height:16px;font-family:var(--mono);font-size:10.5px;color:var(--dim2)}
+.brow .bv{font-family:var(--mono);font-size:12px;text-align:right;color:var(--dim)}
+.axis{display:grid;grid-template-columns:minmax(130px,196px) 1fr 78px;gap:14px;margin-top:6px}
+.ticks{position:relative;height:19px;border-top:1px solid var(--line)}
+.ticks span{position:absolute;top:4px;font-family:var(--mono);font-size:10px;color:var(--dim2);transform:translateX(-50%)}
+.ticks span:first-child{transform:translateX(0)}
+.ticks span:last-child{transform:translateX(-100%)}
+@media(max-width:620px){.brow,.axis{grid-template-columns:1fr;gap:5px}.brow .bv{text-align:left}.track{height:20px}
+.track .vl,.track .vh{display:none}.bv .rng{display:inline}}
+.bv .rng{display:none;color:var(--dim2)}
+
+/* split bar */
+.split{display:flex;height:26px;border-radius:3px;overflow:hidden;font-size:11.5px;font-weight:600}
+.split div{display:flex;align-items:center;padding-left:11px;color:#071019;min-width:0;overflow:hidden;white-space:nowrap}
+
+/* note */
+.note{display:flex;gap:13px;padding:16px 19px;border-left:3px solid var(--accent);background:rgba(217,143,61,.07);font-size:13.5px;line-height:1.55;color:#c6d3de}
+.note b{color:var(--ink)}
+.note.red{border-left-color:var(--red);background:rgba(226,112,95,.07)}
+.note.grn{border-left-color:var(--green);background:rgba(92,174,135,.07)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:20px}
+.cols>*{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);padding:19px;min-width:0}
+.card h3{font-size:15px;font-weight:600;margin-bottom:9px}
+.card p{font-size:13px;color:var(--dim);line-height:1.55}
+.stack{display:flex;flex-direction:column;gap:22px}
+.stack>*{min-width:0}
+
+footer{background:var(--surface)}
+footer .wrap{padding-block:34px 44px;display:flex;flex-direction:column;gap:14px}
+footer p{font-size:12.5px;color:var(--dim2);line-height:1.6;max-width:76ch}
+.srcline{display:flex;gap:7px;flex-wrap:wrap}
+.srcline span{font-family:var(--mono);font-size:10.5px;color:var(--dim2);border:1px solid var(--line);padding:3px 8px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand"><i></i>CORRIDOR INTELLIGENCE</div>
+      <div class="meta"><span>PROJECT SCF-0412</span><span>T4N&ndash;R5W &middot; GRADY COUNTY, OK</span><span>17 OCT 2026</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <p class="eyebrow">Constructibility assessment &middot; illustrative sample</p>
+      <h1>Sandy Creek Farms</h1>
+      <p class="sub">1,822.0 acres assessed. Constructible at 100&nbsp;MW Phase 1, conditioned on one unresolved fact that costs under $500 and three weeks to settle.</p>
+      <div class="verdictbar">
+        <span class="pill cond">ADVANCE &mdash; CONDITIONAL</span>
+        <span class="pill">100 MW PHASE 1</span>
+        <span class="pill">PUBLIC RECORDS ONLY</span>
+        <span class="pill ok">EVERY FIGURE SOURCED</span>
+        <span class="pill" style="color:var(--accent);border-color:rgba(217,143,61,.45);background:rgba(217,143,61,.09)">ILLUSTRATIVE SAMPLE</span>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">SUMMARY</a><a href="#gates">GATES</a><a href="#compare">COMPARE</a><a href="#build">THE BUILD</a><a href="#property">PROPERTY</a><a href="#power">POWER</a><a href="#water">WATER</a><a href="#permits">PERMITS</a><a href="#cost">COST</a><a href="#context">CLIMATE &amp; LABOR</a><a href="#schedule">SCHEDULE</a><a href="#risk">RISK</a><a href="#kill">KILL CRITERIA</a>
+  </div>
+</nav>
+
+<section class="exec" id="summary">
+  <div class="wrap stack" style="gap:28px">
+    <div class="stack" style="gap:12px">
+      <p class="eyebrow">Executive summary &middot; read this page only</p>
+      <h2>Constructible at 100&nbsp;MW. One <em>$500 question</em> stands between this site and a defensible power verdict.</h2>
+      <p class="lede" style="max-width:68ch">Sandy Creek Farms carries no disqualifying constraint. There is no zoning to clear, 1,063.6 acres sit outside both floodplain and wetland, ownership is effectively a single counterparty, and two gas mainlines cross on recorded easement. What is not established is which utility serves the premises &mdash; and that one fact governs every power conclusion beneath it.</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="n">1,063.6</div><div class="l">buildable acres, clear of floodplain and wetland</div></div>
+      <div class="kpi"><div class="n">$47.6M</div><div class="l">to pad-ready with utilities at the fence, 100 MW</div></div>
+      <div class="kpi"><div class="n" style="color:var(--amber)">$51.6M</div><div class="l">cost range still open before diligence</div></div>
+      <div class="kpi"><div class="n" style="color:var(--green)">$70&ndash;230k</div><div class="l">closes every unknown on the site, in about 90 days</div></div>
+    </div>
+
+    <div class="stack" style="gap:14px">
+      <p class="eyebrow">What this replaces</p>
+      <div class="vs">
+        <div>
+          <div class="who">CONVENTIONAL PRE-DEVELOPMENT DILIGENCE</div>
+          <div class="big" style="color:var(--dim)">6&ndash;18 months<br>$300k&ndash;$2M per site</div>
+          <ul>
+            <li><i style="background:var(--dim2)"></i>Five to seven consultants engaged separately</li>
+            <li><i style="background:var(--dim2)"></i>Outputs arrive in as many formats, on their own schedules</li>
+            <li><i style="background:var(--dim2)"></i>Most of the spend lands on sites that get killed</li>
+            <li><i style="background:var(--dim2)"></i>What kills them was usually knowable in week one</li>
+          </ul>
+        </div>
+        <div class="ci">
+          <div class="who" style="color:var(--accent)">CORRIDOR INTELLIGENCE</div>
+          <div class="big">Under three weeks<br>A fraction of one consultant</div>
+          <ul>
+            <li><i style="background:var(--accent)"></i>Assembled from a boundary file and a set of coordinates</li>
+            <li><i style="background:var(--accent)"></i>One instrument, one format, every site</li>
+            <li><i style="background:var(--accent)"></i>Public records of account, each figure traced to its source</li>
+            <li><i style="background:var(--accent)"></i>Open items priced and dated, so spend is sequenced not guessed</li>
+            <li><i style="background:var(--accent)"></i>Comparable across a pipeline, so twelve sites sort instead of stack</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack" style="gap:14px">
+      <p class="eyebrow">Gate status</p>
+      <div class="gstrip">
+        <div class="gs"><span class="st s-ok">01 &middot; PASS</span><div class="t">Worth the time</div><div class="d">Scale, control and infrastructure proximity all clear</div></div>
+        <div class="gs"><span class="st s-blk">02 &middot; ONE ITEM</span><div class="t">Power</div><div class="d">Serving utility unconfirmed &mdash; $0&ndash;500, 15 days</div></div>
+        <div class="gs"><span class="st s-cond">03 &middot; CONDITIONAL</span><div class="t">Build and cost</div><div class="d">No zoning to clear; water and discharge open</div></div>
+        <div class="gs"><span class="st s-blk">04 &middot; 3 ITEMS</span><div class="t">Close cleanly</div><div class="d">Minerals, leases and entity authority unsearched</div></div>
+      </div>
+    </div>
+
+    <div class="act">
+      <div class="num">1</div>
+      <p><b>One action, this week.</b> Confirm the serving utility with a certified service-territory map and a written service-availability response. It costs under $500, takes under three weeks, and until it lands every hour spent on the power thesis risks being addressed to the wrong utility. Closing it turns gate 2 green and makes an energization date assertable for the first time.</p>
+    </div>
+
+    <p class="lede" style="font-size:13px;color:var(--dim2);max-width:76ch">Everything below is the evidence behind this page. A reader who stops here has the verdict, the number, the exposure and the next step.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <div class="kpis">
+      <div class="kpi"><div class="n">1,822.0</div><div class="l">assessed acres across 17 contiguous accounts</div></div>
+      <div class="kpi"><div class="n">1,063.6</div><div class="l">acres clear of both floodplain and wetland</div></div>
+      <div class="kpi"><div class="n">$47.6M</div><div class="l">midpoint cost to pad-ready, utilities at the fence</div></div>
+      <div class="kpi"><div class="n" style="color:var(--green)">$70&ndash;230k</div><div class="l">to close every open item on the site</div></div>
+    </div>
+    <div class="note"><div><b>What this document does not claim.</b> No available megawatts, no energization date, no water flow figure. Capacity is a System Impact Study output, a date follows a load letter, and flow follows a permit. None of those three exists yet, and a package that asserts them anyway is the failure this assessment is built to avoid.</div></div>
+  </div>
+</section>
+
+<section id="gates">
+  <div class="wrap">
+    <div class="shead">
+      <p class="eyebrow">The decision path</p>
+      <h2>Four gates, run in order</h2>
+      <p class="lede">A site failing gate 1 is dropped before further spend. <b>Proximity to data center infrastructure without a real power path is a disqualifier, not a discount</b> &mdash; which is why gate 2's single open item is sequenced ahead of everything else.</p>
+    </div>
+    <div class="gates">
+      <div class="gate">
+        <div class="gn">GATE 01</div><h3>Worth the team's time</h3>
+        <span class="st s-ok">PASS</span>
+        <p>1,822.0 contiguous acres, 65.7% open ground, effectively one counterparty, 138&nbsp;kV at 2.2&nbsp;mi and two gas mainlines on recorded easement.</p>
+      </div>
+      <div class="gate">
+        <div class="gn">GATE 02</div><h3>Power, scale, timing</h3>
+        <span class="st s-blk">ONE OPEN ITEM</span>
+        <p>Five 138&nbsp;kV nodes mapped and $43.9M of corridor investment underway. The serving utility is unconfirmed, and it governs every power conclusion below it.</p>
+      </div>
+      <div class="gate">
+        <div class="gn">GATE 03</div><h3>Build, permit, cost</h3>
+        <span class="st s-cond">CONDITIONAL</span>
+        <p>No zoning to clear and ample buildable ground. Water carries a tenfold discrepancy, discharge is unexamined, and pipeline density governs where pads can sit.</p>
+      </div>
+      <div class="gate">
+        <div class="gn">GATE 04</div><h3>Close cleanly</h3>
+        <span class="st s-blk">3 UNEXAMINED</span>
+        <p>Minerals, agricultural leases and entity authority have not been searched. Each is ordinary, inexpensive, and run first by a developer's counsel.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Site model</p>
+      <h2>Where the constraints actually sit</h2>
+      <p class="lede">Massing study at Phase 1. Pad candidates are ranked from assessor land classification; the Zone&nbsp;A corridor and pipeline crossings are placed from mapped record. <b>Drag to orbit.</b></p>
+    </div>
+    <div class="viewer">
+      <canvas id="scene"></canvas>
+      <div class="vhint">DRAG TO ORBIT</div>
+      <div class="vlegend">
+        <div><i style="background:#3f6f9e"></i>Pad candidate</div>
+        <div><i style="background:#d98f3d"></i>Substation envelope</div>
+        <div><i style="background:#e8c34a"></i>Zone A &mdash; creek corridor</div>
+        <div><i style="background:#e2705f"></i>Pipeline on easement</div>
+      </div>
+    </div>
+    <div class="note"><div><b>Pad placement is provisional and pipeline-governed.</b> Twelve pipeline assets cross or lie near the property, two on direct easement at an offset of zero, with the closest approach to a proposed pad reported at roughly 100 feet. PHMSA class-location setbacks tighten as occupied structures are added nearby, so the final layout follows a measured easement schedule, not a count.</div></div>
+  </div>
+</section>
+
+
+
+<section id="compare">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Why the format matters</p>
+      <h2>The same nine measures turn a stack of reports into a sorted list</h2>
+      <p class="lede">Twelve sites arriving in twelve formats have to be read. The same instrument applied to each lets a committee rank them on one page. Comparators B and C are illustrative.</p>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Measure</th><th>Sandy Creek Farms</th><th>Comparator B</th><th>Comparator C</th></tr></thead>
+      <tbody>
+        <tr><td>Contiguous acres</td><td class="n" style="text-align:left;color:var(--ink)">1,822</td><td class="n" style="text-align:left">640</td><td class="n" style="text-align:left">2,400</td></tr>
+        <tr><td>Clear of flood and wetland</td><td class="n" style="text-align:left;color:var(--ink)">1,063.6 &middot; 58%</td><td class="n" style="text-align:left">470 &middot; 73%</td><td class="n" style="text-align:left">1,180 &middot; 49%</td></tr>
+        <tr><td>Nearest node</td><td class="n" style="text-align:left;color:var(--ink)">138 kV &middot; 2.2 mi</td><td class="n" style="text-align:left">345 kV &middot; 7.8 mi</td><td class="n" style="text-align:left">138 kV &middot; 0.6 mi</td></tr>
+        <tr><td>Serving utility</td><td><span class="tag t-part">unconfirmed</span></td><td><span class="tag t-done">confirmed IOU</span></td><td><span class="tag t-done">confirmed co-op</span></td></tr>
+        <tr><td>Water</td><td><span class="tag t-part">unverified</span></td><td><span class="tag t-done">2.1 MGD permitted</span></td><td><span class="tag t-open">permit denied</span></td></tr>
+        <tr><td>Entitlement path</td><td><span class="tag t-done">none required</span></td><td><span class="tag t-part">rezoning, 12&ndash;18 mo</span></td><td><span class="tag t-open">moratorium in effect</span></td></tr>
+        <tr><td>Site cost per MW</td><td class="n" style="text-align:left;color:var(--ink)">$476k</td><td class="n" style="text-align:left">$390k</td><td class="n" style="text-align:left">$610k</td></tr>
+        <tr class="tot"><td><b>Verdict</b></td><td><span class="tag t-part">ADVANCE &mdash; CONDITIONAL</span></td><td><span class="tag t-done">ADVANCE</span></td><td><span class="tag t-open">KILL</span></td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><div><b>Comparator C would read as the strongest site on a cover page.</b> It has the most acreage and the closest interconnection. It fails anyway, on a denied water permit and a municipal moratorium &mdash; two facts that sit outside the measures most site summaries lead with. Sorting only works when every site is measured the same way, including on the things that kill them.</div></div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">The build</p>
+      <h2>What 100 megawatts actually looks like on the ground</h2>
+      <p class="lede">A Phase 1 campus occupies roughly <b>150 fenced acres</b> on Sections 09 and 02, north of the Sandy Creek corridor on open cropland. Dimensions follow current hyperscale practice; placement follows the constraints established above.</p>
+    </div>
+
+    <div class="ptog" role="group" aria-label="Development phase">
+      <button type="button" data-ph="1" aria-pressed="true">PHASE 1 &middot; 100 MW</button>
+      <button type="button" data-ph="2" aria-pressed="false">PHASE 2 &middot; 250 MW</button>
+      <button type="button" data-ph="3" aria-pressed="false">ULTIMATE &middot; 1 GW+</button>
+    </div>
+
+    <div class="viewer">
+      <canvas id="campus"></canvas>
+      <div class="vhint">DRAG TO ORBIT</div>
+      <div class="vlegend">
+        <div><i style="background:#5b9bdd"></i>Data hall &middot; 25 MW</div>
+        <div><i style="background:#7ea8c4"></i>Cooling plant</div>
+        <div><i style="background:#d98f3d"></i>Substation &amp; switchyard</div>
+        <div><i style="background:#c2705a"></i>Generator yard</div>
+        <div><i style="background:#5cae87"></i>Water storage &amp; detention</div>
+        <div><i style="background:#2f6f8f"></i>Existing retention pond</div>
+        <div><i style="background:#6fb5d6"></i>Closed-loop supply &amp; return</div>
+        <div><i style="background:#e2705f"></i>Easement &amp; setback envelope</div>
+        <div><i style="background:#8d99a6"></i>Admin, security, meet-me</div>
+      </div>
+    </div>
+
+    <div class="cols">
+      <div class="tw"><table>
+        <thead><tr><th>Phase 1 land allocation</th><th class="n">Acres</th><th>Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Data halls &mdash; four PODs at 25 MW</td><td class="n">16.1</td><td style="color:var(--dim)">~175,000 sf each, 7,000 sf per MW</td></tr>
+          <tr><td>Hall spacing, service roads, loading</td><td class="n">22.0</td><td style="color:var(--dim)">160 ft between PODs</td></tr>
+          <tr><td>Generator yard and fuel vaults</td><td class="n">10.5</td><td style="color:var(--dim)">44 units at 2.5 MW, 24-hour sub-base</td></tr>
+          <tr><td>Stormwater detention</td><td class="n">12.0</td><td style="color:var(--dim)">Sized for Zone A proximity</td></tr>
+          <tr><td>Chiller plant and cooling towers</td><td class="n">9.0</td><td style="color:var(--dim)">Closed-loop crossflow, dedicated field</td></tr>
+          <tr><td>Substation and switchyard</td><td class="n">7.0</td><td style="color:var(--dim)">138 kV to 13.8 kV</td></tr>
+          <tr><td>Water storage and treatment</td><td class="n">4.0</td><td style="color:var(--dim)">Design depends on verified flow</td></tr>
+          <tr><td>Admin, security, parking, meet-me</td><td class="n">4.5</td><td style="color:var(--dim)">Two mirrored meet-me rooms</td></tr>
+          <tr><td>Construction laydown</td><td class="n">15.0</td><td style="color:var(--dim)">Reverts after commissioning</td></tr>
+          <tr><td>Perimeter setback and buffer</td><td class="n">50.4</td><td style="color:var(--dim)">PHMSA, acoustic and visual</td></tr>
+          <tr class="tot"><td><b>Phase 1 fenced campus</b></td><td class="n"><b>150.5</b></td><td style="color:var(--dim)">8.3% of the tract</td></tr>
+          <tr><td>Existing retention pond, off-campus</td><td class="n">20.0</td><td style="color:var(--dim)">Under construction; feeds the closed loop</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tw"><table>
+        <thead><tr><th>Phasing</th><th class="n">Halls</th><th class="n">Added ac</th><th class="n">Cumulative</th></tr></thead>
+        <tbody>
+          <tr><td>Phase 1 &mdash; 100 MW</td><td class="n">4</td><td class="n">150.5</td><td class="n">150.5</td></tr>
+          <tr><td>Phase 2 &mdash; 250 MW</td><td class="n">+6</td><td class="n">195</td><td class="n">345</td></tr>
+          <tr><td>Phase 3 &mdash; 500 MW</td><td class="n">+10</td><td class="n">310</td><td class="n">655</td></tr>
+          <tr><td>Ultimate &mdash; 1 GW+</td><td class="n">~40</td><td class="n">~495</td><td class="n">~1,150</td></tr>
+          <tr class="tot"><td><b>Remaining at ultimate</b></td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n"><b>~670 ac</b></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note"><div><b>The tract supports full buildout with the creek corridor left intact.</b> Ultimate development of roughly 1,150 acres leaves about 670 acres &mdash; close to the 700.8 acres of Zone&nbsp;A along Sandy Creek, which is the ground that should not carry data halls in any case. The phasing and the floodplain align, which is unusual and is worth stating plainly to a developer.</div></div>
+
+    <div class="stack" style="gap:14px">
+      <p class="eyebrow">Major equipment at 100 MW</p>
+      <div class="tw"><table>
+        <thead><tr><th>System</th><th>Configuration</th><th class="n">Procurement lead</th></tr></thead>
+        <tbody>
+          <tr><td>Substation transformers</td><td>6 &times; 45 MVA, 138 kV to 13.8 kV, oil-cooled outdoor</td><td class="n" style="color:var(--red)">18&ndash;22 months</td></tr>
+          <tr><td>MV switchgear</td><td>13.8 kV metal-clad vacuum breaker lineups, multi-source transfer</td><td class="n">12&ndash;18 months</td></tr>
+          <tr><td>Standby generation</td><td>44 &times; 2.5 MW continuous-rated, 24-hour sub-base vaults</td><td class="n">12&ndash;16 months</td></tr>
+          <tr><td>UPS</td><td>100 &times; 1,000 kW static, lithium-ion strings</td><td class="n">10&ndash;14 months</td></tr>
+          <tr><td>Chiller plant</td><td>11 &times; 1,200-ton centrifugal, low-GWP refrigerant</td><td class="n">10&ndash;14 months</td></tr>
+          <tr><td>Cooling towers</td><td>Evaporative closed-loop crossflow, dedicated utility field</td><td class="n">8&ndash;12 months</td></tr>
+          <tr><td>Telecom path banks</td><td>4 &times; concrete-encased 4-inch duct banks, boundary to core</td><td class="n">site works</td></tr>
+          <tr><td>Structural slab</td><td>7-inch reinforced slab-on-grade, 250 lb/sf load density</td><td class="n">site works</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="note red"><div><b>Transformers must be ordered before the interconnection study concludes.</b> An 18-to-22-month transformer lead against a 12-to-24-month SPP study means a developer either places a multi-million-dollar order against an unconfirmed point of interconnection, or accepts that energization slips by the difference. That tension is the single most consequential scheduling fact on any site of this scale &mdash; and it is why confirming the serving utility in week one is worth more than its $500 suggests.</div></div>
+
+    <div class="note grn"><div><b>A closed-loop design makes the water discrepancy far less likely to be disqualifying.</b> Open evaporative cooling at 100 MW consumes roughly 1.1&ndash;2.2 MGD, which the low water figure would not support. An evaporative closed-loop system of the kind shown here cuts make-up water by most of an order of magnitude, to roughly 0.1&ndash;0.4 MGD. Even the <em>low</em> figure in circulation &mdash; 350&ndash;500 GPM, or 0.50&ndash;0.72 MGD &mdash; covers that with margin, and the 20-acre retention pond's own stated target of 250,000&ndash;350,000 gallons per day lands in the same range. The water question still has to be settled with OWRB records, but the cooling architecture is the lever that decides whether the answer matters.</div></div>
+
+    <div class="note grn"><div><b>Site development is roughly 6% of total project cost.</b> At industry norms near $8M per MW all-in, a 100 MW build runs about $800M. The $47.6M to reach pad-ready is a small fraction of that, and the $70,000 to $230,000 that closes every open item on this site is under one tenth of one percent &mdash; which is the proportion worth remembering when diligence is treated as an expense rather than as the cheapest risk reduction available.</div></div>
+
+    <div class="cols">
+      <div class="card"><h3>Why it sits here</h3><p>Sections 09 and 02 carry the highest open-ground share on the tract at 89% and 84%, meaning no clearing or timber disposal in the earthwork line. Both lie north of the Sandy Creek corridor, which keeps data halls out of Zone A entirely and leaves the drainage for detention and buffer.</p></div>
+      <div class="card"><h3>Setbacks drove the layout</h3><p>The 36-inch mainline's easement runs south of the campus and its 150 ft class-location envelope is drawn in the model. The southern fence line sits 113 ft clear of that envelope and the nearest POD edge is 683 ft clear of it, which is what pushed the campus north onto Sections 09 and 02 rather than closer to the road. Class-location rules tighten as occupied structures are added nearby, so the final position follows a measured easement schedule: $3,500 to $8,000 and about two weeks.</p></div>
+      <div class="card"><h3>What is not shown</h3><p>Foundation design, hall orientation for prevailing wind, and the cooling architecture, which depends entirely on the water figure that has not yet been verified. An air-cooled or closed-loop design changes the cooling plant footprint by roughly an order of magnitude.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="property">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 1 &middot; Property</p>
+      <h2>What is actually being bought</h2>
+      <p class="lede">Seventeen assessor accounts in Sections 1, 2, 3, 4, 9, 10, 11, 15 and 16. Overall extent 3.12 by 2.18 miles.</p>
+    </div>
+    <div class="cols">
+      <div class="tw"><table>
+        <thead><tr><th>Holding</th><th class="n">Acres</th><th class="n">Accounts</th></tr></thead>
+        <tbody>
+          <tr><td>Sandy Creek Farms, Inc.</td><td class="n">1,804.6</td><td class="n">16</td></tr>
+          <tr><td>Michael Steven Barrington</td><td class="n">17.4</td><td class="n">1</td></tr>
+          <tr class="tot"><td><b>Total assessed</b></td><td class="n"><b>1,822.0</b></td><td class="n"><b>17</b></td></tr>
+          <tr><td>Polygon area</td><td class="n">1,816.95</td><td class="n">0.28% under</td></tr>
+        </tbody>
+      </table></div>
+      <div class="tw"><table>
+        <thead><tr><th>Land class</th><th class="n">Acres</th><th class="n">Share</th></tr></thead>
+        <tbody>
+          <tr><td>Cropland</td><td class="n">867.6</td><td class="n">47.6%</td></tr>
+          <tr><td>Improved pasture</td><td class="n">329.7</td><td class="n">18.1%</td></tr>
+          <tr><td>Timber</td><td class="n">304.9</td><td class="n">16.7%</td></tr>
+          <tr><td>Native pasture</td><td class="n">294.3</td><td class="n">16.2%</td></tr>
+          <tr class="tot"><td><b>Open ground</b></td><td class="n"><b>1,197.3</b></td><td class="n"><b>65.7%</b></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="note"><div><b>A hyperscale buyer has already chosen this corridor.</b> Aligned Data Centers (OK) Propco LLC recorded the purchase of 800-plus acres roughly three miles outside Amber on 29 July for over $17 million &mdash; about $21,250 per acre. That transaction does two things at once: it establishes that the corridor clears a major developer's own siting standard, and it sets the only defensible price anchor within ten miles. Any valuation materially above it needs a reason that a buyer will accept.</div></div>
+    <p class="lede" style="font-size:13.5px">Open ground means no clearing, no stump removal and no timber disposal in the earthwork line. The 5.05-acre difference between assessed acreage and computed polygon area is within normal county tolerance and is disclosed rather than reconciled away.</p>
+  </div>
+</section>
+
+<section id="power">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 2 &middot; Power</p>
+      <h2>The gate</h2>
+      <p class="lede">Five 138&nbsp;kV nodes within 16 miles and an actively reinforced corridor. <b>Proximity is not capacity</b> &mdash; and the serving utility is not yet established.</p>
+    </div>
+    <div class="rows" id="nodes"></div>
+    <div class="note red"><div><b>The serving utility is unconfirmed.</b> Documents in circulation name AEP, AEP/PSO and PSO at different points, and the buyer has separately asked whether the premises sit in a rural electric cooperative's territory. If they do, the interconnection counterparty, the tariff, the load-letter process and the queue path all change, and every power conclusion is addressed to the wrong party. A certified service-territory map and a written service-availability response settle it for under $500 in two to three weeks.</div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Corridor investment of record</th><th>Scope</th><th class="n">Cost</th><th class="n">Need date</th></tr></thead>
+      <tbody>
+        <tr><td>South Chickasha Transmission Improvements</td><td>~5 mi of 138 kV rebuild plus substation equipment</td><td class="n">&mdash;</td><td class="n">Construction 2025</td></tr>
+        <tr><td>Lindsay Water Flood&ndash;Choctaw 138 kV</td><td>6 mi new line, SPP 2025 ITP</td><td class="n">$28.04M</td><td class="n">31 Mar 2028</td></tr>
+        <tr><td>AEP line upgrade</td><td>Corridor rebuild</td><td class="n">$13.19M</td><td class="n">&mdash;</td></tr>
+        <tr><td>Choctaw capacitor</td><td>23 MVAR</td><td class="n">$2.00M</td><td class="n">30 Nov 2027</td></tr>
+        <tr><td>Lindsay Water Flood substation</td><td>Expansion and rebuild</td><td class="n">$0.75M</td><td class="n">&mdash;</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cols">
+      <div class="card"><h3>Existing headroom is unproven</h3><p>A 2015 FERC filing records a 9.38 MVA transformer addition at Alex Bradley &mdash; a rural-scale unit that alone would not serve a 20 MW load. Whether it has since been upgraded is not independently confirmed. Published planning costs above are regional figures, not an interconnection budget.</p></div>
+      <div class="card"><h3>A gas bridge is credible</h3><p>The SPP queue runs 12 to 24 months before a study concludes. Two direct-easement gas lines make modular generation of 20&ndash;40 MW a plausible bridge to first revenue, subject to line pressure, firm transport capacity, operator interconnect terms and an ODEQ air permit. None has been initiated.</p></div>
+      <div class="card"><h3>Ratepayer politics are pre-settled</h3><p>Oklahoma's HB 2992, signed May 2026 and codified at 17 O.S. &sect;&sect;900&ndash;906, allocates large-load infrastructure cost to customers adding 75 MW or more rather than to residential ratepayers. That removes the most common source of local opposition before it forms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="water">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 3 &middot; Land and water</p>
+      <h2>Buildable ground, and an open water question</h2>
+      <p class="lede">Flood exposure is ordinary and manageable. <b>The water figure is not established</b>, and the discharge path has never been examined.</p>
+    </div>
+    <div class="cols">
+      <div class="tw"><table>
+        <thead><tr><th>Flood classification</th><th class="n">Acres</th><th class="n">Share</th></tr></thead>
+        <tbody>
+          <tr><td>FEMA Zone X &mdash; outside floodplain</td><td class="n">1,111.1</td><td class="n">61.0%</td></tr>
+          <tr><td>FEMA Zone A &mdash; creek drainage</td><td class="n">700.8</td><td class="n">38.5%</td></tr>
+          <tr class="tot"><td><b>Clear of flood and wetland</b></td><td class="n"><b>1,063.6</b></td><td class="n"><b>58.4%</b></td></tr>
+        </tbody>
+      </table></div>
+      <div class="tw"><table>
+        <thead><tr><th>Water figure</th><th class="n">Value</th><th class="n">Basis</th></tr></thead>
+        <tbody>
+          <tr><td>Stated on the initial call</td><td class="n">350&ndash;500 GPM</td><td class="n"><span class="tag t-part">reported</span></td></tr>
+          <tr><td>Stated in the written reports</td><td class="n">3,500&ndash;5,000 GPM</td><td class="n"><span class="tag t-part">reported</span></td></tr>
+          <tr><td>Permit record</td><td class="n">&mdash;</td><td class="n"><span class="tag t-open">not pulled</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="note red"><div><b>A tenfold discrepancy with derived daily volumes built on top of the higher number.</b> Until OWRB records are pulled, no flow figure belongs in any document and no cooling capacity should be derived from one. Separately, the reported Washita River rights have never been tested for transferability &mdash; a right perfected for irrigation does not automatically convert to industrial cooling, and an untransferable right has no value to a buyer at any volume.</div></div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:13px">Discharge path &mdash; absent from every prior document</p>
+      <div class="tw"><table>
+        <thead><tr><th>Option</th><th>Viability at this site</th><th class="n">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Sanitary sewer</td><td>No municipal service within 5 miles</td><td class="n"><span class="tag t-open">unavailable</span></td></tr>
+          <tr><td>NPDES surface discharge</td><td>Sandy Creek adjacent; permit required</td><td class="n"><span class="tag t-part">unexamined</span></td></tr>
+          <tr><td>Evaporation ponds</td><td>Land available; acreage and lining cost unknown</td><td class="n"><span class="tag t-part">unexamined</span></td></tr>
+          <tr><td>Zero liquid discharge</td><td>Removes discharge permitting; high capex and parasitic load</td><td class="n"><span class="tag t-part">unexamined</span></td></tr>
+          <tr><td>Deep well injection</td><td>UIC infrastructure present; seismic sensitivity</td><td class="n"><span class="tag t-part">unexamined</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="lede" style="font-size:13.5px;margin-top:13px">A data center's water problem is half supply and half disposal. The absence of municipal sewer is not disqualifying, but it makes the discharge solution a capital item rather than a connection fee &mdash; and it belongs in the cost model.</p>
+    </div>
+  </div>
+</section>
+
+<section id="permits">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 3 &middot; Permits</p>
+      <h2>No entitlement to clear</h2>
+      <p class="lede">Grady County has no county zoning, and commissioners voted on 28 September 2026 against creating a planning commission. <b>The 9-to-18-month entitlement path that kills most greenfield sites does not exist here.</b></p>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Permit</th><th>Authority</th><th>Trigger</th><th class="n">Duration</th><th class="n">Cost</th></tr></thead>
+      <tbody>
+        <tr><td><b>Zoning / rezoning</b></td><td>&mdash;</td><td><span class="tag t-na">not applicable &mdash; no county zoning</span></td><td class="n">&mdash;</td><td class="n">$0</td></tr>
+        <tr><td>Section 404 &mdash; Nationwide</td><td>USACE Tulsa</td><td>Minimal impact, perpendicular crossings</td><td class="n">45&ndash;120 d</td><td class="n">$10&ndash;30k</td></tr>
+        <tr><td>Section 404 &mdash; Individual</td><td>USACE Tulsa</td><td>Impact above NWP thresholds</td><td class="n">6&ndash;18 mo</td><td class="n">$75&ndash;250k</td></tr>
+        <tr><td>NPDES construction stormwater</td><td>ODEQ</td><td>Disturbance over 1 acre</td><td class="n">30&ndash;60 d</td><td class="n">$5&ndash;15k</td></tr>
+        <tr><td>Air permit</td><td>ODEQ</td><td>On-site generation, backup included</td><td class="n">90&ndash;270 d</td><td class="n">$25&ndash;90k</td></tr>
+        <tr><td>OWRB water use</td><td>OWRB</td><td>Industrial withdrawal</td><td class="n">90&ndash;270 d</td><td class="n">$15&ndash;50k</td></tr>
+        <tr><td>NPDES discharge</td><td>ODEQ</td><td>Surface discharge of blowdown</td><td class="n">180&ndash;365 d</td><td class="n">$40&ndash;120k</td></tr>
+        <tr><td>Floodplain development</td><td>Grady County</td><td>Any work within mapped Zone A</td><td class="n">30&ndash;90 d</td><td class="n">$2&ndash;8k</td></tr>
+        <tr><td>Road and haul route</td><td>Grady County</td><td>Construction traffic on county roads</td><td class="n">30&ndash;60 d</td><td class="n">$5&ndash;20k</td></tr>
+        <tr><td>Utility interconnection</td><td>SPP / serving utility</td><td>Load interconnection request</td><td class="n">12&ndash;24 mo</td><td class="n">study deposits</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><div><b>Nationwide versus Individual is the largest schedule variable on this site, and it is decided by geometry.</b> Forty-five days against eighteen months, determined by how infrastructure crosses the Sandy Creek drainage. Perpendicular crossings with minimal fill stay within Nationwide thresholds; a crossing sited for convenience can push the project to Individual review. That choice is available at the conceptual stage and effectively unavailable later, which is the argument for doing the wetland delineation and the site layout together rather than in sequence.</div></div>
+  </div>
+</section>
+
+<section id="cost">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 3 &middot; Cost</p>
+      <h2>$26.4M to $77.9M, and what collapses it</h2>
+      <p class="lede">To pad-ready with power, gas, water and fiber at the property line, for a 100&nbsp;MW Phase 1 on roughly 150 developed acres. Excludes the data hall and everything inside the building envelope.</p>
+    </div>
+    <div class="rows" id="costrows"></div>
+    <div class="note grn"><div><b>$250,000 to $700,000 of diligence removes $37.1M of a $51.6M range.</b> Four lines carry 72% of the uncertainty, and each collapses with a single document: a load letter, a topographic survey, an OWRB records pull, and a gas operator capacity inquiry. That ratio is the argument for doing this work before marketing rather than during negotiation.</div></div>
+    <div>
+      <p class="eyebrow" style="margin-bottom:13px">Who bears the cost at the $47.6M midpoint</p>
+      <div class="stack" style="gap:15px">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;gap:12px;flex-wrap:wrap"><span>Scenario A &mdash; seller delivers the substation</span><span class="mono" style="color:var(--dim)">seller $47.6M</span></div>
+          <div class="split"><div style="width:100%;background:linear-gradient(90deg,#3f6f9e,#5b9bdd)">Seller-side &mdash; $47.6M</div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;gap:12px;flex-wrap:wrap"><span>Scenario B &mdash; developer builds its own substation</span><span class="mono" style="color:var(--dim)">seller $31.4M &middot; developer $16.3M</span></div>
+          <div class="split"><div style="width:65.9%;background:linear-gradient(90deg,#3f6f9e,#5b9bdd)">Seller-side &mdash; $31.4M</div><div style="width:34.1%;background:linear-gradient(90deg,#b8782f,#d98f3d);color:#1a1005">Developer &mdash; $16.3M</div></div>
+        </div>
+      </div>
+      <p class="lede" style="font-size:13.5px;margin-top:14px">Substation and interconnection carries a $16.25M midpoint, so moving it to the developer removes the largest line and the largest source of spread from the seller's obligation. Network upgrades beyond the point of interconnection are a utility cost recovered through the interconnection agreement and sit outside both figures. Transmission priced on MISO MTEP24: 138&nbsp;kV overhead at $1.9&ndash;2.3M per mile including 30% contingency and 7.5% AFUDC.</p>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Schedule</p>
+      <h2>The interconnection study is the binding constraint</h2>
+      <p class="lede">Everything else runs in parallel beneath it. <b>No energization date is asserted</b> &mdash; a credible one becomes available after the load letter, a defensible one after the System Impact Study.</p>
+    </div>
+    <div class="rows" id="gantt"></div>
+  </div>
+</section>
+
+
+<section id="context">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 3E &middot; Climate, labor and incentives</p>
+      <h2>Three things that decide a site and rarely appear in a seller's package</h2>
+      <p class="lede">Developers underwrite a twenty-to-thirty-year operating life, and they staff a build before they energize it. Both show up in diligence; neither usually shows up in a listing.</p>
+    </div>
+
+    <div class="cols">
+      <div class="card">
+        <h3>Severe weather and structural design</h3>
+        <p>Grady County sits in central Oklahoma, where tornado probability is elevated. ASCE 7 basic design wind speeds across the state run roughly 115&ndash;140 mph, and ASCE 7-22 carries expanded tornado load provisions that apply to Risk Category III and IV structures &mdash; the categories a data hall and its critical plant typically fall into.</p>
+        <p style="margin-top:9px">This is a design and insurance cost, not a disqualifier. Oklahoma already hosts hardened facilities, and the state's exposure is priced into the market. It belongs in the packet because a developer's structural and insurance review will raise it in the first technical call, and because the applicable ASCE edition is set by local adoption, which has to be confirmed rather than assumed.</p>
+      </div>
+      <div class="card">
+        <h3>Cooling economics and climate</h3>
+        <p>Cooling design follows the wet-bulb profile and the count of annual free-cooling hours, neither of which has been pulled for this site. Oklahoma summers are hot and humid, which narrows free-cooling hours and pushes a design toward either higher water use or a closed loop.</p>
+        <p style="margin-top:9px">That is the same fork identified in the water analysis, arriving from the other direction. A wet-bulb and free-cooling study costs little and would let a developer size the cooling plant &mdash; and therefore the water demand &mdash; before OWRB records are even back.</p>
+      </div>
+      <div class="card">
+        <h3>Construction labor and logistics</h3>
+        <p>Construction labor, not land or permits, is usually the binding constraint on a hyperscale build. A campus of this scale needs thousands of tradespeople at peak, drawn from a rural county of roughly six people per square mile.</p>
+        <p style="margin-top:9px">The relevant questions are the Oklahoma City and Chickasha labor sheds, the competing draw from other announced projects in the corridor, haul-route capacity on county roads for heavy equipment and transformer deliveries, and where a workforce would be housed. None has been examined.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="gap:14px">
+      <p class="eyebrow">Incentives and tax treatment</p>
+      <div class="tw"><table>
+        <thead><tr><th>Instrument</th><th>Terms</th><th class="n">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Sales and use tax exemption</td><td>68 O.S. exemption on computer and data-processing equipment. Carries no job-creation or minimum-purchase requirement, which is unusually clean.</td><td class="n"><span class="tag t-done">standing</span></td></tr>
+          <tr><td>Ratepayer protection</td><td>HB 2992, signed May 2026, codified at 17 O.S. &sect;&sect;900&ndash;906. Allocates large-load infrastructure cost to customers adding 75 MW or more rather than to residential ratepayers.</td><td class="n"><span class="tag t-done">in force</span></td></tr>
+          <tr><td>Ad valorem treatment</td><td>County-level property tax treatment and any abatement pathway</td><td class="n"><span class="tag t-part">unexamined</span></td></tr>
+          <tr><td>Local and state incentives</td><td>Economic development agreements, infrastructure grants, workforce programs</td><td class="n"><span class="tag t-part">unexamined</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="lede" style="font-size:13.5px">The exemption carrying no job-creation or minimum-purchase condition is worth stating plainly: most states attach strings to data center incentives, and a developer comparing Oklahoma against a state that requires employment thresholds will price that difference. The county-level items remain open.</p>
+    </div>
+  </div>
+</section>
+
+<section id="risk">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Decision 4 &middot; Risk</p>
+      <h2>Every unknown, with what closes it</h2>
+      <p class="lede">Ordered by consequence. Three items on this list appear in no prior document, and they are the ones a developer's counsel runs first.</p>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th class="n">#</th><th>Risk</th><th>Consequence if adverse</th><th>Closes with</th><th class="n">Cost</th><th class="n">Days</th></tr></thead>
+      <tbody id="risks"></tbody>
+    </table></div>
+    <div class="note red"><div><b>Minerals are the most serious gap in the package.</b> Oklahoma severs mineral estates routinely, and a severed mineral owner holds surface-access rights superior to the surface owner's preferences. An active lease with an undrilled location can place a drilling rig inside a planned pad. This is the most common way an Oklahoma site fails after a developer has committed real money, and it governs the site plan as directly as the pipeline schedule does.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Sequence</p>
+      <h2>What to do first</h2>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>1 &middot; Alone, this week</h3><p>Confirm the serving utility. Nearly free, under three weeks, and until it resolves, every hour spent on the power thesis risks being addressed to the wrong utility.</p></div>
+      <div class="card"><h3>2 &middot; The record pull</h3><p>Minerals, OWRB permits, water-rights transferability, the pipeline easement schedule, and the agricultural lease inventory. Roughly $9,000 to $22,500 over four weeks, none requiring field mobilization.</p></div>
+      <div class="card"><h3>3 &middot; Field work, scoped</h3><p>Topographic survey, geotechnical investigation, wetland delineation and Phase I ESA &mdash; sized by what the desktop work found. Commissioning field work before the desktop screening is the most common way diligence budgets are wasted.</p></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="kill">
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">Kill criteria</p>
+      <h2>What would make us say this site is dead</h2>
+      <p class="lede">Stated in advance, before the answers are known. A diligence product that can only produce favorable findings is marketing, and a developer's team will treat it that way.</p>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Finding</th><th>Why it ends the site</th></tr></thead>
+      <tbody>
+        <tr><td><b>No path to 100 MW on a definable timeline</b></td><td style="color:var(--dim)">If the serving utility &mdash; whichever it turns out to be &mdash; cannot describe a route to the load with a study schedule attached, proximity to 138 kV is decoration. This is the most likely cause of failure and the cheapest to test.</td></tr>
+        <tr><td><b>Permitted water below closed-loop demand, with no alternative source</b></td><td style="color:var(--dim)">Closed-loop lowers the bar to roughly 0.1&ndash;0.4 MGD. If OWRB records cannot support even that, and neither groundwater nor a transferable surface right can be secured, the site cannot cool a hyperscale load at any design point.</td></tr>
+        <tr><td><b>No viable discharge path at any cost</b></td><td style="color:var(--dim)">With no municipal sewer within five miles, if NPDES, evaporation, ZLD and injection are all foreclosed, blowdown has nowhere to go and the build is impossible rather than expensive.</td></tr>
+        <tr><td><b>Severed minerals with active undrilled locations across the pad-hosting sections</b></td><td style="color:var(--dim)">If surface-use agreements or waivers cannot be obtained over Sections 09 and 02, and drilling rights sit where the PODs must go, the developable envelope collapses regardless of acreage.</td></tr>
+        <tr><td><b>Title defect that cannot be cured, or joinder refused</b></td><td style="color:var(--dim)">The 17.4-acre individually held tract sits inside the block. If it cannot be delivered with the rest, the assemblage argument fails and the site becomes a different, smaller transaction.</td></tr>
+        <tr><td><b>Large-load tariff terms a developer will not sign</b></td><td style="color:var(--dim)">AEP's Oklahoma filing is pending. If the final tariff carries a minimum-billing floor, a long capacity commitment and an early-exit fee that a specific buyer's finance committee rejects, the site fails for that buyer on contract terms rather than on anything physical.</td></tr>
+        <tr><td><b>Individual Permit required and the schedule cannot absorb it</b></td><td style="color:var(--dim)">Not fatal on its own &mdash; but combined with a long interconnection queue it can push first energization past the window a specific developer is building toward, which kills the site for that buyer even though it survives for another.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note red"><div><b>None of these has been found.</b> All seven are open questions with a price and a day count attached, and the total cost of answering every one is under $230,000. They are listed here because a buyer should know what would change the verdict before they are told what it is.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stack">
+    <div class="shead">
+      <p class="eyebrow">About this assessment</p>
+      <h2>The same instrument, on every site</h2>
+      <p class="lede">This document is not a verdict on one listing. It is what Corridor Intelligence produces for any site, in a fixed structure, so that a brokerage can screen inbound cheaply and hand a developer something their own engineers will not have to rebuild.</p>
+    </div>
+    <div class="cols">
+      <div class="card"><h3>Gate screen</h3><p style="font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-bottom:8px">48&ndash;72 hours</p><p>Two pages. Advance or kill, with the one reason. Run on inbound landowner inquiries so staff time stops going to sites with no power path.</p></div>
+      <div class="card"><h3>Constructibility assessment</h3><p style="font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-bottom:8px">2&ndash;4 weeks</p><p>This document. Four decisions, every figure sourced, every open item priced and dated. What a developer's committee reads.</p></div>
+      <div class="card"><h3>Engineered package</h3><p style="font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-bottom:8px">4&ndash;8 weeks</p><p>Adds the C-100 site plan, one-line interconnection diagram, water balance, cut and fill quantities and the full permit matrix &mdash; work that normally lands at month six.</p></div>
+    </div>
+    <div class="act" style="margin-bottom:4px">
+      <div class="num">&rarr;</div>
+      <p><b>To run this on another site.</b> A boundary file, a set of coordinates, or a parcel list is enough to start. The gate screen returns in 48 to 72 hours and says advance or kill with the one reason; the full assessment follows in under three weeks. The most useful first engagement is a site where the answer is already known, so the output can be graded against what diligence actually found.</p>
+    </div>
+    <div class="note"><div><b>The standard behind all three.</b> Public records only. Every figure traces to one source of record and is reconciled before issue. Where two sources disagree, neither is cited until the conflict is resolved. Where nothing supports a figure, it is labeled as reported and nothing is derived from it. A confirmed later date is preferred over a faster unverified one, because the conclusions have to survive the buyer's own engineers &mdash; which is the only test that matters.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="eyebrow">Sources of record</p>
+    <div class="srcline">
+      <span>Grady County Assessor</span><span>Parcel GIS</span><span>FEMA NFHL 40051C0550E</span><span>SPP 2025 &amp; 2020 ITP</span><span>AEP Oklahoma FERC Form 1</span><span>PHMSA NPMS</span><span>OWRB</span><span>Oklahoma SOS</span><span>Grady County Commissioners</span><span>MISO MTEP24</span><span>Recorded deeds</span><span>AEP Q1 2026 disclosures</span><span>AEP Ohio tariff filing</span><span>ASCE 7-22</span><span>ERCOT large-load queue</span>
+    </div>
+    <p>This document is an <b style="color:var(--ink)">illustrative sample</b> of the Corridor Intelligence assessment format. Figures are drawn from public records and landowner-provided information and are shown to demonstrate the instrument, not to certify a transaction. Screening-level throughout. Not an interconnection study, power-flow study, water-rights determination, title opinion, survey, or utility or regulatory commitment. Distances are straight-line, not route lengths. Acreage derives from assessor records and parcel geometry, not survey. Flood determinations are desktop NFHL pulls, not certified elevation certificates. Water figures are landowner-reported and unverified. Cost figures are screening-grade ranges, not bids.</p>
+    <p>A licensed professional engineer, a qualified hydrologist, a water-rights attorney, a title attorney and the applicable transmission owner must validate all capacity, water, title and cost conclusions before any transaction closes.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- node distances ---------- */
+const NODES=[["Grady","closest documented node",2.2],["Alex Bradley","closest to the parcel",4.15],["Choctaw","planned reinforcement",5.4],["Lindsay Water Flood","active SPP project, 2028",9.9],["Cornville","major upstream node",15.5]];
+const NMAX=17;
+document.getElementById('nodes').innerHTML=NODES.map(([n,s,d])=>`
+<div class="brow"><div class="bl">${n}<span>${s}</span></div>
+<div class="track"><div class="bg"></div><div class="fill" style="left:0;width:${d/NMAX*100}%;background:linear-gradient(90deg,#2f5a85,#5b9bdd)"></div></div>
+<div class="bv">${d.toFixed(1)} mi</div></div>`).join('')
++`<div class="axis"><div></div><div class="ticks">${[0,5,10,15].map(v=>`<span style="left:${v/NMAX*100}%">${v} mi</span>`).join('')}</div><div></div></div>`;
+
+/* ---------- cost ranges ---------- */
+const COST=[["Substation &amp; interconnection","node headroom, network upgrades",8.5,24.0,1],["Earthwork &amp; grading","cut/fill balance",4.2,14.8,1],["Water supply &amp; discharge","permitted volume, discharge path",2.6,9.3,1],["Gas service &amp; metering","tap, pressure, firm capacity",1.1,5.4,1],["Roads, access &amp; haul","haul route upgrades",1.8,5.2,0],["Stormwater &amp; drainage","Zone A proximity, detention",1.4,4.6,0],["Fiber laterals","lateral distance, carrier share",0.9,3.8,0],["Soft costs &amp; contingency","scales with the above",4.7,7.2,0],["Environmental &amp; permitting","NWP versus IP track",1.2,3.6,0]];
+const CMAX=25;
+document.getElementById('costrows').innerHTML=COST.map(([n,s,lo,hi,k])=>`
+<div class="brow"><div class="bl">${k?'<span style="display:inline;color:var(--accent)">&#9654;</span> ':''}${n}<span>${s}</span></div>
+<div class="track"><div class="bg"></div>
+<div class="fill" style="left:${lo/CMAX*100}%;width:${(hi-lo)/CMAX*100}%;background:${k?'linear-gradient(90deg,#d98f3d,#e8c34a)':'linear-gradient(90deg,#3f6f9e,#5b9bdd)'};opacity:${k?1:.72}"></div>
+<div class="vl" style="right:${100-lo/CMAX*100}%;padding-right:7px">$${lo.toFixed(1)}M</div>
+<div class="vh" style="left:${hi/CMAX*100}%;padding-left:7px">$${hi.toFixed(1)}M</div></div>
+<div class="bv" style="${k?'color:var(--accent);font-weight:600':''}">$${(hi-lo).toFixed(1)}M spread<span class="rng"> &middot; $${lo.toFixed(1)}M&ndash;$${hi.toFixed(1)}M</span></div></div>`).join('')
++`<div class="axis"><div></div><div class="ticks">${[0,5,10,15,20,25].map(v=>`<span style="left:${v/CMAX*100}%">$${v}M</span>`).join('')}</div><div></div></div>`
++`<div class="brow" style="border-top:1px solid var(--line);margin-top:7px;padding-top:14px"><div class="bl"><b>Total to pad-ready</b><span>separate scale &mdash; 0 to $80M</span></div>
+<div class="track"><div class="bg"></div><div class="fill" style="left:33%;width:64.4%;background:linear-gradient(90deg,#2f6350,#5cae87);height:11px;top:3px"></div>
+<div class="vl" style="right:67%;padding-right:7px;color:var(--green)">$26.4M</div><div class="vh" style="left:97.4%;padding-left:7px;color:var(--green)">$77.9M</div></div>
+<div class="bv" style="color:var(--green);font-weight:600">$51.6M spread<span class="rng"> &middot; $26.4M&ndash;$77.9M</span></div></div>
+<div class="axis"><div></div><div class="ticks" style="border-top:1px dashed rgba(255,255,255,.12)">${[0,20,40,60,80].map(v=>`<span style="left:${v/80*100}%">$${v}M</span>`).join('')}</div><div></div></div>`;
+
+/* ---------- gantt ---------- */
+const GM=66;
+const TASKS=[["Serving utility confirmed","record pull",0,.75,"g"],["Load letter, stated MW target","utility response",.75,2.75,"g"],["SPP interconnection + System Impact Study","binding constraint",2.75,26.75,"r"],["Title, survey, minerals, leases, entity","parallel",.75,3.75,"b"],["OWRB records, rights opinion, discharge","parallel",.75,5.75,"b"],["Topo, geotech, delineation, Phase I ESA","parallel",1.5,6.5,"b"],["Carrier lateral quotes","parallel",.75,3.25,"b"],["Section 404, air, stormwater, OWRB permits","after delineation",6.5,24.5,"a"],["Facility study, interconnection agreement","follows the study",26.75,38.75,"a"],["Transmission and substation construction","follows the agreement",38.75,62.75,"a"]];
+const GC={g:"linear-gradient(90deg,#2f6350,#5cae87)",r:"linear-gradient(90deg,#b8503f,#e2705f)",b:"linear-gradient(90deg,#3f6f9e,#5b9bdd)",a:"linear-gradient(90deg,#8a6a3a,#d98f3d)"};
+document.getElementById('gantt').innerHTML=TASKS.map(([n,s,a,b,c])=>`
+<div class="brow"><div class="bl">${n}<span>${s}</span></div>
+<div class="track"><div class="bg"></div><div class="fill" style="left:${a/GM*100}%;width:${(b-a)/GM*100}%;background:${GC[c]}"></div></div>
+<div class="bv">${Math.round(b-a)} mo</div></div>`).join('')
++`<div class="axis"><div></div><div class="ticks">${[0,12,24,36,48,60].map(v=>`<span style="left:${v/GM*100}%">${v} mo</span>`).join('')}</div><div></div></div>`;
+
+/* ---------- risks ---------- */
+const RISK=[[1,"Serving utility is a cooperative, not PSO","Entire power thesis re-addressed; queue path changes","Service-territory map and availability letter","$0&ndash;500","5&ndash;15"],
+[2,"Severed minerals with active undrilled leases","Drilling rig inside a planned pad; pads relocated","Severance and active-lease search, all 17 accounts","$2.5&ndash;6k","15&ndash;25"],
+[3,"Water materially below the high figure","Cooling design constrained; scale reduced","OWRB permit records request","$0.5&ndash;1.5k","15&ndash;30"],
+[4,"Washita rights not transferable","Surface water value eliminated","Water-rights attorney opinion","$2&ndash;5k","20&ndash;45"],
+[5,"No viable discharge path","Capital item added; ZLD parasitic load","Discharge feasibility study","$15&ndash;40k","45&ndash;90"],
+[6,"Section 404 lands on Individual Permit","Six to eighteen months added","Delineation and crossing geometry design","$12&ndash;35k","30&ndash;90"],
+[7,"Pipeline setbacks constrain pad siting","Developable acreage reduced","Easement pull and NPMS measured offsets","$3.5&ndash;8k","10&ndash;20"],
+[8,"Site does not balance cut to fill","Earthwork toward the high end","Topographic survey","$8&ndash;25k","15&ndash;30"],
+[9,"Poor bearing capacity or shallow bedrock","Foundation cost; pad relocation","Geotechnical investigation","$25&ndash;75k","30&ndash;60"],
+[10,"Agricultural leases delay clearing","Construction start pushed","Lease inventory with termination terms","$0.5&ndash;2k","10&ndash;15"],
+[11,"Title defect or joinder failure","Transaction delayed or restructured","Commitment and joinder instrument","$9.5&ndash;24k","20&ndash;30"],
+[12,"Fiber laterals costly or non-diverse","Capital added; redundancy compromised","Carrier quotes","$0","20&ndash;45"]];
+document.getElementById('risks').innerHTML=RISK.map(([i,r,c,f,$,d])=>`<tr><td class="n" style="color:${i<4?'var(--red)':i<8?'var(--amber)':'var(--blue)'}">${i}</td><td><b>${r}</b></td><td style="color:var(--dim)">${c}</td><td style="color:var(--dim)">${f}</td><td class="n">${$}</td><td class="n">${d}</td></tr>`).join('')
++`<tr class="tot"><td class="n"></td><td><b>All twelve closed</b></td><td style="color:var(--dim)">Site fully characterized to screening standard</td><td style="color:var(--dim)">&mdash;</td><td class="n" style="color:var(--green)"><b>$70&ndash;230k</b></td><td class="n" style="color:var(--green)"><b>~90</b></td></tr>`;
+
+/* ---------- 3D site model ---------- */
+(function(){
+  const cv=document.getElementById('scene'); if(!cv||!window.THREE) return;
+  const host=cv.parentElement;
+  const sc=new THREE.Scene(); sc.background=new THREE.Color(0x0d141d); sc.fog=new THREE.Fog(0x0d141d,150,420);
+  const cam=new THREE.PerspectiveCamera(42,16/9,1,900);
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+
+  sc.add(new THREE.AmbientLight(0x8fa6bd,1.5));
+  const key=new THREE.DirectionalLight(0xffe6c4,1.5); key.position.set(-70,110,60); sc.add(key);
+  const rim=new THREE.DirectionalLight(0x5b9bdd,.7); rim.position.set(80,40,-70); sc.add(rim);
+
+  // terrain with a creek depression running WSW-ENE
+  const W=190,H=130,SG=72;
+  const geo=new THREE.PlaneGeometry(W,H,SG,SG); geo.rotateX(-Math.PI/2);
+  const pos=geo.attributes.position;
+  const creekY=x=>Math.sin(x*.045)*11+Math.sin(x*.017)*7-6;
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i), z=pos.getZ(i);
+    const d=Math.abs(z-creekY(x));
+    let y=Math.sin(x*.052)*1.5+Math.cos(z*.061)*1.4+Math.sin((x+z)*.028)*1.1;
+    y-=Math.max(0,1-d/19)*4.6;           // creek valley
+    pos.setY(i,y);
+  }
+  geo.computeVertexNormals();
+  sc.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x1d2c3a,roughness:.97,metalness:0,flatShading:true})));
+  const grid=new THREE.GridHelper(W,19,0x2b4154,0x1a2836); grid.position.y=.06;
+  grid.material.transparent=true; grid.material.opacity=.4; sc.add(grid);
+
+  // Zone A corridor ribbon
+  const pts=[]; for(let x=-W/2;x<=W/2;x+=4) pts.push(new THREE.Vector3(x,.5,creekY(x)));
+  const ribbon=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,15,4,false),
+    new THREE.MeshBasicMaterial({color:0xe8c34a,transparent:true,opacity:.14}));
+  ribbon.scale.y=.012; ribbon.position.y=.5; sc.add(ribbon);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(p.x,1.1,p.z))),
+    new THREE.LineBasicMaterial({color:0xe8c34a,transparent:true,opacity:.6})); sc.add(line);
+
+  // site boundary
+  const bw=W*.86,bh=H*.84, bp=[[-bw/2,-bh/2],[bw/2,-bh/2],[bw/2,bh/2],[-bw/2,bh/2],[-bw/2,-bh/2]];
+  sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(bp.map(([x,z])=>new THREE.Vector3(x,2.4,z))),
+    new THREE.LineBasicMaterial({color:0x5b9bdd,transparent:true,opacity:.75})));
+
+  // pipelines on easement
+  [[-46,.34],[26,-.26]].forEach(([off,sl])=>{
+    const p=[]; for(let x=-W/2;x<=W/2;x+=6) p.push(new THREE.Vector3(x,1.6,creekY(x)+off+x*sl));
+    sc.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),
+      new THREE.LineDashedMaterial({color:0xe2705f,dashSize:4,gapSize:3,transparent:true,opacity:.85})).computeLineDistances());
+  });
+
+  const marks=[];
+  function block(x,z,w,d,h,col,label){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+      new THREE.MeshStandardMaterial({color:col,roughness:.52,metalness:.18}));
+    m.position.set(x,h/2+.6,z); sc.add(m);
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),
+      new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.22}));
+    e.position.copy(m.position); sc.add(e);
+    const el=document.createElement('div'); el.className='lab'; el.textContent=label;
+    el.style.color=  '#'+new THREE.Color(col).getHexString();
+    host.appendChild(el); marks.push({v:new THREE.Vector3(x,h+3.2,z),el});
+  }
+  block(-42,-30,30,22,7,0x3f6f9e,'SEC 09 · 280 ac · 89% open');
+  block(22,-36,34,20,7,0x3f6f9e,'SEC 02 · 380 ac · 84% open');
+  block(44,26,22,16,6,0x3f6f9e,'SEC 10 · 160 ac · 82% open');
+  block(-8,30,15,13,9,0xd98f3d,'SUBSTATION ENVELOPE');
+
+  let yaw=-0.62,pitch=0.72,drag=false,px=0,py=0,auto=true;
+  const R=182;
+  let lw=0,lh=0;
+  function place(){
+    const w=host.clientWidth,h=host.clientHeight;
+    if(!w||!h||(w===lw&&h===lh))return; lw=w;lh=h;
+    r.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix();
+  }
+  cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',e=>{drag=true;auto=false;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{ if(!drag)return;
+    yaw-=(e.clientX-px)*.0055; pitch=Math.min(1.32,Math.max(.22,pitch-(e.clientY-py)*.004));
+    px=e.clientX;py=e.clientY; });
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=false));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function frame(){
+    place();
+    if(auto&&!reduce) yaw+=.0013;
+    cam.position.set(Math.sin(yaw)*R*Math.cos(pitch-.35),Math.sin(pitch)*R*.72+28,Math.cos(yaw)*R*Math.cos(pitch-.35));
+    cam.lookAt(0,0,0);
+    r.render(sc,cam);
+    const w=host.clientWidth,h=host.clientHeight;
+    marks.forEach(m=>{
+      const p=m.v.clone().project(cam);
+      const vis=p.z<1;
+      m.el.style.opacity=vis?1:0;
+      m.el.style.left=((p.x*.5+.5)*w)+'px';
+      m.el.style.top=((-p.y*.5+.5)*h)+'px';
+    });
+    requestAnimationFrame(frame);
+  }
+  place(); addEventListener('resize',place); frame();
+})();
+</script>
+
+<script>
+/* ---------- campus build-out model ---------- */
+(function(){
+  const cv=document.getElementById('campus'); if(!cv||!window.THREE) return;
+  const host=cv.parentElement;
+  const sc=new THREE.Scene(); sc.background=new THREE.Color(0x0d141d); sc.fog=new THREE.Fog(0x0d141d,520,1500);
+  const cam=new THREE.PerspectiveCamera(40,16/9,1,3000);
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  sc.add(new THREE.AmbientLight(0x93a9c0,1.45));
+  const key=new THREE.DirectionalLight(0xffe9cc,1.6); key.position.set(-260,420,200); sc.add(key);
+  const rim=new THREE.DirectionalLight(0x5b9bdd,.6); rim.position.set(300,160,-280); sc.add(rim);
+
+  // ground
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(1800,1400),new THREE.MeshStandardMaterial({color:0x1b2938,roughness:.98}));
+  g.rotation.x=-Math.PI/2; g.position.y=-.2; sc.add(g);
+  const grid=new THREE.GridHelper(1800,60,0x2b4154,0x1b2b3a); grid.position.y=.02;
+  grid.material.transparent=true; grid.material.opacity=.3; sc.add(grid);
+
+  const P1=new THREE.Group(), P2=new THREE.Group(), P3=new THREE.Group();
+  sc.add(P1,P2,P3);
+  const marks=[];
+  function box(grp,x,z,w,d,h,col,op){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+      new THREE.MeshStandardMaterial({color:col,roughness:.55,metalness:.15,transparent:op<1,opacity:op}));
+    m.position.set(x,h/2,z); grp.add(m);
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),
+      new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:op<1?.12:.24}));
+    e.position.copy(m.position); grp.add(e);
+    return m;
+  }
+  function flat(grp,x,z,w,d,col,op){
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op}));
+    m.rotation.x=-Math.PI/2; m.position.set(x,.08,z); grp.add(m); return m;
+  }
+  function fence(grp,w,d,col){
+    const h=w/2,v=d/2;
+    grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(
+      [[-h,-v],[h,-v],[h,v],[-h,v],[-h,-v]].map(([x,z])=>new THREE.Vector3(x,2.2,z))),
+      new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.6})));
+  }
+  function label(x,z,y,txt,col,ph){
+    const el=document.createElement('div'); el.className='lab'; el.textContent=txt; el.style.color=col;
+    host.appendChild(el); marks.push({v:new THREE.Vector3(x,y,z),el,ph:ph||1});
+  }
+
+  // ---- PHASE 1 (1 unit = 10 ft) ----
+  flat(P1,0,0,285,230,0x2a3b4d,.5);           // graded pad
+  fence(P1,285,230,0x5b9bdd);
+  const HALLS=[[-40,-34],[40,-34],[-40,34],[40,34]];
+  HALLS.forEach(([x,z])=>box(P1,x,z,60,48,5.2,0x5b9bdd,1));
+  box(P1,-40,0,60,10,3.4,0x7ea8c4,1);          // cooling spine
+  box(P1,40,0,60,10,3.4,0x7ea8c4,1);
+  box(P1,0,96,46,26,3,0xd98f3d,1);             // substation (power from the north)
+  for(let i=0;i<11;i++) box(P1,-72+i*14,-88,10,11,1.5,0xc2705a,1);   // generator yard, row 1
+  for(let i=0;i<11;i++) box(P1,-72+i*14,-76,10,11,1.5,0xc2705a,1);   // row 2
+  for(let i=0;i<6;i++) box(P1,96+ (i%3)*13,-30+Math.floor(i/3)*15,11,12,4.2,0x7ea8c4,1); // cooling towers
+  [[-124,16],[-124,40]].forEach(([x,z])=>{
+    const t=new THREE.Mesh(new THREE.CylinderGeometry(7,7,4.4,22),
+      new THREE.MeshStandardMaterial({color:0x5cae87,roughness:.5,metalness:.2}));
+    t.position.set(x,2.2,z); P1.add(t);
+  });
+  flat(P1,112,74,56,38,0x3d7a62,.85);          // stormwater detention
+  flat(P1,-218,18,92,86,0x2f6f8f,.92);         // existing 20-acre retention pond (off-campus)
+
+  // Midship 36" easement crossing south of the campus, with its PHMSA class-location envelope.
+  // Centerline runs (-190,118) -> (190,60); envelope is 150 ft (15 units) either side.
+  (function(){
+    const a=new THREE.Vector3(-210,0,150), b=new THREE.Vector3(210,0,128);
+    const dir=b.clone().sub(a), len=dir.length(), ang=Math.atan2(dir.z,dir.x);
+    const env=new THREE.Mesh(new THREE.PlaneGeometry(len,30),
+      new THREE.MeshBasicMaterial({color:0xe2705f,transparent:true,opacity:.13,side:THREE.DoubleSide}));
+    env.rotation.x=-Math.PI/2; env.rotation.z=-ang;
+    env.position.set((a.x+b.x)/2,.14,(a.z+b.z)/2); P1.add(env);
+    [[-15,.34],[0,.9],[15,.34]].forEach(([off,op])=>{
+      const n=new THREE.Vector3(-dir.z,0,dir.x).normalize().multiplyScalar(off);
+      P1.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([a.clone().add(n).setY(.6),b.clone().add(n).setY(.6)]),
+        new THREE.LineDashedMaterial({color:0xe2705f,dashSize:off?5:7,gapSize:off?4:3,transparent:true,opacity:op})).computeLineDistances());
+    });
+  })();
+  box(P1,96,2,30,22,5,0x7ea8c4,1);             // chiller plant
+  // closed-loop supply/return runs: chiller plant to each POD
+  [[-40,-34],[40,-34],[-40,34],[40,34]].forEach(([hx,hz])=>{
+    [[-1.6,0x6fb5d6],[1.6,0x9ad0a8]].forEach(([o,c])=>{
+      const pts=[new THREE.Vector3(96,1.2,2+o),new THREE.Vector3(hx+34,1.2,hz+o),new THREE.Vector3(hx,1.2,hz+o)];
+      P1.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+        new THREE.LineBasicMaterial({color:c,transparent:true,opacity:.8})));
+    });
+  });
+  box(P1,-124,-68,22,14,2.8,0x8d99a6,1);       // admin
+  box(P1,-124,-40,13,10,2,0x8d99a6,1);         // meet-me
+  box(P1,-138,-96,8,7,1.6,0x8d99a6,1);         // gatehouse
+  flat(P1,-98,-68,34,26,0x334457,.9);          // parking
+  flat(P1,-200,-96,130,9,0x3a4b5e,.95);        // access road in
+  flat(P1,0,-60,250,7,0x33445a,.7);            // internal loop
+  flat(P1,0,60,250,7,0x33445a,.7);
+
+  label(-40,-34,8,'DATA HALL POD · 25 MW · 175,000 sf','#8fc0ec',1);
+  label(0,96,6,'SUBSTATION · 138 kV','#e4ab6b',1);
+  label(-5,-92,4,'GENERATOR YARD · N+1','#e0937f',1);
+  label(112,74,3,'STORMWATER DETENTION','#7fcaa6',1);
+  label(-218,18,3,'EXISTING RETENTION POND · 20 ac','#79c3e0',1);
+  label(96,2,8,'CHILLER PLANT · CLOSED LOOP','#9cc6de',1);
+  label(55,137,3,'36\" EASEMENT · 150 ft ENVELOPE · 683 ft CLEAR','#e58d7d',1);
+  label(-124,38,6.5,'WATER STORAGE','#7fcaa6',1);
+  label(-124,-68,5,'ADMIN · SECURITY · MEET-ME','#aab6c2',1);
+
+  // ---- PHASE 2 (ghosted) ----
+  flat(P2,205,0,300,230,0x2a3b4d,.32);
+  fence(P2,300,230,0x4a7fae);
+  [[-40,-34],[40,-34],[-40,34],[40,34],[-40,100],[40,100]].forEach(([x,z])=>box(P2,x+205,z,60,48,5.2,0x4a7fae,.5));
+  label(205,-130,10,'PHASE 2 · +150 MW · +195 ac','#6f9cc4',2);
+
+  // ---- PHASE 3 (ghosted) ----
+  flat(P3,0,-330,760,330,0x2a3b4d,.22);
+  fence(P3,760,330,0x3d6b93);
+  for(let i=0;i<10;i++) box(P3,-330+(i%5)*160,-250-Math.floor(i/5)*120,60,48,5.2,0x3d6b93,.34);
+  label(0,-440,10,'PHASE 3 · +250 MW · +310 ac','#5c87ad',3);
+
+  const DIST={1:352,2:600,3:940};
+  let phase=1,yaw=-0.58,pitch=0.70,drag=false,px=0,py=0,auto=true,R=DIST[1],Rt=DIST[1];
+  function setPhase(n){
+    phase=n; P2.visible=n>=2; P3.visible=n>=3; Rt=DIST[n];
+    document.querySelectorAll('.ptog button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.ph===n)));
+  }
+  document.querySelectorAll('.ptog button').forEach(b=>b.addEventListener('click',()=>{auto=false;setPhase(+b.dataset.ph)}));
+  setPhase(1);
+
+  cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',e=>{drag=true;auto=false;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{ if(!drag)return;
+    yaw-=(e.clientX-px)*.0055; pitch=Math.min(1.34,Math.max(.26,pitch-(e.clientY-py)*.004));
+    px=e.clientX;py=e.clientY;});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=false));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lw=0,lh=0;
+  function place(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h||(w===lw&&h===lh))return;lw=w;lh=h;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  function frame(){
+    place();
+    if(auto&&!reduce) yaw+=.0011;
+    R+=(Rt-R)*.07;
+    cam.position.set(Math.sin(yaw)*R*Math.cos(pitch-.38),Math.sin(pitch)*R*.68+40,Math.cos(yaw)*R*Math.cos(pitch-.38));
+    cam.lookAt(phase===2?95:-18,0,phase===3?-150:0);
+    r.render(sc,cam);
+    const w=host.clientWidth,h=host.clientHeight;
+    marks.forEach(m=>{
+      const q=m.v.clone().project(cam);
+      m.el.style.opacity=(q.z<1 && m.ph===phase)?1:0;
+      m.el.style.left=((q.x*.5+.5)*w)+'px';
+      m.el.style.top=((-q.y*.5+.5)*h)+'px';
+    });
+    requestAnimationFrame(frame);
+  }
+  place(); addEventListener('resize',place); frame();
+})();
+</script>
+
+</body></html>

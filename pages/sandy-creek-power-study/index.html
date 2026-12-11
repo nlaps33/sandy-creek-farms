@@ -1,0 +1,773 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sandy Creek Power Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: numbered engineering report — status block, findings, open-items register. Committed dark, Corridor Intelligence surface. */
+:root{
+ --bg:#070b11; --surface:#0d141d; --raise:#131d28; --line:rgba(255,255,255,.085);
+ --ink:#e8eef4; --dim:#93a3b3; --dim2:#677787;
+ --accent:#d98f3d; --blue:#5b9bdd; --green:#5cae87; --amber:#e8c34a; --red:#e2705f;
+ --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;margin:0}
+h1,h2,h3,h4{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:#0a121b}
+header{border-bottom:1px solid var(--line);background:linear-gradient(170deg,#0c1724 0%,var(--bg) 72%)}
+header .wrap{padding-block:30px 34px;display:flex;flex-direction:column;gap:22px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block}
+h1{font-size:clamp(25px,4.4vw,40px);font-weight:700;line-height:1.12;max-width:22ch}
+.sub{color:var(--dim);font-size:clamp(14.5px,1.9vw,16.5px);max-width:70ch}
+.statusblk{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.statusblk div{background:var(--surface);padding:13px 15px;min-width:0}
+.statusblk .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim2)}
+.statusblk .v{font-size:13.5px;margin-top:5px;line-height:1.35}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(10,18,27,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:0}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim2);text-decoration:none;padding:13px 11px;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+section{border-bottom:1px solid var(--line);scroll-margin-top:58px}
+section .wrap{padding-block:40px;display:flex;flex-direction:column;gap:20px}
+.shead{display:flex;flex-direction:column;gap:8px}
+.secno{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent)}
+.shead h2{font-size:clamp(20px,2.8vw,26px);font-weight:600}
+.lede{color:var(--dim);max-width:74ch}
+.lede b{color:var(--ink);font-weight:600}
+h3{font-size:16px;font-weight:600;margin-top:4px}
+.body{color:#c6d3de;font-size:14.2px;line-height:1.62;max-width:80ch}
+.body b{color:var(--ink);font-weight:600}
+
+.tw{overflow-x:auto;border:1px solid var(--line);min-width:0;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.3px;min-width:600px}
+caption{caption-side:top;text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--dim2);padding:11px 14px;background:var(--raise);border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--dim2);text-align:left;font-weight:600;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--raise);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;color:#c6d3de}
+tbody tr:last-child td{border-bottom:none}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+td b{color:var(--ink);font-weight:600}
+.tag{font-family:var(--mono);font-size:9.5px;padding:2px 7px;border-radius:2px;font-weight:600;white-space:nowrap;letter-spacing:.04em}
+.t-ok{background:rgba(92,174,135,.15);color:var(--green)}
+.t-pend{background:rgba(232,195,74,.14);color:var(--amber)}
+.t-open{background:rgba(226,112,95,.15);color:var(--red)}
+.t-inf{background:rgba(91,155,221,.14);color:var(--blue)}
+.pending{font-family:var(--mono);font-size:12px;color:var(--amber);letter-spacing:.04em;opacity:.85}
+.blank{display:inline-block;min-width:90px;border-bottom:1px dashed rgba(232,195,74,.5);height:1em;vertical-align:-2px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--surface);padding:18px 19px;min-width:0}
+.kpi .n{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.12}
+.kpi .l{font-size:12.3px;color:var(--dim);margin-top:6px;line-height:1.42}
+
+.note{display:flex;gap:13px;padding:16px 19px;border-left:3px solid var(--accent);background:rgba(217,143,61,.07);font-size:13.8px;line-height:1.56;color:#c6d3de}
+.note b{color:var(--ink)}
+.note.red{border-left-color:var(--red);background:rgba(226,112,95,.07)}
+.note.grn{border-left-color:var(--green);background:rgba(92,174,135,.07)}
+.note.blu{border-left-color:var(--blue);background:rgba(91,155,221,.07)}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);padding:19px;min-width:0;display:flex;flex-direction:column;gap:9px}
+.card h4{font-size:14.5px;font-weight:600}
+.card p{font-size:13.2px;color:var(--dim);line-height:1.55}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(298px,1fr));gap:18px}
+.stage{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--sc);padding:21px;display:flex;flex-direction:column;gap:11px;min-width:0}
+.stage.s1{--sc:var(--green)} .stage.s2{--sc:var(--blue)}
+.stage .sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.stage h3{font-size:16.5px;margin:0}
+.stage .who{font-family:var(--mono);font-size:10.5px;color:var(--sc);letter-spacing:.07em}
+.stage ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.stage li{font-size:13.2px;color:#c6d3de;display:flex;gap:9px;line-height:1.46}
+.stage li i{flex:0 0 4px;height:4px;border-radius:50%;background:var(--sc);margin-top:7px;display:block}
+.stage .amt{font-family:var(--mono);font-size:11.5px;color:var(--dim);padding-top:9px;border-top:1px solid var(--line)}
+
+.srcs{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.srcs a{color:var(--blue);text-decoration:none}
+.srcs a:hover{text-decoration:underline}
+footer{background:var(--surface)}
+footer .wrap{padding-block:26px 36px;display:flex;flex-direction:column;gap:12px}
+footer p{font-size:12.3px;color:var(--dim2);line-height:1.62;max-width:88ch}
+</style>
+
+<header>
+ <div class="wrap">
+  <div class="brandrow">
+   <div class="brand"><i></i>CORRIDOR INTELLIGENCE</div>
+   <div class="eyebrow">Preliminary power feasibility report</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px">
+   <h1>Sandy Creek Farms &mdash; routes to 100+ MW</h1>
+   <p class="sub">A desk assessment of every path to large-load power at a 1,822-acre tract in Grady County, Oklahoma, assembled from public records and public filings. It states what the record establishes, what it cannot, and exactly which document closes each remaining gap.</p>
+  </div>
+  <div class="statusblk">
+   <div><div class="k">PROJECT</div><div class="v">SCF-0412</div></div>
+   <div><div class="k">LOCATION</div><div class="v">T4N&ndash;R5W &middot; Grady Co., OK</div></div>
+   <div><div class="k">REVISION</div><div class="v">Rev 0 &middot; Dec 2026</div></div>
+   <div><div class="k">STATUS</div><div class="v" style="color:var(--amber)">Preliminary &mdash; desk only</div></div>
+   <div><div class="k">REFERENCE LOAD</div><div class="v">100 MW Phase 1</div></div>
+   <div><div class="k">BASIS</div><div class="v">Public records only</div></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <div class="wrap">
+  <a href="#s1">1.0 SUMMARY</a><a href="#s2">2.0 SITE</a><a href="#s3">3.0 LOAD</a><a href="#s4">4.0 UTILITY</a><a href="#s5">5.0 CAPACITY POSITION</a><a href="#s6">6.0 SCREENING</a><a href="#s7">7.0 INTERCONNECTION</a><a href="#s8">8.0 GAS</a><a href="#s9">9.0 SUBSTATION</a><a href="#s10">10.0 BEHIND-THE-METER</a><a href="#s11">11.0 WATER</a><a href="#s12">12.0 CORRIDOR</a><a href="#s13">13.0 REGULATORY</a><a href="#s14">14.0 SCHEDULE</a><a href="#s15">15.0 OPEN ITEMS</a><a href="#s16">16.0 STAGE 1 PACKAGE</a><a href="#s17">17.0 STRUCTURE</a><a href="#s18">18.0 CONCLUSION</a><a href="#s19">19.0 SOURCES</a>
+ </div>
+</nav>
+
+<section id="s1">
+ <div class="wrap">
+  <div class="shead"><p class="secno">1.0</p><h2>Executive summary</h2></div>
+  <div class="thesis">
+   <p class="t">Assessment conclusion: more likely than a comparable site to deliver 100 MW &mdash; by the fuel route, not the wire.</p>
+   <p>Stated as professional opinion on desk review, with confidence levels, reversal triggers and kill criteria set out in full at <b>Section 18.0</b>. The behind-the-meter gas path is the base case; the grid routes are parallel options run for optionality and queue position.</p>
+  </div>
+  <p class="lede"><b>The power advantage at this site is fuel, not queue position.</b> Two natural gas mainlines cross the tract on recorded easement. Oklahoma SB&nbsp;480, effective 1 July 2026, permits a qualifying business to build, own and operate generation serving its own load. A 500&nbsp;MW behind-the-meter plant using exactly that mechanism is already in development 20 miles away. For a developer facing 2029&ndash;2031 energization dates on conventional interconnection, a site that can generate behind the meter is a different asset class.</p>
+  <div class="kpis">
+   <div class="kpi"><div class="n">~20 MMcf/d</div><div class="l">gas required at 100&nbsp;MW &mdash; roughly 2% of one mainline's rated throughput</div></div>
+   <div class="kpi"><div class="n" style="color:var(--green)">~90 days</div><div class="l">SPP HILL decision target for loads of 50&nbsp;MW and above, effective 15 Jan 2026</div></div>
+   <div class="kpi"><div class="n" style="color:var(--amber)">36%</div><div class="l">planning reserve margin the regional G&amp;T must hold from winter 2026, against a capacity position already short</div></div>
+   <div class="kpi"><div class="n" style="color:var(--red)">~27%</div><div class="l">historical conversion of 100&nbsp;MW+ SPP load requests into service agreements</div></div>
+   <div class="kpi"><div class="n" style="color:var(--green)">~2 years</div><div class="l">schedule advantage of the fuel route over conventional interconnection, to first power</div></div>
+  </div>
+  <h3>Findings</h3>
+  <div class="body">
+   <p><b>1. Four routes to 100+ MW exist, and three of them did not exist eighteen months ago.</b> SPP's High Impact Large Load process, its paired-generation track, and a conditional curtailable bridge service all took effect in 2026, alongside Oklahoma's behind-the-meter statute. Any power assessment of this site written before 2026 understates what is available.</p>
+   <p style="margin-top:12px"><b>2. The serving utility is not established, and territory in this county is genuinely split.</b> Three candidates remain in play. Which one holds this premises changes the counterparty, the tariff and the timeline. This is the single highest-value open item and it closes for under $500.</p>
+   <p style="margin-top:12px"><b>3. If the incumbent is the rural cooperative, the grid route is the slowest of the four.</b> That cooperative's wholesale supplier is carrying a planning reserve margin requirement rising to 36% and is building over 500&nbsp;MW of new generation to cover its own members. It has no idle capacity to assign.</p>
+   <p style="margin-top:12px"><b>4. No party at this stage holds a confirmed capacity commitment, and this report does not claim one.</b> Capacity is a study output and the study requires a named load with a funded deposit. That is the developer's to bring, and Section 17.0 sets out the structure under which it happens.</p>
+   <p style="margin-top:12px"><b>5. The fuel route is roughly two years faster to first power than conventional interconnection.</b> Section 14.0 puts the behind-the-meter path at 24 to 30 months from developer commitment against 48 to 60 months for firm grid service in this region. On a 100&nbsp;MW campus that spread is the investment case, and it does not depend on a queue position or a network upgrade assignment.</p>
+   <p style="margin-top:12px"><b>6. On the gas side the site can run a competition; on the electric side it cannot.</b> There is one serving utility, whoever it proves to be, and no ability to shop. Against that, two mainlines cross the tract on its own easement and the surrounding basin carries a deep set of interstate, intrastate, gathering and producing counterparties &mdash; listed in Section 8.3 &mdash; for whom a 20&nbsp;MMcf/d firm offtake is an attractive piece of business.</p>
+  </div>
+ </div>
+</section>
+
+<section id="s2">
+ <div class="wrap">
+  <div class="shead"><p class="secno">2.0</p><h2>Site</h2>
+   <p class="lede">Figures reconciled to the county assessor roll and recorded instruments. Acreage carries a 0.28% variance against computed polygon area, disclosed rather than reconciled away.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 2.1 &mdash; SITE CHARACTERISTICS</caption>
+   <thead><tr><th>Parameter</th><th>Value</th><th>Basis</th></tr></thead>
+   <tbody>
+    <tr><td>Assessed acreage</td><td class="n" style="color:var(--ink)">1,822.0 ac</td><td>17 contiguous accounts, effectively one counterparty</td></tr>
+    <tr><td>Clear of floodplain and wetland</td><td class="n" style="color:var(--ink)">1,063.6 ac</td><td>Clipped to the deeded polygon, not a radius</td></tr>
+    <tr><td>Open ground</td><td class="n">1,197.3 ac &middot; 65.7%</td><td>Cropland and pasture &mdash; no clearing or timber disposal</td></tr>
+    <tr><td>FEMA Zone A</td><td class="n">700.8 ac &middot; 38.5%</td><td>Sandy Creek drainage; excluded from pad siting</td></tr>
+    <tr><td>Zoning</td><td><span class="tag t-ok">NONE APPLICABLE</span></td><td>No county zoning; commissioners voted against a planning commission, 28 Sept 2026</td></tr>
+    <tr><td>Gas mainlines on tract</td><td class="n" style="color:var(--ink)">2</td><td>Recorded easement; one reported at 36-inch diameter</td></tr>
+    <tr><td>Nearest transmission</td><td class="n">138 kV &middot; ~500 ft</td><td><span class="tag t-pend">REPORTED &mdash; OWNER AND RATING PENDING</span></td></tr>
+    <tr><td>Mapped 138 kV nodes</td><td class="n">5 within 16 mi</td><td>Nearest at 2.2 mi</td></tr>
+    <tr><td>Site cost to pad-ready</td><td class="n">$26.4M&ndash;$77.9M</td><td>$47.6M midpoint at 100&nbsp;MW; $476k per MW</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section id="s3">
+ <div class="wrap">
+  <div class="shead"><p class="secno">3.0</p><h2>Load assumptions</h2>
+   <p class="lede">A reference case only. The developer's actual load profile replaces this and drives every study that follows.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 3.1 &mdash; REFERENCE LOAD CASE</caption>
+   <thead><tr><th>Parameter</th><th>Phase 1</th><th>Phase 2</th><th>Ultimate</th></tr></thead>
+   <tbody>
+    <tr><td>IT load</td><td class="n" style="color:var(--ink)">100 MW</td><td class="n">250 MW</td><td class="n">1 GW+</td></tr>
+    <tr><td>Fenced campus</td><td class="n">150.5 ac</td><td class="n">345 ac</td><td class="n">~1,150 ac</td></tr>
+    <tr><td>Data hall pods</td><td class="n">4 &times; 25 MW</td><td class="n">10</td><td class="n">~40</td></tr>
+    <tr><td>Developer load factor</td><td colspan="3"><span class="pending">PENDING &mdash; developer input</span></td></tr>
+    <tr><td>Ramp schedule</td><td colspan="3"><span class="pending">PENDING &mdash; developer input</span></td></tr>
+    <tr><td>Target energization</td><td colspan="3"><span class="pending">PENDING &mdash; developer input</span></td></tr>
+    <tr><td>Firm vs curtailable tolerance</td><td colspan="3"><span class="pending">PENDING &mdash; governs whether Route 2 is viable</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note blu"><div><b>The last row decides more than it appears to.</b> SPP's conditional service lets a load energise early on curtailable terms. A tenant that can shed or shift load treats that as a years-earlier start date. A tenant that cannot will refuse it outright. Nothing else in this report can be sequenced until that tolerance is known.</div></div>
+ </div>
+</section>
+
+<section id="s4">
+ <div class="wrap">
+  <div class="shead"><p class="secno">4.0</p><h2>Serving utility determination</h2>
+   <p class="lede">Unresolved, and governing. Site documents in circulation have named three different providers. Territory in this county is split, so the question is settled by a certified map rather than by inference.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 4.1 &mdash; CANDIDATE SERVING UTILITIES</caption>
+   <thead><tr><th>Candidate</th><th>Evidence</th><th>Consequence if confirmed</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td><b>Rural Electric Cooperative</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">Lindsay, OK</span></td>
+     <td>Serves Grady, Garvin, McClain, Carter, Murray and Stephens counties. ~11,967 customers; 437,242&nbsp;MWh sold in 2020; industrial 0.09% of mix.</td>
+     <td>A 100&nbsp;MW campus consumes roughly <b>1.6&ndash;2.0&times; the cooperative's entire annual energy sales</b>. Real counterparties become its G&amp;T and SPP.</td><td><span class="tag t-pend">LIKELY</span></td></tr>
+    <tr><td><b>PSO / AEP</b></td>
+     <td>Lists Chickasha, Tuttle, Ninnekah and Rush Springs &mdash; all Grady County &mdash; among cities served. Rush Springs is ~15 mi south-west of the tract.</td>
+     <td>Investor-owned counterparty with its own large-load proposal before the Commission.</td><td><span class="tag t-pend">POSSIBLE</span></td></tr>
+    <tr><td><b>OG&amp;E</b></td>
+     <td>Transmission owner at the Minco 345&nbsp;kV substation in this county. Filed Oklahoma's large-load tariff June 2026; contracted with Google for three Oklahoma data centers, April 2026.</td>
+     <td>Cleanest path &mdash; a filed tariff, a 345&nbsp;kV asset in county, and demonstrated large-load contracting.</td><td><span class="tag t-pend">POSSIBLE</span></td></tr>
+    <tr><td><b>Western Farmers Electric Co-op</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">Anadarko, OK &middot; ~30 mi W</span></td>
+     <td>G&amp;T serving 21 member cooperatives plus Altus AFB.</td>
+     <td>If the cooperative is the retail utility, WFEC is the wholesale supplier and the entity whose reserve margin this load must fit inside. See Section 5.0.</td><td><span class="tag t-inf">SUPPLIER</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note red"><div><b>Nothing downstream of this table is reliable until territory is confirmed.</b> A certified service-territory map and a written service-availability response settle it for under $500 in two to three weeks. If the answer is the cooperative, the investor-owned tariffs that most of the market is modelling against do not apply at all.</div></div>
+ </div>
+</section>
+
+<section id="s5">
+ <div class="wrap">
+  <div class="shead"><p class="secno">5.0</p><h2>Regional capacity position</h2>
+   <p class="lede">Published figures for the cooperative supply chain, which is the likeliest counterparty. This section exists because a capacity answer that ignores the supplier's own position is not an answer.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 5.1 &mdash; WFEC CAPACITY POSITION, PER 2025 ANNUAL REPORT</caption>
+   <thead><tr><th>Measure</th><th>Value</th><th>Note</th></tr></thead>
+   <tbody>
+    <tr><td>Owned generation</td><td class="n" style="color:var(--ink)">1,303 MW</td><td>Gas and coal</td></tr>
+    <tr><td>Total combined capacity</td><td class="n" style="color:var(--ink)">2,352 MW</td><td>Including purchases and accredited solar and wind</td></tr>
+    <tr><td>Coincident peak demand</td><td class="n">~1,900&ndash;2,330 MW</td><td>Range across 2021&ndash;2025, winter and summer</td></tr>
+    <tr><td>Member energy sales</td><td class="n">12,097 GWh</td><td>2025, across 21 member cooperatives</td></tr>
+    <tr><td><b>Planning reserve margin requirement</b></td><td class="n" style="color:var(--red)">rising to 36%</td><td><b>From winter 2026, per SPP</b></td></tr>
+    <tr><td>Hugo Plant addition</td><td class="n">404 MW</td><td>Commercial operation 2029; 43-mile supply pipeline by Q3 2028</td></tr>
+    <tr><td>Roulet units, Anadarko</td><td class="n">~200 MW</td><td>Units 12 &amp; 13 Sept 2026; Units 1 &amp; 2 late 2026</td></tr>
+    <tr><td>Board-authorised additional generation</td><td class="n">475 MW</td><td>In response to the reserve margin increase</td></tr>
+    <tr><td>Completed Dec 2025</td><td class="n">250 MW solar + 252 MW storage</td><td>Skeleton Creek</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note red"><div><b>Read together, these figures say the supplier is capacity-short for its existing members before any new large load is considered.</b> At a 36% reserve margin against a peak near 2,330&nbsp;MW, the accredited capacity requirement approaches 3,170&nbsp;MW against roughly 2,352&nbsp;MW held &mdash; which is why over 500&nbsp;MW of new generation is being built. A 100&nbsp;MW load would itself oblige roughly 136&nbsp;MW of additional accredited capacity. <b>This does not kill the cooperative route; it dates it.</b> It is the strongest single argument for pairing this load with its own generation.</div></div>
+ </div>
+</section>
+
+<section id="s6">
+ <div class="wrap">
+  <div class="shead"><p class="secno">6.0</p><h2>Capacity screening &mdash; what could be available</h2>
+   <p class="lede">This section does what a funded study will later do precisely: it <b>bounds</b> what capacity could plausibly exist on each route, using only published figures, and states the confidence attaching to each band. Every calculation is shown so that a reviewing engineer can check it rather than take it.</p></div>
+
+  <h3>6.1 &mdash; Band A: thermal capability of the adjacent 138 kV circuit</h3>
+  <div class="body">
+   <p>A 138&nbsp;kV circuit built on conductor common to this class &mdash; 795&nbsp;kcmil ACSR and similar &mdash; carries on the order of <b>140 to 250 MVA</b> depending on conductor selection, the operating temperature the owner permits, and ambient assumptions. A 100&nbsp;MW load therefore sits <b>within the thermal capability of a single circuit</b> with margin.</p>
+   <p style="margin-top:11px">That is the least interesting fact about it. <b>On a load of this size the binding constraint is almost never the wire.</b> It is the capacity of the source substations behind the circuit, the contingency performance of the surrounding network, and the prior requests already assigned against the same headroom. Thermal capability establishes only that the delivery point is not disqualified on its face.</p>
+   <p style="margin-top:11px"><span class="pending">CONFIDENCE: LOW &mdash; conductor, rating, ownership and present loading all unverified. Closes under open item 2.</span></p>
+  </div>
+
+  <h3>6.2 &mdash; Band B: cooperative system headroom</h3>
+  <div class="tw"><table>
+   <caption>TABLE 6.1 &mdash; DERIVED SYSTEM PEAK, RURAL ELECTRIC COOPERATIVE</caption>
+   <thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead>
+   <tbody>
+    <tr><td>Published annual energy sold</td><td class="n">437,242 MWh &middot; 2020</td><td class="n">&mdash;</td></tr>
+    <tr><td>Average demand</td><td class="n">437,242 &divide; 8,760 h</td><td class="n" style="color:var(--ink)">49.9 MW</td></tr>
+    <tr><td>Load factor assumption</td><td class="n">45&ndash;55%, typical rural distribution</td><td class="n">&mdash;</td></tr>
+    <tr><td><b>Derived system peak</b></td><td class="n">49.9 &divide; 0.45 to 49.9 &divide; 0.55</td><td class="n" style="color:var(--amber)"><b>~91 to 111 MW</b></td></tr>
+    <tr><td><b>Reference load as a share of that peak</b></td><td class="n">100 MW &divide; ~100 MW</td><td class="n" style="color:var(--red)"><b>~100%</b></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note red"><div><b>A single 100 MW campus would roughly double the entire cooperative's system peak.</b> This is not a criticism of the cooperative; it is a statement about scale. It establishes that this load cannot be a distribution-level connection under any circumstances. It is a transmission-level interconnection that the generation-and-transmission cooperative and SPP must serve, and the retail cooperative's role becomes contractual rather than physical. <b>Indicative distribution headroom: effectively zero.</b></div></div>
+
+  <h3>6.3 &mdash; Band C: wholesale supply headroom</h3>
+  <div class="tw"><table>
+   <caption>TABLE 6.2 &mdash; WFEC ACCREDITED CAPACITY POSITION, SCREENING ARITHMETIC</caption>
+   <thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead>
+   <tbody>
+    <tr><td>Coincident peak, upper of published range</td><td class="n">&mdash;</td><td class="n">2,330 MW</td></tr>
+    <tr><td>Planning reserve margin from winter 2026</td><td class="n">&mdash;</td><td class="n" style="color:var(--red)">36%</td></tr>
+    <tr><td><b>Accredited capacity requirement</b></td><td class="n">2,330 &times; 1.36</td><td class="n" style="color:var(--ink)"><b>3,169 MW</b></td></tr>
+    <tr><td>Total combined capacity held</td><td class="n">&mdash;</td><td class="n">2,352 MW</td></tr>
+    <tr><td><b>Present gap</b></td><td class="n">3,169 &minus; 2,352</td><td class="n" style="color:var(--red)"><b>~817 MW short</b></td></tr>
+    <tr><td>Announced additions through 2029</td><td class="n">Roulet ~200 gross, Hugo 404, less 74 retired</td><td class="n">~530 MW</td></tr>
+    <tr><td><b>Position after announced additions</b></td><td class="n">2,882 vs 3,169 required</td><td class="n" style="color:var(--amber)"><b>~287 MW short</b></td></tr>
+    <tr><td>Requirement added by a 100 MW third-party load</td><td class="n">100 &times; 1.36</td><td class="n">136 MW</td></tr>
+    <tr><td><b>Position with this load added</b></td><td class="n">&mdash;</td><td class="n" style="color:var(--red)"><b>~423 MW short</b></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note red"><div><b>On published figures, the wholesale supplier's announced build does not create headroom for a 100 MW third-party load at any point through 2029.</b> It closes a shortfall the supplier already carries for its existing members. <b>Indicative wholesale headroom: negative.</b> This is an order-of-magnitude screen rather than a resource adequacy study &mdash; accreditation ratios for solar, wind and storage differ from nameplate, the peak forecast will have moved, and purchased capacity may not be fully reflected. The direction of the finding is robust even if the figure is not: <b>a load arriving at this supplier without its own generation is arriving at the wrong time.</b></div></div>
+
+  <h3>6.4 &mdash; Band D: gas-fired generation on the tract</h3>
+  <div class="tw"><table>
+   <caption>TABLE 6.3 &mdash; FUEL REQUIREMENT AGAINST MAINLINE CAPABILITY</caption>
+   <thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead>
+   <tbody>
+    <tr><td>Fuel demand, 100 MW, mid-case machine</td><td class="n">see Table 8.1</td><td class="n" style="color:var(--ink)">~20 MMcf/d</td></tr>
+    <tr><td>Rated capability, reference mainline</td><td class="n">36-inch, 200-mile system</td><td class="n">~1,100 MMcf/d</td></tr>
+    <tr><td><b>Share of one line required</b></td><td class="n">20 &divide; 1,100</td><td class="n" style="color:var(--green)"><b>~1.8%</b></td></tr>
+    <tr><td>Mainlines crossing the tract</td><td class="n">on recorded easement</td><td class="n" style="color:var(--green)">2</td></tr>
+    <tr><td>Lateral required to reach fuel</td><td class="n">&mdash;</td><td class="n" style="color:var(--green)">none</td></tr>
+    <tr><td>Pressure relationship</td><td class="n">800&ndash;1,200 psig available vs 300&ndash;600 required</td><td class="n" style="color:var(--green)">reduce, not boost</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>Indicative fuel headroom: the requirement is small relative to the asset.</b> The binding question is not whether the pipe can physically carry the volume &mdash; at under 2% of rated capability it plainly can &mdash; but how much firm transport is uncommitted and on what terms a tap is permitted. Both are answerable by the operator in 30 to 60 days at nominal cost. <b>No other route to power at this site has a question that cheap standing between it and an answer.</b></div></div>
+
+  <h3>6.5 &mdash; Screening verdict</h3>
+  <div class="tw"><table>
+   <caption>TABLE 6.4 &mdash; ROUTE SCREENING SUMMARY</caption>
+   <thead><tr><th>Route</th><th>Indicative capacity position</th><th>Binding constraint</th><th>Confidence</th></tr></thead>
+   <tbody>
+    <tr><td><b>Behind-the-meter gas</b></td><td style="color:var(--green)"><b>Plausible &mdash; requirement is ~2% of one line</b></td><td>Uncommitted firm transport; air permit</td><td><span class="tag t-pend">MODERATE</span></td></tr>
+    <tr><td><b>HILLGA paired generation</b></td><td style="color:var(--green)"><b>Plausible &mdash; solves the supplier's own problem</b></td><td>Generation within two substations; 5-year COD</td><td><span class="tag t-pend">MODERATE</span></td></tr>
+    <tr><td><b>CHILLS curtailable bridge</b></td><td style="color:var(--amber)"><b>Unknown &mdash; depends on unassigned headroom</b></td><td>Available transmission capacity after prior requests</td><td><span class="tag t-open">LOW</span></td></tr>
+    <tr><td><b>Conventional firm service</b></td><td style="color:var(--red)"><b>Constrained through at least 2029 if the supplier is the cooperative G&amp;T</b></td><td>Wholesale accredited capacity; network upgrades</td><td><span class="tag t-pend">MODERATE</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note"><div><b>The screening finding, in one sentence.</b> The grid routes at this site are constrained by a wholesale supplier that is short for its own members before this load is considered, while the fuel route needs roughly two per cent of a pipeline that already crosses the property on recorded easement. <b>That asymmetry is the reason to look at this site rather than the next one</b> &mdash; and it is the opposite of the conclusion a reviewer would reach from proximity to the 138&nbsp;kV line alone.</div></div>
+ </div>
+</section>
+
+<section id="s7">
+ <div class="wrap">
+  <div class="shead"><p class="secno">7.0</p><h2>Interconnection pathways</h2>
+   <p class="lede">Three of the four mechanisms below took effect during 2026. A developer working from a 2024 or 2025 understanding of SPP will materially misjudge this site.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 7.1 &mdash; AVAILABLE MECHANISMS</caption>
+   <thead><tr><th>Mechanism</th><th>Effective</th><th>Terms</th><th>Fit</th></tr></thead>
+   <tbody>
+    <tr><td><b>HILL</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">SPP Attachment BA</span></td><td class="n">15 Jan 2026</td>
+     <td>Applies to loads of 50&nbsp;MW+ above 69&nbsp;kV or 10&nbsp;MW+ at 69&nbsp;kV and below. Adds supplemental load connection and delivery point studies. Target of about 90 days to support an interconnection decision. Requires load forecasts, remote disconnect, phasor measurement and ride-through.</td>
+     <td><span class="tag t-ok">APPLIES</span></td></tr>
+    <tr><td><b>CHILLS</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">Conditional HILL Service</span></td><td class="n">1 Jul 2026</td>
+     <td>Curtailable bridge service. The load connects on available transmission capacity and operates while firm network upgrades are built, for a term of up to seven years. Not planned-for service.</td>
+     <td><span class="tag t-ok">BRIDGE</span></td></tr>
+    <tr><td><b>HILLGA</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">SPP Attachment BB</span></td><td class="n">15 Jan 2026</td>
+     <td>Accelerated assessment for generation built to support a HILL load, where that generation sits within two substations of the load. 150-day review. Generation must reach commercial operation within five years and roll into the standard queue.</td>
+     <td><span class="tag t-ok">APPLIES</span></td></tr>
+    <tr><td><b>Attachment AX</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">Provisional load</span></td><td class="n">10 Oct 2025</td>
+     <td>Permits study of load lacking sufficient existing designated resources where supporting generation is expected online. Does not guarantee firm service. <b>Network upgrade costs are assigned directly and temporarily to the requesting load rather than socialised.</b></td>
+     <td><span class="tag t-pend">COST RISK</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note"><div><b>Queue context.</b> SPP has received roughly 26.4&nbsp;GW of load interconnection requests above 100&nbsp;MW since 2020, including about 9&nbsp;GW of data centers. Historically only around 27% converted into service agreements. Queue position has value, and it is cheap to take relative to what follows.</div></div>
+ </div>
+</section>
+
+<section id="s8">
+ <div class="wrap">
+  <div class="shead"><p class="secno">8.0</p><h2>Natural gas supply</h2>
+   <p class="lede">The determining section of this report. Two mainlines cross the tract on recorded easement, which means no lateral to build and no third-party land to acquire.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 8.1 &mdash; FUEL DEMAND AT 100 MW CONTINUOUS, BY MACHINE TYPE</caption>
+   <thead><tr><th>Technology</th><th>Heat rate, Btu/kWh HHV</th><th>MMBtu/hr</th><th>Gas per day</th></tr></thead>
+   <tbody>
+    <tr><td>Combined cycle</td><td class="n">~6,700</td><td class="n">670</td><td class="n" style="color:var(--green)">~16 MMcf/d</td></tr>
+    <tr><td>Reciprocating gas engines</td><td class="n">~8,400</td><td class="n">840</td><td class="n">~20 MMcf/d</td></tr>
+    <tr><td>Aeroderivative simple cycle</td><td class="n">~9,000</td><td class="n">900</td><td class="n">~21.6 MMcf/d</td></tr>
+    <tr><td>Frame simple cycle</td><td class="n">~10,500</td><td class="n">1,050</td><td class="n" style="color:var(--amber)">~25 MMcf/d</td></tr>
+   </tbody>
+  </table></div>
+  <div class="tw"><table>
+   <caption>TABLE 8.2 &mdash; MAINLINE CONTEXT AND OPEN ITEMS</caption>
+   <thead><tr><th>Parameter</th><th>Position</th></tr></thead>
+   <tbody>
+    <tr><td>Reference mainline</td><td>A 200-mile, 36-inch system through this county rated near <b>1.1 Bcf/d</b>. Operating control passed to Howard Energy Partners in 2025.</td></tr>
+    <tr><td>Share required at 100 MW</td><td><b>Roughly 2% of one line's rated throughput.</b> This is a small ask on a large pipe, and it is the single most favourable fact in this report.</td></tr>
+    <tr><td>Pressure</td><td>Interstate mainlines typically operate at 800&ndash;1,200&nbsp;psig against a turbine inlet requirement of 300&ndash;600&nbsp;psig. The station reduces pressure rather than boosting it &mdash; the favourable direction, and a materially cheaper station.</td></tr>
+    <tr><td>Operator identity, both lines</td><td><span class="pending">PENDING &mdash; from recorded easement instruments</span></td></tr>
+    <tr><td>Uncommitted firm transport capacity</td><td><span class="pending">PENDING &mdash; non-public; operator response only</span></td></tr>
+    <tr><td>Existing receipt or delivery point near tract</td><td><span class="pending">PENDING &mdash; determines whether a new tap is required</span></td></tr>
+    <tr><td>Interconnect terms and tap feasibility</td><td><span class="pending">PENDING &mdash; operator response</span></td></tr>
+    <tr><td>Existing taps or meter stations on the tract</td><td><b>Landowner-reported; unverified.</b> If present, these are almost certainly farm taps or production receipt points at a few Mcf per day &mdash; two to three orders of magnitude below a 20&nbsp;MMcf/d requirement, which needs a metering and regulating station rather than a tap. Their value is not capacity but <b>precedent</b>: an established operator relationship, access and easement terms already agreed at this location, a named point of contact, and possibly a station site capable of expansion. <span class="pending">PENDING &mdash; count, size, operator of record, and whether they are delivery points taking gas off the line or receipt points putting gas into it</span></td></tr>
+    <tr><td>Gathering systems on or near the tract</td><td><span class="pending">PENDING &mdash; production receipt points would imply gathering lines, a separate lower-pressure supply option distinct from mainline transport</span></td></tr>
+    <tr><td>Gas supply, separate from transport</td><td><span class="pending">PENDING &mdash; marketer or producer contract; a distinct agreement from firm transportation</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>Design capacity is not available capacity, and this report does not conflate them.</b> What is uncommitted on either line is non-public and only the operator can answer it. That answer is obtainable in 30 to 60 days at nominal cost, and it is the hinge on which the fastest route to power turns.</div></div>
+  <h3>8.3 &mdash; Counterparty set</h3>
+  <p class="lede">This basin is among the most heavily gathered and transported in the country, which means the tract is not dependent on a single operator's appetite. The two lines on the easement are the starting point; the wider set below is who else could deliver molecules or transport to the fence. <b>Competition among them is the seller's leverage.</b></p>
+  <div class="tw"><table>
+   <caption>TABLE 8.3 &mdash; NATURAL GAS COUNTERPARTIES, ANADARKO BASIN / GRADY COUNTY</caption>
+   <thead><tr><th>Counterparty</th><th>Role</th><th>Why relevant here</th><th>What to request</th></tr></thead>
+   <tbody>
+    <tr><td><b>Midship Pipeline</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">Howard Energy Partners</span></td><td>Interstate transmission &middot; FERC</td><td>200-mile, 36-inch system rated near 1.1 Bcf/d running through this county. Built to move Anadarko Basin supply to Gulf Coast markets. Operating control passed to HEP in 2025.</td><td>Interconnect feasibility; uncommitted firm transport; tap terms</td></tr>
+    <tr><td><b>Enable Oklahoma Intrastate Transmission</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">Energy Transfer</span></td><td>Oklahoma intrastate</td><td>The intrastate system across central and western Oklahoma. <b>An Energy Transfer connection is reported as the fuel supply for the 500 MW behind-the-meter plant 20 miles away</b> &mdash; a direct precedent for exactly this use.</td><td>Interconnect feasibility; intrastate transport terms</td></tr>
+    <tr><td><b>ONEOK Gas Transportation</b></td><td>Oklahoma intrastate &middot; G&amp;P</td><td>Major Mid-Continent gatherer, processor and intrastate transporter with long-standing Oklahoma assets.</td><td>Delivery feasibility to the tract; supply options</td></tr>
+    <tr><td><b>Southern Star Central Gas Pipeline</b></td><td>Interstate transmission</td><td>Interstate system serving Oklahoma and Kansas markets.</td><td>Proximity of nearest facility; delivery feasibility</td></tr>
+    <tr><td><b>Targa Resources</b></td><td>Gathering &amp; processing</td><td>Large Anadarko Basin gathering and processing footprint; residue gas is a supply source.</td><td>Residue availability; delivery point proximity</td></tr>
+    <tr><td><b>Phillips 66</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">formerly DCP Midstream</span></td><td>Gathering &amp; processing</td><td>Historic Oklahoma gathering systems; residue gas supply.</td><td>Residue availability; delivery point proximity</td></tr>
+    <tr><td><b>Williams</b></td><td>Gathering &amp; processing</td><td>Mid-Continent gathering and processing presence.</td><td>Delivery feasibility; supply options</td></tr>
+    <tr><td><b>Basin producers</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">SCOOP / STACK operators</span></td><td>Molecules, not transport</td><td>Supply is a separate contract from transport. A long-term supply agreement with a producer or marketer is what fixes fuel cost, and this basin has a deep set of counterparties to bid against each other.</td><td>Term supply quotes; price structure</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>This is the structural advantage that distance to a transmission line cannot match.</b> On the electric side the site has one serving utility, whoever that turns out to be, and no ability to shop. On the gas side it has two lines on its own easement and a basin full of transporters, processors and producers who compete for load of this size. <b>A 20 MMcf/d firm offtake is an attractive counterparty for every operator in this table</b> &mdash; it is steady, it is creditworthy once a hyperscale tenant stands behind it, and it does not move with the rig count.</div></div>
+  <div class="note"><div><b>Two contracts, not one.</b> Transport moves the gas; supply buys the molecules. They are separate agreements with separate counterparties and separate pricing, and a feasibility response covering only one of them leaves the fuel question half-answered. Open items 10 and 11 in Section 15.0 treat them separately for that reason.</div></div>
+ </div>
+</section>
+
+<section id="s9">
+ <div class="wrap">
+  <div class="shead"><p class="secno">9.0</p><h2>On-site substation and switchyard</h2>
+   <p class="lede">The developer has indicated it would build its own substation. That is normal above roughly 50&nbsp;MW &mdash; utilities rarely build customer substations at this scale &mdash; and it materially improves the site's position. Sizing below is a desk estimate scaled to the reference load and to ultimate buildout.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 9.1 &mdash; SUBSTATION SCALING, PHASE 1 THROUGH ULTIMATE</caption>
+   <thead><tr><th>Parameter</th><th>Phase 1 &middot; 100 MW</th><th>Phase 2 &middot; 250 MW</th><th>Ultimate &middot; 500 MW+</th></tr></thead>
+   <tbody>
+    <tr><td>Service voltage</td><td class="n">138 kV</td><td class="n">138 kV, likely dual circuit</td><td class="n" style="color:var(--amber)">345 kV</td></tr>
+    <tr><td>Installed transformer capacity</td><td class="n">~270 MVA &middot; 6 &times; 45</td><td class="n">~600 MVA</td><td class="n">~1,100 MVA</td></tr>
+    <tr><td>Substation and switchyard land</td><td class="n">~7 ac</td><td class="n">~14 ac</td><td class="n">~25&ndash;30 ac</td></tr>
+    <tr><td>Indicative capital cost</td><td class="n">$12&ndash;20M</td><td class="n">$30&ndash;50M</td><td class="n">$60&ndash;120M</td></tr>
+    <tr><td>Transformer lead time</td><td class="n" style="color:var(--red)">18&ndash;22 mo</td><td class="n" style="color:var(--red)">18&ndash;22 mo</td><td class="n" style="color:var(--red)">24&ndash;36 mo &middot; 345 kV autos</td></tr>
+    <tr><td>Gen-tie length from reported line</td><td class="n" style="color:var(--green)">~500 ft</td><td class="n" style="color:var(--green)">~500 ft</td><td class="n">routing to a 345 kV source</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note"><div><b>The voltage step is the fact worth surfacing early.</b> A 100&nbsp;MW campus is comfortably a 138&nbsp;kV interconnection. <b>A 500&nbsp;MW campus is not</b> &mdash; at that scale the service moves to 345&nbsp;kV, which points at the Minco corridor roughly 35 miles north rather than the line adjacent to the tract. A developer underwriting a phased campus to 500&nbsp;MW should price a second, higher-voltage interconnection in the later phases, or carry the later phases behind the meter on gas. The site supports either; the package should not imply that one 138&nbsp;kV delivery point carries the whole buildout.</div></div>
+  <div class="note grn"><div><b>Why developer ownership helps this transaction.</b> It moves the largest single line item &mdash; a $12&ndash;20M customer substation at Phase 1 &mdash; off the seller's obligation, and it puts the build schedule under the party that controls the capital. It also removes the largest source of spread from the seller-side cost model. The point of interconnection, at their line or at the fence, is negotiated rather than given, and it determines who pays for what on either side of that boundary.</div></div>
+ </div>
+</section>
+
+<section id="s10">
+ <div class="wrap">
+  <div class="shead"><p class="secno">10.0</p><h2>Behind-the-meter generation</h2>
+   <p class="lede">The route with a working local precedent at five times the contemplated load.</p></div>
+  <div class="cols">
+   <div class="card"><h4>The statute</h4><p>Oklahoma SB&nbsp;480, effective 1 July 2026, expands behind-the-meter generation: a qualifying business may build, own and operate generation to serve its own load rather than depending on the public grid.</p></div>
+   <div class="card"><h4>The precedent, 20 miles away</h4><p>Lightfield Energy is developing a 500&nbsp;MW on-site natural gas plant at the Chickasha Airport Industrial Park, fed by an Energy Transfer connection, explicitly under SB&nbsp;480 to serve a co-located data center. ~280 acres acquired, ~200 for plant and campus. Reported combined investment above $3.5&nbsp;billion.</p></div>
+   <div class="card"><h4>The phasing model</h4><p>That project is phased at roughly 125&ndash;150&nbsp;MW every six months, with the first phase expected within 18&ndash;24 months of announcement. A 100&nbsp;MW campus here is one phase of that template.</p></div>
+   <div class="card"><h4>The regulatory consequence</h4><p>Oklahoma's large-load statute expressly excludes entities building behind-the-meter generation from the large load customer definition. Electing this route removes the 75&nbsp;MW tariff regime and its notice obligations entirely.</p></div>
+  </div>
+  <div class="tw"><table>
+   <caption>TABLE 10.1 &mdash; BEHIND-THE-METER OPEN ITEMS</caption>
+   <thead><tr><th>Item</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Machine selection and configuration</td><td><span class="pending">PENDING &mdash; follows the gas pressure and volume answer</span></td></tr>
+    <tr><td>ODEQ air permit path and duration</td><td>Major-source review expected; 90&ndash;270 days on comparable permits. <span class="tag t-pend">SCOPE PENDING</span></td></tr>
+    <tr><td>Capital cost of generation</td><td><span class="pending">PENDING &mdash; not estimated in this revision</span></td></tr>
+    <tr><td>Standby or backup service from the serving utility</td><td><span class="pending">PENDING &mdash; a separate tariff question from full requirements service</span></td></tr>
+    <tr><td>Water for generation cooling, additive to campus demand</td><td><span class="pending">PENDING &mdash; campus demand alone is 0.1&ndash;0.4 MGD closed-loop against 1.1&ndash;2.2 MGD open evaporative</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note"><div><b>Distinguish this from backup generation.</b> The 44 standby sets in the campus model are reciprocating diesel units sized for outage ride-through and are a different machine, a different fuel and a different permit from the gas turbines contemplated here. Conflating the two is the most common error in packages of this type.</div></div>
+ </div>
+</section>
+
+<section id="s11">
+ <div class="wrap">
+  <div class="shead"><p class="secno">11.0</p><h2>Water supply</h2>
+   <p class="lede">This section is substantially revised at Rev 0 following landowner-reported information. Water had been the least-established item in the record and the basis of a kill criterion. <b>On the information now available it moves from the site's weakest position to one of its stronger ones</b> &mdash; subject to the permit record, which has not yet been pulled.</p></div>
+
+  <div class="note blu"><div><b>Landowner-reported, not verified.</b> The owners report several irrigation lines distributed across the farm and several large frac ponds in place. Both are reported rather than inspected, and neither has been confirmed against the permit record or a site visit. They are treated here as credible leads that materially change what the permit search is expected to return, not as established facts.</div></div>
+
+  <h3>11.1 &mdash; Aquifer position</h3>
+  <div class="body">
+   <p>The tract sits in Grady County, one of fourteen counties overlying the <b>Rush Springs aquifer</b> &mdash; roughly 4,972 square miles of bedrock aquifer that the federal survey records as supporting irrigation, municipal, livestock and, material here, <b>industrial and self-supplied industrial use</b>. Industrial withdrawal from this aquifer is an established use rather than a novel one, which matters when a change of purpose is sought.</p>
+  </div>
+
+  <h3>11.2 &mdash; Allocation entitlement</h3>
+  <div class="body">
+   <p>Oklahoma allocates groundwater by formula: <b>annual allocation equals overlying acres multiplied by the Equal Proportionate Share</b> set for that aquifer. The published EPS range for Rush Springs is 1.0 to 2.0 acre-feet per acre per year. Applied to this tract, the arithmetic is as follows.</p>
+  </div>
+  <div class="tw"><table>
+   <caption>TABLE 11.1 &mdash; DERIVED GROUNDWATER ENTITLEMENT, SCREENING ARITHMETIC</caption>
+   <thead><tr><th>Step</th><th>Calculation</th><th>Low EPS 1.0</th><th>High EPS 2.0</th></tr></thead>
+   <tbody>
+    <tr><td>Overlying acres</td><td class="n">assessed tract</td><td class="n">1,822.0</td><td class="n">1,822.0</td></tr>
+    <tr><td>Annual allocation</td><td class="n">acres &times; EPS</td><td class="n">1,822 AF/yr</td><td class="n">3,644 AF/yr</td></tr>
+    <tr><td>Converted to gallons</td><td class="n">&times; 325,851 gal/AF</td><td class="n">594M gal/yr</td><td class="n">1,187M gal/yr</td></tr>
+    <tr><td><b>Daily equivalent</b></td><td class="n">&divide; 365</td><td class="n" style="color:var(--green)"><b>~1.63 MGD</b></td><td class="n" style="color:var(--green)"><b>~3.25 MGD</b></td></tr>
+   </tbody>
+  </table></div>
+  <div class="tw"><table>
+   <caption>TABLE 11.2 &mdash; ENTITLEMENT AGAINST DEMAND AT 100 MW</caption>
+   <thead><tr><th>Cooling architecture</th><th>Demand</th><th>Covered at EPS 1.0?</th><th>Covered at EPS 2.0?</th></tr></thead>
+   <tbody>
+    <tr><td>Closed-loop / air-assisted</td><td class="n">0.1&ndash;0.4 MGD</td><td class="n" style="color:var(--green)">Yes &mdash; 4&times; to 16&times;</td><td class="n" style="color:var(--green)">Yes &mdash; 8&times; to 32&times;</td></tr>
+    <tr><td>Closed-loop evaporative</td><td class="n">0.4&ndash;0.9 MGD</td><td class="n" style="color:var(--green)">Yes &mdash; ~2&times; to 4&times;</td><td class="n" style="color:var(--green)">Yes &mdash; ~4&times; to 8&times;</td></tr>
+    <tr><td>Open evaporative</td><td class="n">1.1&ndash;2.2 MGD</td><td class="n" style="color:var(--amber)">Marginal at the low end</td><td class="n" style="color:var(--green)">Yes</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>On the allocation formula alone, the tract's own groundwater entitlement covers a closed-loop 100 MW campus several times over, and plausibly covers open evaporative cooling.</b> That is before any surface water, before the reported frac pond storage, and before any consideration of the Washita rights previously referenced in site documents. It also means <b>generation cooling can be carried on top of campus cooling</b> rather than competing with it, which was the specific concern recorded as kill criterion K2.</div></div>
+
+  <h3>11.3 &mdash; Existing infrastructure and why it counts</h3>
+  <div class="cols">
+   <div class="card"><h4>Irrigation lines in place</h4><p>Distribution across the farm is already built and, more importantly, implies <b>wells and permits of record in active use</b>. Active use establishes physical yield in a way that a paper allocation does not, and the annual use reports filed with the state are a documentary record of what the wells actually produce.</p></div>
+   <div class="card"><h4>Large frac ponds</h4><p>Surface storage already constructed. For a cooling load, raw water storage is operational buffer &mdash; it decouples daily draw from peak demand and from well maintenance. Building equivalent storage from scratch is a capital line a developer would otherwise carry.</p></div>
+   <div class="card"><h4>A possible non-irrigation precedent</h4><p>If water from those ponds has been supplied for hydraulic fracturing, that is <b>an industrial or commercial use already occurring on this land</b>. That would be directly relevant to a change-of-purpose application, and it should be established one way or the other in the permit search.</p></div>
+   <div class="card"><h4>Permits tied to the land</h4><p>Oklahoma regular groundwater permits are described as permanent rights attaching to the land rather than to the owner. That is the favourable structure for a sale, though the transfer and change-of-use mechanics still require confirmation with counsel.</p></div>
+  </div>
+
+  <h3>11.4 &mdash; What must still be established</h3>
+  <div class="tw"><table>
+   <caption>TABLE 11.3 &mdash; WATER OPEN ITEMS</caption>
+   <thead><tr><th>Item</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td>Share of the 1,822 acres actually overlying the aquifer</td><td><span class="pending">PENDING &mdash; drives the allocation; the formula applies to overlying land only</span></td></tr>
+    <tr><td>Existing permit numbers, type, authorised acre-feet and authorised purpose</td><td><span class="pending">PENDING &mdash; state records pull; the single highest-value water document</span></td></tr>
+    <tr><td>Temporary or Regular permit status</td><td><span class="pending">PENDING &mdash; Regular requires a completed hydrologic survey and an established maximum annual yield</span></td></tr>
+    <tr><td>Current maximum annual yield and EPS determination for this aquifer</td><td><span class="pending">PENDING &mdash; the 1.0&ndash;2.0 range used above is published guidance, not a determination for this tract</span></td></tr>
+    <tr><td>Change of purpose from irrigation to industrial</td><td><span class="pending">PENDING &mdash; procedure and duration to be confirmed with Oklahoma counsel</span></td></tr>
+    <tr><td>Annual use reports, last five years</td><td><span class="pending">PENDING &mdash; establishes actual yield against paper allocation</span></td></tr>
+    <tr><td>Frac pond capacities, construction and permit basis</td><td><span class="pending">PENDING &mdash; and whether water has been supplied from them for industrial use</span></td></tr>
+    <tr><td>Discharge pathway for blowdown</td><td><span class="pending">PENDING &mdash; unchanged by this revision; supply and disposal are separate problems</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note"><div><b>Supply is half the water question; disposal is the other half.</b> Nothing in this section improves the discharge position, which remains unexamined and is a capital item rather than a connection fee given the absence of municipal sewer within five miles. A closed-loop architecture minimises both halves simultaneously, which is a further argument for it beyond the supply arithmetic above.</div></div>
+ </div>
+</section>
+
+<section id="s12">
+ <div class="wrap">
+  <div class="shead"><p class="secno">12.0</p><h2>Corridor assets and competing load</h2>
+   <p class="lede">Competing load is reported here deliberately. Capacity committed to a neighbour is capacity unavailable to this site, and a developer will find these projects whether or not the package discloses them.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 12.1 &mdash; WITHIN 50 MILES</caption>
+   <thead><tr><th>Asset</th><th>Type</th><th>Distance</th><th>Relevance</th></tr></thead>
+   <tbody>
+    <tr><td><b>Minco 345 kV substation</b></td><td>Transmission &middot; OG&amp;E</td><td class="n">~35 mi N</td><td>Nearest 345&nbsp;kV interconnection point. The voltage class that carries 100&nbsp;MW+ without the source constraints limiting a 138&nbsp;kV circuit.</td></tr>
+    <tr><td><b>Minco&ndash;Pleasant Valley&ndash;Draper</b></td><td>345 kV &middot; NEET Southwest</td><td class="n">from Minco</td><td>48-mile line into Cleveland County, in service January 2025.</td></tr>
+    <tr><td><b>GEN-2025-SR6</b></td><td>Battery &middot; 200 MW</td><td class="n">~35 mi N</td><td>Active in the SPP queue at the Minco 345&nbsp;kV bus; queued June 2025, proposed completion November 2027.</td></tr>
+    <tr><td><b>Corridor transmission investment</b></td><td>Planned &middot; funded</td><td class="n">local</td><td>$43.9M of record, including a 6-mile 138&nbsp;kV line at $28.04M with a 31 March 2028 need date, a $13.19M line upgrade, and a 23&nbsp;MVAR capacitor with a 30 November 2027 need date.</td></tr>
+    <tr><td><b>WFEC Anadarko plant</b></td><td>Generation &middot; gas</td><td class="n">~30 mi W</td><td>Expanding toward ~350&nbsp;MW on seven LM6000 aeroderivative units.</td></tr>
+    <tr><td><b>Lightfield Energy, Chickasha</b></td><td>Competing &middot; 500 MW BTM</td><td class="n">~20 mi NW</td><td>Precedent and competitor simultaneously.</td></tr>
+    <tr><td><b>Aligned Data Centers, Amber</b></td><td>Competing &middot; 800+ ac</td><td class="n">~3 mi</td><td>Recorded 29 July at over $17M, about $21,250/ac. Establishes that the corridor clears a hyperscale siting standard and sets the only defensible price anchor within ten miles.</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note blu"><div><b>Two large loads inside twenty miles cuts both ways.</b> It proves the corridor works, and it means nearby substation headroom is being claimed. The most likely adverse study outcome on the grid routes is not &ldquo;no capacity&rdquo; but &ldquo;available capacity consumed by prior requests&rdquo; &mdash; which is an argument for taking queue position early and for the behind-the-meter route in parallel.</div></div>
+ </div>
+</section>
+
+<section id="s13">
+ <div class="wrap">
+  <div class="shead"><p class="secno">13.0</p><h2>Regulatory framework</h2></div>
+  <div class="tw"><table>
+   <caption>TABLE 13.1 &mdash; OKLAHOMA LARGE-LOAD REGIME</caption>
+   <thead><tr><th>Instrument</th><th>Effective</th><th>Substance</th></tr></thead>
+   <tbody>
+    <tr><td><b>HB 2992</b><br><span class="mono" style="font-size:11px;color:var(--dim2)">17 O.S. &sect;&sect;900&ndash;906</span></td><td class="n">1 Jul 2026</td>
+     <td>Defines a large load customer as a new data center, crypto mining or AI computing facility contracting for <b>75&nbsp;MW or greater</b>, per facility or in aggregate behind a single point of interconnection. Allocates large-load infrastructure cost away from residential ratepayers. <b>Entities building behind-the-meter generation are excluded.</b> Requires notice to the Corporation Commission, county commissioners and adjacent property owners by certified mail <b>within 60 days of land purchase</b>, with a notarised affidavit.</td></tr>
+    <tr><td><b>SB 480</b></td><td class="n">1 Jul 2026</td><td>Expands behind-the-meter generation for qualifying businesses.</td></tr>
+    <tr><td><b>OG&amp;E large-load tariff</b></td><td class="n">Filed Jun 2026</td>
+     <td>New loads of 75&nbsp;MW+, or existing customers adding 75&nbsp;MW or exceeding 125&nbsp;MW. 15-year term, ramp of up to five years, billing minimums, early termination and capacity reduction fees, collateral requirements. Data centers pay their own connection costs. Commission review expected to run about six months.</td></tr>
+    <tr><td><b>PSO / AEP large-load proposal</b></td><td class="n">2026</td><td>A parallel proposal addressing the financial risk of large loads is before the Commission. <span class="tag t-pend">TERMS PENDING</span></td></tr>
+    <tr><td><b>Cooperative tariff treatment</b></td><td class="n">&mdash;</td><td><span class="pending">PENDING &mdash; cooperative rates are not Commission-regulated in the same manner; terms would be set by the cooperative and its G&amp;T</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note red"><div><b>The notice obligation carries a running clock and should be confirmed with Oklahoma counsel before any acquisition structure is set.</b> How it applies to options, phased closings and a tract marketed through a broker is not settled by the published materials, and the consequence of getting it wrong falls on the purchaser rather than the seller.</div></div>
+ </div>
+</section>
+
+<section id="s14">
+ <div class="wrap">
+  <div class="shead"><p class="secno">14.0</p><h2>Indicative schedule to first power</h2>
+   <p class="lede">Durations are from the point a developer commits, not from today. They are assembled from the published process timelines in Section 7.0, the equipment leads in Section 9.0, and the phasing observed on the comparable project in Section 10.0. <b>These are planning bands, not commitments.</b></p></div>
+  <div class="tw"><table>
+   <caption>TABLE 14.1 &mdash; MONTHS FROM DEVELOPER COMMITMENT TO FIRST POWER</caption>
+   <thead><tr><th>Route</th><th>Critical path</th><th>To first power</th><th>To full 100 MW</th></tr></thead>
+   <tbody>
+    <tr><td><b>Behind-the-meter gas</b></td>
+     <td>Gas terms 2&ndash;3 mo &rarr; plant scope and air permit 6&ndash;9 mo &rarr; build and commission 12&ndash;18 mo. Phasing observed locally at 125&ndash;150 MW per six months.</td>
+     <td class="n" style="color:var(--green)"><b>~24&ndash;30 mo</b></td><td class="n" style="color:var(--green)">~24&ndash;30 mo</td></tr>
+    <tr><td><b>CHILLS curtailable bridge</b></td>
+     <td>Load letter &rarr; HILL decision ~90 d &rarr; conditional service agreement &rarr; customer substation and gen-tie build.</td>
+     <td class="n" style="color:var(--amber)"><b>~15&ndash;24 mo</b></td><td class="n">curtailable only</td></tr>
+    <tr><td><b>HILLGA paired generation</b></td>
+     <td>150-day review &rarr; generation build &rarr; firm service as the paired resource reaches commercial operation.</td>
+     <td class="n">~30&ndash;40 mo</td><td class="n">~30&ndash;40 mo</td></tr>
+    <tr><td><b>Conventional firm service</b></td>
+     <td>Study 12&ndash;24 mo &rarr; network upgrades &rarr; transformer delivery 18&ndash;22 mo, overlapping &rarr; energization.</td>
+     <td class="n" style="color:var(--red)"><b>~48&ndash;60 mo</b></td><td class="n" style="color:var(--red)">~48&ndash;60 mo</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>The spread between the top and bottom rows is the commercial argument for this site.</b> A developer evaluating conventional interconnection in this region is pricing a four-to-five-year path. The fuel route on this tract is a two-to-two-and-a-half-year path that does not depend on a queue position, a network upgrade assignment, or a wholesale supplier's reserve margin. <b>Two years of difference on a 100 MW campus is the whole investment case.</b></div></div>
+  <div class="note red"><div><b>The procurement collision applies to every grid route and should be priced before it is discovered.</b> An 18-to-22-month transformer lead against a 12-to-24-month study means a developer either orders long-lead equipment against an unconfirmed point of interconnection, or accepts that energization slips by the difference. The behind-the-meter route substitutes turbine lead times for transformer lead times and removes the study from the dependency entirely.</div></div>
+ </div>
+</section>
+
+<section id="s15">
+ <div class="wrap">
+  <div class="shead"><p class="secno">15.0</p><h2>Open items register</h2>
+   <p class="lede">Every unanswered question in this report, with the document that closes it, its cost, its duration and who must initiate it. <b>This table is the deliverable.</b> It is what converts an open power question into a priced, sequenced work plan.</p></div>
+  <div class="tw"><table>
+   <caption>TABLE 15.1 &mdash; OPEN ITEMS, PRICED AND DATED</caption>
+   <thead><tr><th>#</th><th>Open item</th><th>Closing document</th><th>Cost</th><th>Duration</th><th>Initiated by</th></tr></thead>
+   <tbody>
+    <tr><td class="n">1</td><td><b>Serving utility unconfirmed</b></td><td>Certified service-territory map plus written service-availability response</td><td class="n">&lt;$500</td><td class="n">2&ndash;3 wk</td><td><span class="tag t-ok">SELLER</span></td></tr>
+    <tr><td class="n">2</td><td>138 kV line owner, voltage class, rating, loading</td><td>Utility facilities response; tap or loop-in feasibility</td><td class="n">$2&ndash;8k</td><td class="n">2&ndash;4 wk</td><td><span class="tag t-ok">SELLER</span></td></tr>
+    <tr><td class="n">3</td><td><b>Gas operator identity, both lines</b></td><td>Recorded easement instruments; NPMS cross-check</td><td class="n">$0</td><td class="n">1 wk</td><td><span class="tag t-ok">SELLER</span></td></tr>
+    <tr><td class="n">4</td><td><b>Gas pressure, firm transport, tap feasibility</b></td><td>Operator interconnect feasibility letter, each line</td><td class="n">$0&ndash;5k</td><td class="n">30&ndash;60 d</td><td><span class="tag t-ok">SELLER</span></td></tr>
+    <tr><td class="n">5</td><td>Utility large-load process, contacts, study cost</td><td>Documented meeting record with named contacts</td><td class="n">$0</td><td class="n">2 wk</td><td><span class="tag t-ok">SELLER</span></td></tr>
+    <tr><td class="n">6</td><td>HB 2992 notice applicability to the acquisition structure</td><td>Oklahoma counsel opinion</td><td class="n">$3&ndash;8k</td><td class="n">2&ndash;3 wk</td><td><span class="tag t-inf">EITHER</span></td></tr>
+    <tr><td class="n">7</td><td><b>Available megawatts and point of interconnection</b></td><td>Load letter, then HILL studies</td><td class="n">deposits</td><td class="n">~90 d+</td><td><span class="tag t-open">DEVELOPER</span></td></tr>
+    <tr><td class="n">8</td><td><b>Network upgrade cost assignment</b></td><td>System impact study output</td><td class="n">study-set</td><td class="n">follows #7</td><td><span class="tag t-open">DEVELOPER</span></td></tr>
+    <tr><td class="n">9</td><td>Energization date</td><td>Utility response to the load letter</td><td class="n">&mdash;</td><td class="n">follows #7</td><td><span class="tag t-open">DEVELOPER</span></td></tr>
+    <tr><td class="n">10</td><td>Firm gas transportation</td><td>Precedent agreement and FT service agreement</td><td class="n">negotiated</td><td class="n">follows #4</td><td><span class="tag t-open">DEVELOPER</span></td></tr>
+    <tr><td class="n">11</td><td>Gas supply, separate from transport</td><td>Marketer or producer supply contract</td><td class="n">negotiated</td><td class="n">follows #4</td><td><span class="tag t-open">DEVELOPER</span></td></tr>
+    <tr><td class="n">12</td><td>BTM plant scope, air permit, capital cost</td><td>Engineering scope and ODEQ pre-application</td><td class="n">$25&ndash;60k</td><td class="n">60&ndash;90 d</td><td><span class="tag t-open">DEVELOPER</span></td></tr>
+    <tr><td class="n">13</td><td>Permitted water volume and transferability</td><td>State water records pull; transferability opinion</td><td class="n">$2.5&ndash;6.5k</td><td class="n">20&ndash;45 d</td><td><span class="tag t-inf">EITHER</span></td></tr>
+    <tr><td class="n">14</td><td>Severed minerals, active leases, entity authority</td><td>Title and lease search</td><td class="n">$2.5&ndash;6k</td><td class="n">15&ndash;25 d</td><td><span class="tag t-ok">SELLER</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>Items 1 through 5 total under $10,000 and close inside 60 days.</b> They are seller-funded and underway. Items 7 through 12 create contractual obligations and funding commitments and are the developer's &mdash; not because the seller is unwilling, but because filing a load request in a landowner's name would make a farming entity the large-load customer of record under a fifteen-year tariff.</div></div>
+ </div>
+</section>
+
+<section id="s16">
+ <div class="wrap">
+  <div class="shead"><p class="secno">16.0</p><h2>Stage 1 package &mdash; exactly what will be produced</h2>
+   <p class="lede">Open items 1 through 5 and 14 are seller-funded and underway. This section states precisely what each one produces, who issues it, and what a developer's engineer is able to conclude from it. <b>This is the package that will accompany Revision 1 of this report.</b></p></div>
+  <div class="tw"><table>
+   <caption>TABLE 16.1 &mdash; STAGE 1 DELIVERABLES</caption>
+   <thead><tr><th>#</th><th>Deliverable</th><th>Issued by</th><th>What it establishes</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr><td class="n">D1</td><td><b>Certified service-territory map</b></td><td>Each candidate utility</td><td>Which entity holds certificated territory over the legal description. Converts the single governing unknown in this report into a named counterparty, and determines which tariff regime applies.</td><td><span class="tag t-pend">REQUESTED</span></td></tr>
+    <tr><td class="n">D2</td><td><b>Written service-availability response</b></td><td>Confirmed utility</td><td>The utility's own statement of its process for a load of this class, what it requires to begin, and who inside the organisation owns it. Named contacts rather than a switchboard.</td><td><span class="tag t-pend">REQUESTED</span></td></tr>
+    <tr><td class="n">D3</td><td><b>138 kV facilities response</b></td><td>Line owner</td><td>Owner, voltage class, conductor and rating, present loading, and whether a tap or loop-in point exists. Converts &ldquo;a line runs nearby&rdquo; into a delivery-point candidate with a number attached.</td><td><span class="tag t-pend">IN PROGRESS</span></td></tr>
+    <tr><td class="n">D4</td><td><b>Easement abstract, both mainlines</b></td><td>Seller, from recorded instruments</td><td>Operator identity, diameter, easement width, and any restriction bearing on a tap. Cross-checked against the federal pipeline mapping system.</td><td><span class="tag t-pend">IN PROGRESS</span></td></tr>
+    <tr><td class="n">D5</td><td><b>Gas interconnect feasibility letter &times; 2</b></td><td>Each mainline operator</td><td>Line pressure at the point of interest, uncommitted firm transport, whether an existing receipt or delivery point is near, and the operator's terms for a new tap. <b>The single highest-value document in the package.</b></td><td><span class="tag t-pend">REQUESTED</span></td></tr>
+    <tr><td class="n">D6</td><td><b>Documented utility meeting record</b></td><td>Seller</td><td>Dated record of the large-load process as described by the utility and its wholesale supplier, with study cost, study duration and named contacts. Lets a developer start from a known position rather than a cold call.</td><td><span class="tag t-pend">SCHEDULED</span></td></tr>
+    <tr><td class="n">D7</td><td><b>Title, mineral and lease status</b></td><td>Seller, via abstractor</td><td>Severed minerals, active lease locations and entity authority. Removes the items a buyer's counsel runs first and that most commonly reset a closing.</td><td><span class="tag t-pend">IN PROGRESS</span></td></tr>
+    <tr><td class="n">D8</td><td><b>Water record and transferability opinion</b></td><td>State records; counsel</td><td>Permitted volume of record and whether a right perfected for irrigation can be converted to industrial cooling. Determines whether closed-loop or evaporative cooling is available, which changes the campus design.</td><td><span class="tag t-pend">IN PROGRESS</span></td></tr>
+    <tr><td class="n">D9</td><td><b>Revision 1 of this report</b></td><td>Corridor Intelligence</td><td>Every PENDING field in Sections 4.0, 7.0 and 8.0 replaced with a sourced answer, and the screening bands in Section 6.0 narrowed from desk estimates to document-backed positions.</td><td><span class="tag t-pend">ON COMPLETION</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note blu"><div><b>What this package lets a developer conclude without spending anything.</b> Whether the site has a fuel path that avoids the queue; which utility they would be negotiating with and under which tariff; whether the adjacent line is a credible delivery point or a decoration; whether the title and water items that commonly kill a closing are clean; and what the remaining work costs and takes. <b>That is a site-visit decision, which is all this stage is intended to produce.</b></div></div>
+  <div class="note"><div><b>What it deliberately does not produce.</b> A capacity commitment, an energization date, or a point of interconnection. Those require a load letter and a funded study, and no utility will issue them against a load that does not yet exist. Any competing package claiming otherwise should be read closely, because the claim will not survive the developer's own engineer.</div></div>
+ </div>
+</section>
+
+<section id="s17">
+ <div class="wrap">
+  <div class="shead"><p class="secno">17.0</p><h2>Recommended structure and sequence</h2></div>
+  <div class="stages">
+   <div class="stage s1">
+    <div class="sh"><h3>Stage 1 &mdash; define the path</h3><span class="who">SELLER FUNDED &middot; UNDERWAY</span></div>
+    <ul>
+     <li><i></i>Territory confirmation requested from all three candidate utilities in the same week</li>
+     <li><i></i>138 kV line identified &mdash; owner, voltage, rating, tap feasibility</li>
+     <li><i></i>Gas interconnect feasibility letters requested from both mainline operators</li>
+     <li><i></i>Utility large-load process documented with named contacts, cost and duration</li>
+     <li><i></i>Title, lease and water record items closed in parallel</li>
+    </ul>
+    <p class="amt">OPEN ITEMS 1&ndash;5 &amp; 14 &middot; UNDER $10,000 &middot; 30&ndash;60 DAYS</p>
+   </div>
+   <div class="stage s2">
+    <div class="sh"><h3>Stage 2 &mdash; secure the capacity</h3><span class="who">DEVELOPER FUNDED</span></div>
+    <ul>
+     <li><i></i>Load letter filed against the confirmed utility, taking queue position</li>
+     <li><i></i>HILL studies, deposits and any network upgrade assignment</li>
+     <li><i></i>Gas precedent agreement and firm transportation</li>
+     <li><i></i>Behind-the-meter plant scoping and air permit path, if elected</li>
+     <li><i></i>Electric service agreement and tariff terms negotiated</li>
+    </ul>
+    <p class="amt">OPEN ITEMS 7&ndash;12 &middot; TRIGGERED BY AN OPTION OR LOI</p>
+   </div>
+  </div>
+  <div class="note"><div><b>The trigger is the arrangement.</b> Stage 2 begins when a developer places an option or letter of intent, and the seller does not file a load request or sign a service agreement in its own name before that point. This is the conventional structure for a transaction of this type and it protects both sides: the seller avoids a fifteen-year tariff obligation on a load it will never operate, and the developer avoids paying for studies on a site it has not secured.</div></div>
+  <div class="note blu"><div><b>What a developer should expect to find on a site visit.</b> Buildable ground at scale, no entitlement path to clear, a validated corridor, two gas mainlines on easement, and a documented four-route power path with named counterparties. What a developer should not expect to find anywhere at this stage &mdash; here or on any competing tract &mdash; is a confirmed capacity commitment. No utility studies a load that does not yet exist.</div></div>
+ </div>
+</section>
+
+<section id="s18">
+ <div class="wrap">
+  <div class="shead"><p class="secno">18.0</p><h2>Assessment conclusion</h2>
+   <p class="lede"><b>This section is professional opinion, not finding of fact.</b> It rests on desk review of public records. Nothing in it has been verified by study, survey, title examination or operator response. It is stated plainly because a reader is entitled to know what the assessor concludes &mdash; and separating opinion from record is the only honest way to offer one.</p></div>
+
+  <div class="thesis">
+   <p class="t">On the record available, this tract is more likely than a typical comparable site to deliver 100 MW &mdash; but by the fuel route, not the route its transmission adjacency suggests.</p>
+   <p>The behind-the-meter gas path should be treated as the <b>base case</b>, and the grid routes as parallel options run for optionality and queue position. That is the inverse of how a package like this is normally assembled, and it is the single most consequential judgement in this report.</p>
+  </div>
+
+  <h3>17.1 &mdash; Opinion by question</h3>
+  <div class="tw"><table>
+   <caption>TABLE 18.1 &mdash; ASSESSOR'S OPINION AND CONFIDENCE</caption>
+   <thead><tr><th>Question</th><th>Opinion</th><th>Confidence</th><th>Resting on</th></tr></thead>
+   <tbody>
+    <tr><td>Can the ground physically host a 100 MW campus?</td><td style="color:var(--green)"><b>Yes</b></td><td><span class="tag t-ok">HIGH</span></td><td>1,063.6 ac clear of flood and wetland, no zoning, one counterparty, assessor and FEMA record</td></tr>
+    <tr><td>Is gas <b>physically</b> available at the volume required?</td><td style="color:var(--green)"><b>Very likely</b></td><td><span class="tag t-ok">MODERATE-HIGH</span></td><td>~1.8% of one rated mainline; two lines on easement; pressure favourable; deep basin counterparty set</td></tr>
+    <tr><td>Is gas <b>contractually</b> available on acceptable terms?</td><td style="color:var(--amber)"><b>Unknown</b></td><td><span class="tag t-open">LOW</span></td><td>Uncommitted firm transport is non-public. This is the report's largest single unknown</td></tr>
+    <tr><td>Is there a credible path to 100 MW inside 36 months?</td><td style="color:var(--green)"><b>Probably &mdash; via gas</b></td><td><span class="tag t-pend">MODERATE</span></td><td>24&ndash;30 month band in Section 14.0, benchmarked to a live local project at five times the load</td></tr>
+    <tr><td>Is firm grid capacity available near-term?</td><td style="color:var(--red)"><b>Unlikely if the cooperative G&amp;T is the supplier</b></td><td><span class="tag t-pend">MODERATE</span></td><td>Published reserve margin arithmetic in Section 6.3; direction robust even if the figure moves</td></tr>
+    <tr><td>Is water sufficient for campus <b>and</b> generation cooling?</td><td style="color:var(--green)"><b>Probably yes</b></td><td><span class="tag t-pend">MODERATE</span></td><td>Allocation formula over the Rush Springs aquifer; reported irrigation infrastructure and surface storage. Permit record not yet pulled</td></tr>
+    <tr><td>Would the site clear a hyperscale siting standard?</td><td style="color:var(--green)"><b>Likely</b></td><td><span class="tag t-pend">MODERATE</span></td><td>A hyperscale buyer has already chosen this corridor ~3 mi away at ~$21,250/ac</td></tr>
+    <tr><td>Is the 138 kV adjacency the site's strongest feature?</td><td style="color:var(--amber)"><b>No &mdash; it is among the weakest</b></td><td><span class="tag t-pend">MODERATE</span></td><td>Proximity without a verified source position is what every competing tract also offers</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>17.2 &mdash; What would change this opinion</h3>
+  <div class="cols">
+   <div class="card"><h4 style="color:var(--green)">Would strengthen it</h4><p>A mainline operator confirming uncommitted firm transport and an economic tap. Territory confirmed to an investor-owned utility rather than the cooperative. A line rating showing real headroom on the adjacent circuit. Permitted water sufficient for campus and generation together.</p></div>
+   <div class="card"><h4 style="color:var(--red)">Would weaken it</h4><p>Both operators declining a tap or quoting uneconomic terms. Water records returning volumes at the low end of the reported range. An air permit path for turbines at this scale running beyond eighteen months. The serving utility refusing standby service to a behind-the-meter campus on acceptable terms.</p></div>
+  </div>
+
+  <h3>17.3 &mdash; Kill criteria</h3>
+  <div class="body">
+   <p>Stated in advance, as they should be. <b>The assessor's opinion reverses to a recommendation against pursuit if any of the following returns adversely:</b></p>
+  </div>
+  <div class="tw"><table>
+   <caption>TABLE 18.2 &mdash; CONDITIONS THAT WOULD END PURSUIT</caption>
+   <thead><tr><th>#</th><th>Condition</th><th>Why it is fatal rather than costly</th></tr></thead>
+   <tbody>
+    <tr><td class="n">K1</td><td>No uncommitted firm transport on either mainline, and no economic tap available</td><td>Removes the base case. The site would then rest entirely on a grid route that Section 6.3 indicates is constrained through at least 2029</td></tr>
+    <tr><td class="n">K2</td><td>Permitted water insufficient for campus cooling and generation cooling combined <span class="tag t-ok">DOWNGRADED</span></td><td>Generation remains additive to campus demand, but Section 11.0 puts the tract's own groundwater entitlement at roughly 1.63&ndash;3.25 MGD against a closed-loop requirement of 0.1&ndash;0.4 MGD. <b>This criterion is now unlikely to fire on supply</b>; it survives on the permit record and on the unexamined discharge pathway</td></tr>
+    <tr><td class="n">K3</td><td>Air permit path for turbines at this scale exceeding roughly eighteen months</td><td>Erases the schedule advantage that is the entire commercial argument</td></tr>
+    <tr><td class="n">K4</td><td>Serving utility declines standby or backup service on acceptable terms</td><td>Few hyperscale tenants will accept a campus with no utility fallback behind on-site generation</td></tr>
+    <tr><td class="n">K5</td><td>Study returns available transmission capacity consumed by prior requests <b>and</b> K1 has occurred</td><td>Both routes closed simultaneously. Either alone is survivable; together they are not</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note grn"><div><b>K2 has materially improved and is no longer the binding risk.</b> The allocation arithmetic in Section 11.0, together with reported irrigation infrastructure and existing surface storage, indicates supply sufficient for generation and campus cooling together. Machine selection and the water answer remain the same decision &mdash; simple-cycle and aeroderivative machines minimise the incremental draw while a combined-cycle plant would compound it &mdash; but the question is now which architecture to choose rather than whether any is possible. <b>The residual water risk sits in the permit record and in the discharge pathway, not in supply.</b></div></div>
+
+  <h3>17.4 &mdash; Recommendation</h3>
+  <div class="tw"><table>
+   <caption>TABLE 18.3 &mdash; RECOMMENDED POSITION</caption>
+   <thead><tr><th>#</th><th>Recommendation</th><th>Rationale</th></tr></thead>
+   <tbody>
+    <tr><td class="n">R1</td><td><b>Lead every developer conversation with the fuel position, not the transmission adjacency</b></td><td>The adjacency is undifferentiated; two mainlines on recorded easement with a live local precedent are not</td></tr>
+    <tr><td class="n">R2</td><td><b>Treat the gas feasibility letters as the critical path of Stage 1</b></td><td>They cost almost nothing and they determine whether the base case exists. Nothing else in Stage 1 carries comparable weight</td></tr>
+    <tr><td class="n">R3</td><td>File the load letter for queue position regardless of the gas answer, once territory is confirmed and a developer is engaged</td><td>Queue position is cheap and the optionality is worth more than the deposit</td></tr>
+    <tr><td class="n">R4</td><td><b>Treat elapsed time as the scarce resource</b></td><td>Two large loads sit within twenty miles. Nearby transmission headroom and uncommitted gas transport are both being claimed by others while this site deliberates</td></tr>
+    <tr><td class="n">R5</td><td>Pull the state water records before any machine selection or cooling architecture is proposed</td><td>Per K2, the water answer and the machine decision are the same decision</td></tr>
+    <tr><td class="n">R6</td><td><b>Do not file a load request or sign a service agreement in the landowner's name</b></td><td>It would make a farming entity the large-load customer of record under a fifteen-year tariff with billing minimums and exit fees</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3>17.5 &mdash; Stated in one sentence</h3>
+  <div class="note grn"><div><b>For a developer:</b> this is a 1,822-acre tract with no entitlement path to clear, buildable ground at scale, a validated corridor, and &mdash; the reason to look at it rather than the next one &mdash; <b>two gas mainlines on its own easement in a basin full of counterparties, which on this assessor's opinion makes it a roughly two-year site rather than a four-to-five-year site</b>, subject to an operator response that costs nothing to obtain and is being requested now.</div></div>
+ </div>
+</section>
+
+<section id="s19">
+ <div class="wrap">
+  <div class="shead"><p class="secno">19.0</p><h2>Sources</h2>
+   <p class="lede">Every figure in this report traces to a public document. Nothing is asserted from private knowledge or from an undisclosed source.</p></div>
+  <div class="srcs">
+   <a href="https://www.wrightlaw.com/2026/01/the-hills-have-ayes-ferc-unanimously-approves-spps-high-impact-large-load-study-process-and-high-impact-large-load-generation-assessment-process/">FERC approval of SPP's HILL and HILLGA processes &mdash; Wright &amp; Talisman, January 2026</a>
+   <a href="https://ces-ltd.com/resources/byline-articles/large-load-interconnection-in-spp-the-demand-shock-thats-reshaping-the-grid-and-the-opportunity-it-creates/">Large load interconnection in SPP: queue volumes, conversion rates, Attachments AX / BA / BB, CHILLS &mdash; CES Ltd</a>
+   <a href="https://www.genloop.energy/insights/data-center-rulebook/spp">SPP data center rulebook: HILL thresholds, HILLGA 150-day review, CHILLS effective date &mdash; Genloop</a>
+   <a href="https://spp.org/documents/76880/20260605_order%20-%20revisions%20to%20add%20the%20conditional%20high%20impact%20large%20load%20service_er26-1323.pdf">FERC order adding Conditional High Impact Large Load Service, ER26-1323 &mdash; SPP</a>
+   <a href="https://oklahoma.gov/occ/divisions/public-utility/energy/electric-utility/data-center-customer-ratepayer-protection-act.html">Data Center Customer Ratepayer Protection Act &mdash; Oklahoma Corporation Commission</a>
+   <a href="https://oklahoma.gov/content/dam/ok/en/occ/documents/pu/data-center-act/data-center-affidavit-form-2026.pdf">Oklahoma data center attestation affidavit form &mdash; OCC</a>
+   <a href="https://www.oge.com/web/portal/-/205-press-release">OG&amp;E proposed large-load tariff &mdash; OG&amp;E, June 2026</a>
+   <a href="https://www.news9.com/politics/oklahoma-sb-480-behind-the-meter-energy">Oklahoma SB 480 behind-the-meter generation signed into law &mdash; News 9</a>
+   <a href="https://www.compute-atlas.com/facilities/lightfield-energy-chickasha-airport-ok">Lightfield Energy 500 MW behind-the-meter plant, Chickasha Airport Industrial Park &mdash; Compute Atlas</a>
+   <a href="https://nearbydatacenters.org/ok/">Oklahoma data center projects by county, including the Aligned site north of Amber &mdash; Nearby Data Centers</a>
+   <a href="https://www.interconnection.fyi/project/spp-gen-2025-sr6">Minco 345 kV substation battery project GEN-2025-SR6 &mdash; SPP interconnection queue</a>
+   <a href="https://www.nexteraenergytransmission.com/subsidiaries/neetsw/projects/mpvd.html">Minco&ndash;Pleasant Valley&ndash;Draper 345 kV line &mdash; NEET Southwest</a>
+   <a href="https://static1.squarespace.com/static/6580a33aa3be8e4cf3f22abf/t/69e767d65479e90b4d26bb8b/1776773078546/2026+Ann+Report_2026-04-20.pdf">WFEC 2025 Annual Report: capacity, peak demand, 36% reserve margin, planned additions</a>
+   <a href="https://okenergytoday.com/2026/06/electric-cooperative-expands-power-needs/">WFEC 404 MW Hugo gas project, 2029 commercial operation &mdash; Oklahoma Energy Today</a>
+   <a href="https://www.gevernova.com/news/press-releases/ge-vernova-aeroderivative-units-add-additional-capacity-wfec-anadarko-plant-oklahoma">WFEC Anadarko plant expansion &mdash; GE Vernova</a>
+   <a href="https://findenergy.com/providers/rural-electric-cooperative/">Rural Electric Cooperative, Lindsay OK: counties served, customer count, 2020 MWh sold &mdash; FindEnergy</a>
+   <a href="https://www.psoklahoma.com/company/about/">PSO cities and towns served &mdash; Public Service Company of Oklahoma</a>
+   <a href="https://usgs.gov/centers/oklahoma-water-science-center/science/rush-springs-aquifer-study">Rush Springs aquifer: counties overlain, extent and uses &mdash; USGS Oklahoma Water Science Center</a>
+   <a href="https://www.monitoroklahoma.com/blog/OWRB-groundwater-permitting-agricultural-irrigation">OWRB groundwater permitting, Equal Proportionate Share allocation by aquifer &mdash; Monitor Oklahoma</a>
+   <a href="https://www.blackforgedatacenters.com/guides/data-center-site-selection-in-oklahoma">Oklahoma data center site selection: utilities, SPP process, HB 2992 &mdash; Black Forge</a>
+   <a href="https://pipelines.energytransfer.com/intrastate/postedDocs/EOITCleanSOC_Final.pdf">Enable Oklahoma Intrastate Transmission statement of operating conditions &mdash; Energy Transfer</a>
+   <a href="https://www.oneok.com/OGT">ONEOK Gas Transportation, Oklahoma intrastate system &mdash; ONEOK</a>
+   <a href="https://southernstar.com/about-us/">Southern Star Central Gas Pipeline &mdash; company profile and system</a>
+   <a href="https://www.targaresources.com/operations/gathering-processing-segment">Targa Resources gathering and processing footprint</a>
+   <a href="https://naturalgasintel.com/news/hep-takes-full-midship-control-adds-midcontinent-natural-gas-gathering-lines/">Howard Energy Partners takes full Midship control &mdash; Natural Gas Intelligence</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><b>Limitations.</b> This is a preliminary desk assessment, Rev 0, prepared from public records and public filings. It is not a survey, a title opinion, an engineering certification, legal advice, or a representation of available electrical capacity or available gas transportation. <b>No available megawatts, no energization date, no confirmed point of interconnection, no confirmed serving utility and no gas capacity commitment are claimed anywhere in this document.</b> Capacity is a study output, a date follows a load letter, territory follows a certified map, and firm transport follows an operator response &mdash; none of which exists at this revision. Gas volumes in Table 7.1 are calculated from published heat rates across machine types and are planning estimates, not quotations. Distances are approximate and measured to named places rather than surveyed points. Tariff terms described as filed are proposals under Commission review, not approved rates. Figures attributed to third-party projects are as publicly reported and have not been independently verified.</p>
+  <p>Items marked PENDING are open by design at this revision and are listed with their closing document, cost and duration in Table 15.1.</p>
+ </div>
+</footer>
+
+</body></html>

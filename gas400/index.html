@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCF gas supply at 400 MMcf/d</title>
+<meta name="claude:search" content="An estimate of a natural gas supply lateral and on-site gas power plant for a data center site, with interactive 3D models of the plant and the pipeline corridor. Readers compare plant options, pipe sizes, pipeline cost, land use and a phased build. Dark instrument-panel layout with tables, bars and 3D views.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Design plan: Corridor Intelligence instrument-panel look. One reading column of dark panels, copper accent, mono ID pills and status chips. */
+:root{
+  --ink:#E7EDF3; --dim:#AFC0CE; --dim2:#7D8EA0;
+  --bg:#070C12; --panel:#0B131C; --panel2:#101A25; --line:#1E2C3A;
+  --copper:#D98F3D; --green:#5CAE87; --blue:#6BA3DE; --red:#D9674F; --bar:#34495D;
+  --f-display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+  --f-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{background:linear-gradient(rgba(7,12,18,.18),rgba(7,12,18,.28)),url(plant-photo.jpg) center/cover fixed,var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.55;margin:0;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+</style>
+<style>
+/* Design plan: Corridor Intelligence instrument-panel look. One reading column of dark panels, copper accent, mono ID pills and status chips. */
+:root{
+  --ink:#E7EDF3; --dim:#AFC0CE; --dim2:#7D8EA0;
+  --bg:#070C12; --panel:#0B131C; --panel2:#101A25; --line:#1E2C3A;
+  --copper:#D98F3D; --green:#5CAE87; --blue:#6BA3DE; --red:#D9674F; --bar:#34495D;
+  --f-display:'Space Grotesk','Helvetica Neue',Arial,sans-serif;
+  --f-body:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+body{background:linear-gradient(rgba(7,12,18,.18),rgba(7,12,18,.28)),url(plant-photo.jpg) center/cover fixed,var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.55;margin:0;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+</style>
+<style>
+.mast{border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(7,12,18,.96) 0%,rgba(7,12,18,.82) 55%,rgba(7,12,18,.45) 100%),url(plant-photo.jpg) 70% 40%/cover no-repeat,var(--panel)}
+.mast .wrap{padding-block:30px 26px}
+.brandline{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.1em}
+.brandline .dot{width:9px;height:9px;border-radius:50%;background:var(--copper);flex:0 0 9px}
+h1{font-family:var(--f-display);font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:600;margin:16px 0 0;text-wrap:balance;max-width:20ch}
+.sub{color:var(--dim);font-size:16px;margin:12px 0 0;max-width:66ch}
+.idrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px;font-size:12.5px;color:var(--dim)}
+.pid{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.17);border-radius:3px;padding:4px 9px}
+.idrow .sep{color:#3A4A5A}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim2)}
+.legend div{display:flex;align-items:center;gap:8px}
+.chip{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;padding:3px 8px;border-radius:3px;border:1px solid var(--line);color:var(--dim2);white-space:nowrap}
+.chip.cal{color:var(--blue);border-color:rgba(107,163,222,.42);background:rgba(107,163,222,.09)}
+.chip.est{color:var(--copper);border-color:rgba(217,143,61,.42);background:rgba(217,143,61,.09)}
+.chip.unc{color:var(--red);border-color:rgba(217,103,79,.45);background:rgba(217,103,79,.09)}
+.chip.ok{color:var(--green);border-color:rgba(92,174,135,.42);background:rgba(92,174,135,.09)}
+</style>
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(7,12,18,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+nav a{flex:0 0 auto;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.04em;color:var(--dim2);text-decoration:none;padding:6px 11px;border-radius:3px;border:1px solid transparent;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--line);background:var(--panel2);outline:none}
+</style>
+<style>
+.howbox{background:rgba(7,12,18,.88);border:1px solid var(--line);border-radius:6px;padding:14px 18px 16px;margin:22px 0 12px}
+.howbox .howh{margin-top:0}
+.howh{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);margin:22px 0 6px}
+section{scroll-margin-top:70px}
+.pillar{padding-block:48px 6px}
+.pillar h2,.pillar .lede,.eyebrow{text-shadow:0 1px 6px rgba(5,10,16,.95),0 0 14px rgba(5,10,16,.8)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;color:var(--copper);margin:0}
+h2{font-family:var(--f-display);font-size:clamp(23px,3.3vw,31px);font-weight:600;line-height:1.16;margin:12px 0 0;text-wrap:balance;max-width:26ch}
+.lede{color:var(--dim);font-size:15.5px;margin:12px 0 0;max-width:68ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:26px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px;border-top:2px solid var(--copper)}
+.tile .k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;color:var(--dim2)}
+.tile .v{font-family:var(--f-display);font-size:30px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .n{font-size:12.5px;color:var(--dim);margin-top:2px}
+.tile.b{border-top-color:var(--blue)}.tile.g{border-top-color:var(--green)}.tile.r{border-top-color:var(--red)}
+.tbl{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;font-weight:500;color:var(--dim2);text-align:left;padding:11px 16px;background:var(--panel2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 16px;border-bottom:1px solid var(--line);color:var(--dim);vertical-align:top}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.hl td{background:rgba(217,143,61,.07)}
+tr.tot td{color:var(--ink);font-weight:600;background:var(--panel2)}
+td b{color:var(--ink);font-weight:600}
+figure{margin:30px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fhead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:16px 20px 13px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.fnum{font-family:var(--f-mono);font-size:11.5px;color:var(--dim2);letter-spacing:.06em}
+.ftitle{font-weight:600;font-size:15.5px;min-width:0}
+.fspacer{flex:1 1 auto}
+figure img{display:block;width:100%;height:auto}
+figure svg{display:block;width:100%;height:auto}
+#v3dbtn button,#v3cbtn button{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;padding:5px 9px;border-radius:3px;border:1px solid var(--line);background:rgba(11,19,28,.85);color:var(--dim);cursor:pointer}#v3dbtn button:hover,#v3cbtn button:hover{color:var(--ink);border-color:var(--copper)}.v3l{position:absolute;font-family:var(--f-mono);font-size:10px;letter-spacing:.05em;padding:2px 5px;border-radius:2px;background:rgba(5,10,16,.8);white-space:nowrap;transform:translate(-50%,-100%)}
+.plot{padding:8px 12px 0}
+figcaption{padding:16px 20px 20px;font-size:14.5px;color:var(--dim);border-top:1px solid var(--line)}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .look{display:block;margin-top:9px;font-size:13.5px;color:var(--dim2)}
+.callout{margin:28px 0 0;padding:20px 22px;border-left:3px solid var(--copper);background:var(--panel)}
+.callout h3{font-family:var(--f-display);font-size:18px;margin:0;font-weight:600}
+.callout p{color:var(--dim);margin:9px 0 0;max-width:70ch}
+.callout.r{border-left-color:var(--red)}
+.callout.g{border-left-color:var(--green)}
+ul.terms{margin:14px 0 0;padding-left:20px;color:var(--dim);max-width:76ch}
+ul.terms li{margin:6px 0}
+ul.terms b{color:var(--ink)}
+.check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.check li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px;color:var(--dim)}
+.check .n{font-family:var(--f-mono);font-size:11px;color:var(--copper);letter-spacing:.08em;flex:0 0 28px;padding-top:3px}
+.check b{color:var(--ink)}
+</style>
+<style>
+footer{margin-top:50px;border-top:1px solid var(--line);background:var(--panel)}
+footer .wrap{padding-block:24px 34px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:12.5px;color:var(--dim2)}
+footer .mono{font-family:var(--f-mono);letter-spacing:.05em}
+</style><style>
+.bars{margin-top:18px;display:grid;gap:9px}
+.brow{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center;font-size:13.5px;color:var(--dim)}
+.brow .t{color:var(--ink);font-weight:600}
+.btrack{background:var(--panel2);border:1px solid var(--line);border-radius:3px;height:26px;position:relative}
+.bfill{height:100%;background:var(--bar);border-radius:2px;display:flex;align-items:center;padding-left:9px;font-family:var(--f-mono);font-size:11.5px;color:var(--ink);white-space:nowrap}
+.bfill.pick{background:var(--copper);color:#140c03}
+.gantt{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.grow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;align-items:center;font-size:13px;color:var(--dim);margin:6px 0}
+.gtrack{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px),var(--line) calc(100%/6))}
+.gbar{position:absolute;top:2px;height:14px;border-radius:2px;background:var(--blue)}
+.gyrs{display:grid;grid-template-columns:repeat(6,1fr);font-family:var(--f-mono);font-size:10.5px;color:var(--dim2)}
+@media(max-width:640px){.brow,.grow{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="brandline"><span class="dot"></span>SANDY CREEK FARMS · GAS SUPPLY ESTIMATE</div>
+  <h1>Natural gas supply and power build at 400 MMcf/d</h1>
+  <p class="sub">How 400 MMcf/d gets from the Energy Transfer tap to Sandy Creek Farms, how big the pipe and the plant need to be, what the pipeline could cost, and how it can be built in phases. Every number here is a planning estimate.</p>
+  <div class="idrow">
+    <span class="pid">SCF</span><span>Sandy Creek Farms, Grady County, OK</span>
+    <span class="sep">/</span><span class="pid">34.8029 N 97.7024 W</span><span>Energy Transfer tap, Bradley Gas Plant 2</span>
+    <span class="sep">/</span><span>11 Dec 2026, estimate</span>
+  </div>
+  <div class="legend">
+    <div><span class="chip cal">CALCULATED</span> worked from stated inputs and a standard formula</div>
+    <div><span class="chip est">ESTIMATE</span> planning assumption or public benchmark, not a quote, design or survey</div>
+    <div><span class="chip unc">VERBAL</span> stated by Energy Transfer, written commitment in progress</div>
+  </div>
+</div></header>
+<nav><div class="wrap">
+  <a href="#summary">01 · Summary</a><a href="#gas">02 · The gas</a><a href="#pipe">03 · Pipeline</a><a href="#plant">04 · Plant options</a><a href="#models">05 · 3D models</a><a href="#cost">06 · Cost</a><a href="#phasing">07 · Phasing</a><a href="#site">08 · Site fit</a><a href="#risk">09 · Reliability and permits</a><a href="#open">10 · Open items</a>
+</div></nav>
+<main>
+
+<section id="summary"><div class="wrap pillar">
+  <p class="eyebrow">SUMMARY</p>
+  <h2>400 MMcf/d can power a 1.6 to 2.2 GW data center</h2>
+  <p class="lede">Energy Transfer has indicated 400 MMcf/d of pipeline-quality gas for the SCF tract (11 Dec, verbal; written commitment in progress). That is about 412,000 MMBtu a day, enough for about 1.9 GW on engines or about 2.6 GW on combined cycle. Two 20-inch lines of about 1.4 miles carry it from the tap to an on-site plant. The recommended plant is a hybrid: gas engines first for speed, then two combined-cycle blocks for efficiency.</p>
+  <div class="tiles">
+    <div class="tile"><div class="k">GAS INDICATED</div><div class="v">400</div><div class="n">MMcf/d, about 412,000 MMBtu/d <span class="chip unc">VERBAL</span></div></div>
+    <div class="tile b"><div class="k">POWER FROM IT</div><div class="v">1.9–2.6 GW</div><div class="n">engines to combined cycle <span class="chip cal">CALC</span></div></div>
+    <div class="tile g"><div class="k">DATA CENTER LOAD</div><div class="v">≈1.85 GW</div><div class="n">recommended hybrid plant <span class="chip est">EST</span></div></div>
+    <div class="tile"><div class="k">LATERAL</div><div class="v">2 × 20-in</div><div class="n">about 1.4 mi, about $36M with meter station; build about 3 to 6 months <span class="chip est">EST</span></div></div>
+    <div class="tile r"><div class="k">INSTALLED PLANT</div><div class="v">≈2.25 GW</div><div class="n">engines first, then combined cycle <span class="chip est">EST</span></div></div>
+  </div>
+  <div class="howbox"><h3 class="howh">How it works, and what each piece is called</h3>
+  <p class="lede" style="margin-bottom:0">In one line: <b>Energy Transfer's system, then the tap and meter, then two 20-inch laterals, then the gas yard at SCF, then the power plant, then private lines to the data center.</b> The plant does not process gas. It burns pipeline gas to make electricity on site.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>STEP</th><th>WHAT IT IS</th><th>SIZE AT 400 MMcf/d</th><th>STATUS</th></tr></thead>
+    <tbody>
+    <tr><td>1 · Gas supply</td><td>Energy Transfer, delivered at the Bradley Gas Plant 2 tap</td><td>400 MMcf/d, pipeline quality, no compression stated</td><td><span class="chip unc">VERBAL</span></td></tr>
+    <tr><td>2 · Tap and meter</td><td>Measures the gas, sets pressure, filters and heats it</td><td>Station sized for 400 MMcf/d</td><td><span class="chip est">ESTIMATE</span></td></tr>
+    <tr><td>3 · Laterals</td><td>Two buried steel lines from the tap to SCF (Option D)</td><td>2 × 20-inch, about 1.38 mi each</td><td><span class="chip cal">CALCULATED</span></td></tr>
+    <tr><td>4 · Gas yard</td><td>Filter, dry and drop to engine and turbine pressure</td><td>One yard, two feeds</td><td><span class="chip est">ESTIMATE</span></td></tr>
+    <tr><td>5 · Power plant</td><td>56 gas engines (Phases 1 and 2), then 2 combined-cycle blocks (Phase 3)</td><td>About 2.25 GW installed</td><td><span class="chip est">ESTIMATE</span></td></tr>
+    <tr><td>6 · Plant substation</td><td>Step-up transformers, switchgear, battery buffer</td><td>Voltage set by the data center design</td><td><span class="chip est">ESTIMATE</span></td></tr>
+    <tr><td>7 · Data center</td><td>The load</td><td>About 1.85 GW facility load, about 1.4 GW IT at PUE 1.3</td><td><span class="chip est">ESTIMATE</span></td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="gas"><div class="wrap pillar">
+  <p class="eyebrow">THE GAS</p>
+  <h2>400 MMcf/d is eight times the volume this site was planned around a week ago</h2>
+  <p class="lede">The site plan grew from 50 MMcf/d (5 Dec) to 100 (7 Dec) to 400 (11 Dec). At 400, gas is no longer what limits the site. The limits become equipment delivery slots, the air permit, buildable acres and the written gas terms.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>ITEM</th><th>VALUE</th><th>BASIS</th></tr></thead>
+    <tbody>
+    <tr><td>Energy per day</td><td><b>412,000 MMBtu</b></td><td>400 MMcf × 1,030 Btu/cf</td></tr>
+    <tr><td>Energy per year</td><td>150.4 million MMBtu</td><td>Full 400 every day</td></tr>
+    <tr><td>Fuel cost per $1 gas price</td><td>About $150M a year</td><td>About $526M a year at $3.50 gas, for illustration only</td></tr>
+    <tr><td>Power, gas engines</td><td>About 1,907 MW</td><td>9,000 Btu/kWh</td></tr>
+    <tr><td>Power, aeroderivative simple cycle</td><td>About 1,752 MW</td><td>About 9,800 Btu/kWh</td></tr>
+    <tr><td>Power, combined cycle</td><td>About 2,641 MW</td><td>6,500 Btu/kWh</td></tr>
+    <tr><td>Data center load carried</td><td>About 1.6 to 2.2 GW</td><td>Load at about 84% of output, leaving room for spares and plant use</td></tr>
+    </tbody></table></div>
+  <div class="bars">
+    <div class="brow"><span class="t">5 Dec · 50 MMcf/d</span><div class="btrack"><div class="bfill" style="width:12.5%">≈238 MW</div></div></div>
+    <div class="brow"><span class="t">7 Dec · 100 MMcf/d</span><div class="btrack"><div class="bfill" style="width:25%">≈477 MW</div></div></div>
+    <div class="brow"><span class="t">11 Dec · 400 MMcf/d</span><div class="btrack"><div class="bfill pick" style="width:100%">≈1.9 GW engines · ≈2.6 GW combined cycle</div></div></div>
+  </div>
+  <div class="callout r"><h3>What the written commitment needs to say</h3>
+  <ul class="terms">
+    <li><b>Volume and delivery point:</b> 400 MMcf/d to the SCF tract, at a named tap.</li>
+    <li><b>Firm service</b>, with firm volume stated per phase. Lenders and tenants treat interruptible gas as backup only.</li>
+    <li><b>Source:</b> Bradley I and II are 200 MMcf/d processing plants each. Is the 400 from the plant outlet or the transmission system behind it?</li>
+    <li><b>Minimum and maximum delivery pressure</b> (psig). This sets pipe size and whether turbines need fuel boosters.</li>
+    <li><b>Gas quality spec</b> (heating value, H₂S, liquids).</li>
+    <li><b>Who builds, owns and pays</b> for the tap, meter and laterals.</li>
+    <li><b>Ramp schedule</b> matching the phases (about 85, 210, then 390 MMcf/d), term, price basis, transport fee, curtailment priority, and the right to assign.</li>
+  </ul></div>
+</div></section>
+
+<section id="pipe"><div class="wrap pillar">
+  <p class="eyebrow">PIPELINE</p>
+  <h2>At 400 MMcf/d, gas speed sets the pipe size: two 20-inch lines</h2>
+  <p class="lede">Over 1.4 miles at about 450 psig, pressure drop is small. Gas speed is the limit: above about 60 ft/s you get noise, vibration and wear at fittings and meters. The two 12-inch lines in the 100 MMcf/d plan would carry only about 150 MMcf/d each.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>LINE (OD)</th><th>MAX FLOW, 1.4 MI</th><th>PRESSURE DROP AT 400</th><th>GAS SPEED AT 400</th><th>LINE COST, 1.4 MI</th><th>IF ONE LINE IS LOST</th><th>VERDICT</th></tr></thead>
+    <tbody>
+    <tr><td>12-inch (100 MMcf/d plan)</td><td>≈154</td><td>Cannot carry 400</td><td>193 ft/s</td><td>—</td><td>—</td><td>Retired for the 400 case</td></tr>
+    <tr><td>18-inch, single</td><td>≈407</td><td>≈96 psi (≈280 on 3.2 mi)</td><td>≈105 ft/s</td><td>$3.0–6.0M</td><td>Plant stops</td><td>No: at its limit and above the ≈84 ft/s erosion limit</td></tr>
+    <tr class="hl"><td>20-inch × 2</td><td>≈545 each</td><td>≈12 psi</td><td>≈34 ft/s each</td><td>$6.2–12.4M</td><td>Other line carries ≈300 (400 short term)</td><td><b>Recommended</b></td></tr>
+    <tr><td>24-inch, single</td><td>≈901</td><td>≈18 psi</td><td>≈48 ft/s</td><td>$4.0–8.1M</td><td>Plant stops</td><td>Best single-line choice; about $3M less, no backup</td></tr>
+    <tr><td>30-inch, single</td><td>≈1,625</td><td>≈5 psi</td><td>≈30 ft/s</td><td>$5.0–10.1M</td><td>Plant stops</td><td>Oversized unless more than ≈800 MMcf/d is ever planned</td></tr>
+    </tbody></table></div>
+  <div class="callout g"><h3>Two 20-inch lines rather than one bigger line</h3>
+  <p>At about 450 psig with no compression, an 18-inch line is too small and too fast. A 24-inch line works and is the right size if there can be only one line. A 30-inch line is more pipe than 400 MMcf/d needs. Two 20-inch lines cost about $3M more than one 24-inch line. In return, a dig-in or valve failure on one line doesn't shut down a 1.85 GW plant. The meter station (about $20M) costs the same in every option.</p></div>
+  <p class="lede" style="font-size:13.5px">Max flow in MMcf/d with a 100 psi drop; Weymouth equation, 450 psig in, efficiency 0.92, gravity 0.6. Line cost at $120k to $240k per inch-mile. If the tap delivers higher pressure, speeds drop and a smaller pipe may work. <span class="chip cal">CALCULATED</span></p>
+  <div class="tbl"><table>
+    <thead><tr><th>ROUTE</th><th>LENGTH</th><th>PLANT LOCATION</th><th>NOTE</th></tr></thead>
+    <tbody>
+    <tr class="hl"><td>D · Plant at SCF south edge</td><td>≈1.38 mi per line</td><td>South edge, near the tap</td><td>Shortest gas run. Needs easements across neighboring land; power then runs north on SCF land</td></tr>
+    <tr><td>C · Hybrid route</td><td>≈3.21 mi</td><td>Interior</td><td>About $14M more for two 20-inch lines</td></tr>
+    <tr><td>A · Direct / B · Road line</td><td>2.98 / 3.82 mi</td><td>Interior</td><td>Crosses the drainage low (A), or is the longest (B)</td></tr>
+    </tbody></table></div>
+  <div class="tbl"><table>
+    <thead><tr><th>GAS SIDE COST, OPTION D</th><th>LOW</th><th>BASE</th><th>HIGH</th><th>BASIS</th></tr></thead>
+    <tbody>
+    <tr><td>Two 20-in lines, 1.38 mi</td><td>$6.2M</td><td>$8.8M</td><td>$12.4M</td><td>$120k / $170k / $240k per inch-mile; second line 85% in a shared corridor</td></tr>
+    <tr><td>Tap, meter, filters, heaters, regulation</td><td>$12M</td><td>$20M</td><td>$30M</td><td>Scaled from the 100 MMcf/d station</td></tr>
+    <tr><td>Easements, damages, survey, permits</td><td>$0.7M</td><td>$1.1M</td><td>$1.9M</td><td>Wider strip for two lines</td></tr>
+    <tr><td>Engineering, inspection, contingency</td><td>$2.8M</td><td>$6.0M</td><td>$11.1M</td><td>15 / 20 / 25%</td></tr>
+    <tr class="tot"><td>Gas side total</td><td>$22M</td><td>$36M</td><td>$55M</td><td>Route C instead: $31M / $50M / $76M</td></tr>
+    </tbody></table></div>
+  <p class="lede" style="font-size:13.5px">Benchmark: Oil &amp; Gas Journal's Sept 2026 survey of FERC filings puts land pipeline at about $6.4M per mile on average, mostly for larger interstate lines. That is about $180k to $210k per inch-mile, in line with the base case. <span class="chip est">ESTIMATE</span></p>
+</div></section>
+
+<section id="plant"><div class="wrap pillar">
+  <p class="eyebrow">PLANT OPTIONS</p>
+  <h2>How many engines, how many turbines</h2>
+  <p class="lede">Each option is sized to burn the full 400 MMcf/d, with spare units installed so maintenance and trips do not drop the load. Ratings are approximate vendor class ratings at 60 Hz; Oklahoma summer output runs lower. (9HA is a 50 Hz machine; its US counterpart is the 7HA.)</p>
+  <div class="tbl"><table>
+    <thead><tr><th>OPTION</th><th>UNIT</th><th>UNIT MW</th><th>RUNNING / INSTALLED</th><th>INSTALLED</th><th>LOAD CARRIED</th><th>PLANT ACRES</th><th>LEAD TIME</th></tr></thead>
+    <tbody>
+    <tr><td>1 · Gas engines</td><td>Wärtsilä 18V50SG class</td><td>≈18.8</td><td>101 / 110</td><td>≈2,070 MW</td><td>≈1.6 GW</td><td>≈200–230</td><td>2028 delivery quoted for first lot</td></tr>
+    <tr><td>1b · Gas engines</td><td>INNIO Jenbacher J920 FleXtra</td><td>≈10.4</td><td>184 / ≈200</td><td>≈2,080 MW</td><td>≈1.6 GW</td><td>≈220–260</td><td>≈18–30 mo</td></tr>
+    <tr><td>2 · Aero simple cycle</td><td>GE LM6000PF+</td><td>≈50</td><td>35 / 40</td><td>≈2,000 MW</td><td>≈1.47 GW</td><td>≈90–120</td><td>≈40 mo</td></tr>
+    <tr><td>2b · Aero simple cycle</td><td>GE LM2500XPRESS</td><td>≈33</td><td>53 / ≈60</td><td>≈2,000 MW</td><td>≈1.47 GW</td><td>≈90–120</td><td>≈40 mo</td></tr>
+    <tr><td>3 · Frame simple cycle</td><td>GE 7HA.03 (or Siemens Energy SGT6-9000HL, MHI M501JAC)</td><td>≈400</td><td>4.5 / 5</td><td>≈2,000 MW</td><td>≈1.5 GW*</td><td>≈60–90</td><td>5–6 yr</td></tr>
+    <tr><td>4 · Combined cycle</td><td>GE 7HA.03 1×1 blocks</td><td>≈600</td><td>4.4 / 4</td><td>≈2,400 MW</td><td>≈2.2 GW*</td><td>≈150–200</td><td>5–6+ yr</td></tr>
+    <tr class="hl"><td>5 · Hybrid (recommended)</td><td>56 × 50SG class + 2 × 7HA.03 1×1, air-cooled</td><td>mix</td><td>53+2 / 56+2</td><td>≈2,250 MW</td><td>≈1.85 GW</td><td>≈170–220</td><td>Engines 2028–30, CC 2031–32</td></tr>
+    </tbody></table></div>
+  <p class="lede" style="font-size:13.5px">*With only 4 or 5 large units, one trip drops 20 to 25% of output. These options need a grid tie or an engine layer to carry a data center through an outage. <span class="chip est">ESTIMATE</span></p>
+  <div class="bars">
+    <div class="brow"><span class="t">Engines (110)</span><div class="btrack"><div class="bfill" style="width:72%">≈1.60 GW load</div></div></div>
+    <div class="brow"><span class="t">Aero SC (40)</span><div class="btrack"><div class="bfill" style="width:66%">≈1.47 GW</div></div></div>
+    <div class="brow"><span class="t">Frame SC (5)</span><div class="btrack"><div class="bfill" style="width:68%">≈1.50 GW · weak N-1</div></div></div>
+    <div class="brow"><span class="t">Combined cycle (4)</span><div class="btrack"><div class="bfill" style="width:100%">≈2.22 GW · weak N-1</div></div></div>
+    <div class="brow"><span class="t">Hybrid (recommended)</span><div class="btrack"><div class="bfill pick" style="width:83%">≈1.85 GW</div></div></div>
+  </div>
+  <div class="callout g"><h3>Why the hybrid</h3>
+  <p><b>Engines first:</b> fastest to deliver, built in 18.8 MW blocks that grow with the lease-up, run on about 450 psig gas without compression, use little water, and losing one costs about 1% of output. <b>Combined cycle later:</b> takes the rest of the gas at 6,500 Btu/kWh, so the site carries about 1.85 GW instead of 1.6 GW all-engine, from the same gas. The engines stay as the fast backup layer for the combined-cycle blocks. If a combined-cycle slot cannot be secured for 2031–32, Phase 3 becomes 54 more engines and nothing else changes.</p></div>
+</div></section>
+
+<section id="models"><div class="wrap pillar">
+  <p class="eyebrow">3D MODELS</p>
+  <h2>What the hybrid plant and the corridor look like</h2>
+  <p class="lede">Concept models from standard designs, not engineered plans. Orange is gas and blue is electric. Drag to turn, scroll to zoom.</p>
+  <figure>
+    <div class="fhead"><span class="fnum">EXHIBIT 01</span><span class="ftitle">3D model of the hybrid plant: 56 engines and 2 combined-cycle blocks</span><span class="fspacer"></span><span class="chip est">ESTIMATE</span></div>
+    <div class="plot" style="padding:0"><div id="v3d" style="position:relative;height:560px;background:#050A10;overflow:hidden">
+      <div id="v3dmsg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7D8EA0;font-family:IBM Plex Mono,monospace;font-size:12px">LOADING 3D MODEL</div>
+      <div id="v3dlabels" style="position:absolute;inset:0;pointer-events:none"></div>
+      <div id="v3dbtn" style="position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:3">
+        <button data-v="ov" data-p="1">OVERVIEW</button><button data-v="eng" data-p="1">ENGINES</button><button data-v="cc" data-p="1">COMBINED CYCLE</button><button data-v="gas" data-p="1">GAS YARD</button><button data-v="sub" data-p="1">SUBSTATION &amp; DC</button><button data-v="iso" data-p="1">ANGLE</button><button data-v="top" data-p="1">TOP</button><button data-v="in">ZOOM +</button><button data-v="out">ZOOM -</button><button data-v="spin">SPIN: ON</button><button data-v="lab">LABELS: ON</button><button data-v="ctx">SITE CONTEXT: DETAILED</button><button data-v="roof">HALLS: CLOSED</button><button data-v="flow">FLOW: OFF</button>
+      </div>
+    </div></div>
+    <figcaption><b>Gas comes in at the left, power leaves at the right.</b> Two 20-inch lines feed the gas yard and a header. Four engine halls of 14 (56 engines, Phases 1 and 2) sit to the south; two combined-cycle blocks (gas turbine, heat-recovery boiler and stack, steam turbine hall, air-cooled condenser) sit to the north (Phase 3). Step-up transformers, a battery buffer and the plant substation feed private lines to the data center.
+    <span class="look">Concept model, schematic scale. Unit counts follow this estimate; building sizes, spacing and the battery buffer are typical, not designed. Turn on FLOW to see the gas and power paths.</span></figcaption>
+  </figure>
+  <figure>
+    <div class="fhead"><span class="fnum">EXHIBIT 02</span><span class="ftitle">Tap to plant to data center (3D, drag to turn)</span><span class="fspacer"></span><span class="chip est">ESTIMATE</span></div>
+    <div class="plot" style="padding:0"><div id="v3c" style="position:relative;height:560px;background:#050A10;overflow:hidden">
+      <div id="v3cmsg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#7D8EA0;font-family:IBM Plex Mono,monospace;font-size:12px">LOADING 3D CORRIDOR</div>
+      <div id="v3clabels" style="position:absolute;inset:0;pointer-events:none"></div>
+      <div id="v3cbtn" style="position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:3"><button data-v="iso">CORRIDOR</button><button data-v="top">TOP</button><button data-v="tap">TAP</button><button data-v="plant">PLANT</button><button data-v="line">POWER LINE</button><button data-v="in">ZOOM +</button><button data-v="out">ZOOM -</button><button data-v="lab">LABELS: ON</button></div>
+    </div></div>
+    <figcaption><b>Orange is gas, blue is power.</b> Two parallel 20-inch laterals (about 1.38 mi, Option D) run north from the Energy Transfer tap at Bradley Gas Plant 2, bore under E1520 Rd, and reach a plant footprint of about 200 acres at the SCF south edge. Private high-voltage lines run on to a concept data center campus.
+    <span class="look">Pipes, units and lines are drawn larger than life so they read from the air; the plant footprint is to scale. Route, plant spot and campus are concept placements, not a survey.</span></figcaption>
+  </figure>
+</div></section>
+
+<section id="cost"><div class="wrap pillar">
+  <p class="eyebrow">COST</p>
+  <h2>About $36M for the gas side: tap, meter station and two 20-inch laterals</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>ITEM</th><th>LOW</th><th>BASE</th><th>HIGH</th><th>BASIS</th></tr></thead>
+    <tbody>
+    <tr><td>Two 20-inch lines, 1.38 mi (Option D)</td><td>$6.2M</td><td>$8.8M</td><td>$12.4M</td><td>$120k / $170k / $240k per inch-mile</td></tr>
+    <tr><td>Tap, meter, filter-separators, heaters, regulation</td><td>$12M</td><td>$20M</td><td>$30M</td><td>Scaled from the $7.2M station at 100 MMcf/d</td></tr>
+    <tr><td>Easements, damages, survey, permits</td><td>$0.7M</td><td>$1.1M</td><td>$1.9M</td><td>About $0.34M per mile for right of way and damages</td></tr>
+    <tr><td>Engineering, inspection, contingency</td><td>$2.8M</td><td>$6.0M</td><td>$11.1M</td><td>15 / 20 / 25%</td></tr>
+    <tr class="tot"><td>Gas side total</td><td>$22M</td><td>$36M</td><td>$55M</td><td>Route C (3.2 mi) instead: $31M / $50M / $76M</td></tr>
+    </tbody></table></div>
+  <p class="lede" style="font-size:13.5px">Who builds and pays for the tap and lateral is one of the terms in the Energy Transfer letter. Plant and data center construction are the developer's capital and are not estimated here. <span class="chip est">ESTIMATE</span></p>
+</div></section>
+
+<section id="phasing"><div class="wrap pillar">
+  <p class="eyebrow">PHASING</p>
+  <h2>First power about 2029, about 1 GW by 2030, and the full 400 by 2031–32</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>PHASE</th><th>PLANT</th><th>INSTALLED</th><th>LOAD CARRIED</th><th>GAS</th><th>TARGET</th></tr></thead>
+    <tbody>
+    <tr><td>0 · Paper</td><td>Written gas terms, lateral easements, equipment slots, air permit, engineering</td><td>—</td><td>—</td><td>—</td><td>Dec 2026–2027</td></tr>
+    <tr><td>Lateral</td><td>Two 20-in lines and meter station</td><td>—</td><td>—</td><td>400 capacity</td><td>Mid-2028</td></tr>
+    <tr><td>1</td><td>22 engines</td><td>≈414 MW</td><td>≈330 MW</td><td>≈85 MMcf/d</td><td>2029</td></tr>
+    <tr><td>2</td><td>+34 engines (56 total)</td><td>≈1,050 MW</td><td>≈840 MW</td><td>≈210 MMcf/d</td><td>2030</td></tr>
+    <tr><td>3</td><td>2 × 7HA.03 1×1 combined cycle, air-cooled</td><td>≈2,250 MW</td><td>≈1,850 MW</td><td>≈390 MMcf/d</td><td>2031–32</td></tr>
+    </tbody></table></div>
+  <div class="gantt">
+    <div class="grow"><span></span><div class="gyrs"><span>2027</span><span>2028</span><span>2029</span><span>2030</span><span>2031</span><span>2032</span></div></div>
+    <div id="gantt"></div>
+  </div>
+  <p class="lede" style="font-size:13.5px">Schedule is an estimate. The pace is set by engine delivery lots (a 2028 delivery and 2029 operation quote exists for the first 28 units), the PSD air permit (often 12 to 18 months after a complete application) and combined-cycle slots (Enverus: up to 6 years for large CCGTs, about 40 months for aeroderivatives). Filing the air permit for the full build in one application avoids reopening review at each phase. <span class="chip est">ESTIMATE</span></p>
+</div></section>
+
+<section id="site"><div class="wrap pillar">
+  <p class="eyebrow">SITE FIT</p>
+  <h2>Spots A, B and C hold Phase 1; the full build uses most of the buildable ground</h2>
+  <figure>
+    <div class="fhead"><span class="fnum">EXHIBIT 03</span><span class="ftitle">Siting exhibit: Spots A, B, C</span><span class="fspacer"></span><span class="chip est">SCREENING</span></div>
+    <img src="scf_siting_abc.jpg" alt="Aerial of Sandy Creek Farms with Spot A data halls, Spot B gas plant and Spot C interconnect yard marked, plus flood areas and pipeline corridors">
+    <figcaption><b>Spot A</b> data halls (87 ac), <b>Spot B</b> gas plant (about 40 ac), <b>Spot C</b> interconnect yard (29 ac).
+    <span class="look">Screening level: no topo, geotech or surveyed pipeline centerline yet.</span></figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>USE</th><th>ACRES</th><th>WHERE</th></tr></thead>
+    <tbody>
+    <tr><td>Phase 1 engines, about 400 MW</td><td>≈40–45</td><td>Spot B (about 0.1 ac per MW)</td></tr>
+    <tr><td>Phase 2 engines, to 1.05 GW</td><td>+≈65</td><td>Next to Spot B, Section 9 east strip (242 ac buildable)</td></tr>
+    <tr><td>Phase 3 combined cycle, air-cooled</td><td>+≈75–100</td><td>Section 9 strip</td></tr>
+    <tr><td>Substations, batteries, gas yard</td><td>≈40–60</td><td>Spot C plus the plant switchyard</td></tr>
+    <tr class="tot"><td>Plant total</td><td>≈200–250</td><td></td></tr>
+    <tr><td>Data halls, 1.6–1.85 GW load</td><td>≈500–900</td><td>Spot A first, then North Tier (213 ac) and Section 10 (364 ac)</td></tr>
+    <tr class="tot"><td>Everything</td><td>≈700–1,150</td><td>Against about 1,092 ac outside flood and wetland, on a tract of about 1,820 ac</td></tr>
+    </tbody></table></div>
+  <p class="lede" style="font-size:13.5px">Data hall land at 0.3 to 0.5 ac per MW of facility load is a planning assumption; dense or multi-story halls use less. A 36-inch interstate gas line crosses near Spot B, so its surveyed centerline and crossing terms are needed before pads are fixed. No transmission line over 138 kV is within about 10 miles, so the plant is planned to run on its own, with any grid tie as upside. <span class="chip est">ESTIMATE</span></p>
+</div></section>
+
+<section id="risk"><div class="wrap pillar">
+  <p class="eyebrow">RELIABILITY AND PERMITS</p>
+  <h2>Gas, not engines, is the single point of failure; the air permit is the longest local item</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>ITEM</th><th>SCREENING NUMBER</th><th>WHAT IT MEANS</th></tr></thead>
+    <tbody>
+    <tr><td>Engine redundancy</td><td>110 installed, 86 needed for 1.6 GW</td><td>Better than 99.99% chance of carrying the load at 90 to 95% unit availability <span class="chip cal">CALC</span></td></tr>
+    <tr><td>Two laterals</td><td>Either carries about 300 MMcf/d alone</td><td>A dig-in on one keeps most of the plant running; both still share one tap</td></tr>
+    <tr><td>Gas in the pipe</td><td>Minutes of fuel</td><td>Batteries ride through short trips; on-site LNG or dual-fuel units cover hours, not days (one day at 400 is about 4.9 million gallons of LNG)</td></tr>
+    <tr><td>NOx, all-engine (with SCR)</td><td>≈2,500 tons/yr</td><td>Far above the 250 tpy PSD line: full PSD and Title V review</td></tr>
+    <tr><td>NOx, combined cycle (≈2 ppm)</td><td>≈560 tons/yr at full 400</td><td>Still PSD, far lower per MW</td></tr>
+    <tr><td>CO₂ at full 400</td><td>≈8.8 million tons/yr</td><td>Reported to EPA; check federal rules for new turbines at permit time</td></tr>
+    <tr><td>Water</td><td>Engines: little. Wet-cooled combined cycle: 8,000–10,000 gpm</td><td>More than the site's stated 3,500 to 5,000 gpm, so combined cycle is air-cooled</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section id="open"><div class="wrap pillar">
+  <p class="eyebrow">OPEN ITEMS</p>
+  <h2>What turns these estimates into facts</h2>
+  <ol class="check">
+    <li><span class="n">01</span><span><b>Energy Transfer written commitment</b> with volume, firmness, delivery point, pressure, quality, ramp and term.</span></li>
+    <li><span class="n">02</span><span><b>Delivery pressure data sheet</b> for the tap, summer and winter.</span></li>
+    <li><span class="n">03</span><span><b>Who builds the tap, meter and laterals</b>, and whether the lateral is state or FERC regulated.</span></li>
+    <li><span class="n">04</span><span><b>Engine slot and price indications</b> (Wärtsilä, INNIO Jenbacher, Caterpillar) for 400 MW and 1 GW.</span></li>
+    <li><span class="n">05</span><span><b>Combined-cycle slot dates</b> (GE Vernova 7HA, Siemens Energy, Mitsubishi) for 2031–32.</span></li>
+    <li><span class="n">06</span><span><b>ODEQ pre-application meeting</b> for PSD and Title V.</span></li>
+    <li><span class="n">07</span><span><b>Lateral easements</b> for about 1.4 mi off SCF land (Option D), with Route C as fallback.</span></li>
+    <li><span class="n">08</span><span><b>Surveyed centerline</b> of the 36-inch line near Spot B.</span></li>
+    <li><span class="n">09</span><span><b>Owner's engineer layout</b> for Phase 1 (engines at Spot B, halls at Spot A).</span></li>
+  </ol>
+  <div class="callout"><h3>Assumptions and sources</h3>
+  <p>1,030 Btu/cf. Heat rates (HHV, site): engines 9,000, aero simple cycle 9,800, frame simple cycle 9,600, combined cycle 6,500 Btu/kWh. Load at 84% of output; PUE 1.3. Gas at $3.50/MMBtu for illustration. Costs in 2026 dollars at screening level (about -30% / +50%). Sources: BloombergNEF via Bloomberg (Apr 23, 2026); E3 RECOST Q1 2026; Wood Mackenzie via Power Engineering (Apr 1, 2026); SemiAnalysis (Dec 30, 2025); Pipeline &amp; Gas Journal and Enverus (Sept 2026); GridLab/APPA (Sept 2025); EIA AEO2025 Table 8.2; Oil &amp; Gas Journal pipeline cost survey (Sept 28, 2026); POWER Magazine engine plant coverage (2026); SCF site, siting, water and gas lateral reports (Dec 2026). Nothing here is a vendor quote, engineering design or survey.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <span>Central Land Consulting, LLC · Oklahoma · for Sandy Creek Farms</span>
+  <span class="mono">PLANNING ESTIMATE · NOT A QUOTE, DESIGN OR SURVEY</span>
+</div></footer>
+<script>
+{const G=[["Written gas terms",0,.3,"#D9674F"],["Lateral easements + design",0,.6,"#6BA3DE"],["Lateral build",.6,1.5,"#6BA3DE"],["Air permit (PSD / Title V)",.1,1.5,"#D98F3D"],["Engine slots + delivery",.1,2.1,"#D98F3D"],["Phase 1: 22 engines",1.25,2.5,"#5CAE87"],["Phase 2: to 56 engines",2.25,3.5,"#5CAE87"],["Combined-cycle slot + order",.1,.9,"#D98F3D"],["Phase 3: 2 CC blocks",3.25,5.75,"#5CAE87"],["Data hall lease-up",1.25,6,"#7D8EA0"]];
+document.getElementById('gantt').innerHTML=G.map(g=>`<div class="grow"><span>${g[0]}</span><div class="gtrack"><div class="gbar" style="left:${g[1]/6*100}%;width:${(g[2]-g[1])/6*100}%;background:${g[3]}"></div></div></div>`).join('');}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="plant3d.js"></script>
+<script type="module" src="corridor3d.js"></script>
+</body></html>

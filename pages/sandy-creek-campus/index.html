@@ -1,0 +1,740 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sandy Creek Campus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<style>
+:root{
+ --bg:#070b11; --surface:#0d141d; --raise:#141f2b; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.2);
+ --ink:#e8eef4; --dim:#93a3b3; --dim2:#66778a;
+ --accent:#d98f3d; --blue:#5b9bdd; --green:#5cae87; --red:#e2705f;
+ --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;margin:0;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line);background:linear-gradient(170deg,#0c1724,var(--bg) 78%)}
+header .wrap{padding-block:22px 20px;display:flex;flex-direction:column;gap:14px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.12em}
+.brand i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--dim2)}
+h1{font-size:clamp(25px,4.6vw,40px);font-weight:700;line-height:1.1}
+.sub{color:var(--dim);max-width:68ch;font-size:clamp(14px,1.8vw,16.5px)}
+.rail{display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding-block:14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.grp>.gl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim2);margin-right:4px}
+button{font-family:var(--mono);font-size:11px;letter-spacing:.07em;padding:8px 13px;border-radius:3px;border:1px solid var(--line);background:var(--raise);color:var(--dim);cursor:pointer;transition:all .16s}
+button:hover{color:var(--ink);border-color:var(--line2)}
+button[aria-pressed="true"]{background:rgba(217,143,61,.15);border-color:rgba(217,143,61,.55);color:var(--accent)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#spinbtn[aria-pressed="true"]{background:rgba(92,174,135,.14);border-color:rgba(92,174,135,.5);color:var(--green)}
+.viewer{position:relative;aspect-ratio:16/10;width:100%;background:#0d141d;border-bottom:1px solid var(--line);overflow:hidden;cursor:grab}
+.viewer:active{cursor:grabbing}
+.viewer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 60%,rgba(0,0,0,.30) 100%)}
+@media(max-width:620px){.viewer{aspect-ratio:4/3}}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;filter:contrast(1.05) saturate(1.07)}
+.lab{position:absolute;z-index:2;transform:translate(-50%,-50%);font-family:var(--mono);font-size:11px;white-space:nowrap;pointer-events:none;padding:4px 8px;border-radius:2px;background:rgba(7,11,17,.78);border:1px solid rgba(255,255,255,.16);transition:opacity .25s}
+@media(max-width:700px){.lab{font-size:9px;padding:3px 6px}}
+.hint{position:absolute;z-index:3;right:14px;bottom:13px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim2);background:rgba(7,11,17,.78);border:1px solid var(--line);padding:5px 9px;pointer-events:none}
+.hud{position:absolute;z-index:3;left:14px;top:14px;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.compass{width:52px;height:52px;background:rgba(7,11,17,.78);border:1px solid var(--line);border-radius:50%;position:relative}
+.compass .needle{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.compass .needle svg{width:34px;height:34px;display:block}
+.compass .n{position:absolute;top:3px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:9px;color:var(--dim2);letter-spacing:.1em}
+.scalebar{background:rgba(7,11,17,.78);border:1px solid var(--line);padding:6px 9px;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em}
+.scalebar i{display:block;height:5px;border:1px solid var(--dim);border-top:none;margin-bottom:4px;width:90px}
+.imgstat{background:rgba(7,11,17,.78);border:1px solid var(--line);padding:5px 9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--dim)}
+.imgstat.ok{color:var(--green);border-color:rgba(92,174,135,.45)}
+.imgstat.bad{color:var(--red);border-color:rgba(226,112,95,.45)}
+@media(max-width:700px){.hud{left:10px;top:10px}.compass{width:42px;height:42px}}
+.fmv{position:absolute;inset:0;z-index:3;pointer-events:none;display:none;font-family:var(--mono);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6)}
+.viewer.drone .fmv{display:block}
+.viewer.drone .hud,.viewer.drone .hint,.viewer.drone .lab{display:none}
+.viewer.drone #scene{filter:contrast(1.07) saturate(.9) brightness(1.02)}
+.fmv .tl{position:absolute;left:16px;top:14px;font-size:11.5px;line-height:1.55;letter-spacing:.05em}
+.fmv .tr{position:absolute;right:16px;top:14px;font-size:11.5px;letter-spacing:.06em;text-align:right;line-height:1.55}
+.fmv .rec{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff3b30;margin-right:7px;animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{50%{opacity:.15}}
+.fmv .cx{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);opacity:.8}
+.fmv .sim{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:10px;letter-spacing:.1em;padding:4px 10px;background:rgba(7,11,17,.7);border:1px solid rgba(255,255,255,.22);text-shadow:none;white-space:nowrap}
+.fmv .grain{position:absolute;inset:0;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 1 0 0 0 0'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+#inset{position:absolute;left:16px;bottom:62px;width:300px;height:240px;border:1px solid rgba(255,255,255,.35);background:#0d141d;box-shadow:0 2px 14px rgba(0,0,0,.5)}
+.fmvbar{position:absolute;left:16px;right:16px;bottom:14px;display:flex;gap:12px;align-items:center;pointer-events:auto;background:rgba(7,11,17,.72);border:1px solid rgba(255,255,255,.18);padding:8px 12px;text-shadow:none}
+.fmvbar input{flex:1;accent-color:var(--accent)}
+.fmvbar span{font-family:var(--mono);font-size:11px;color:#dfe6ee;min-width:96px;text-align:right}
+@media(max-width:700px){#inset{width:150px;height:120px;bottom:58px}.fmv .tl,.fmv .tr{font-size:9.5px}.fmv .sim{display:none}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.f{background:var(--surface);padding:16px 18px;min-width:0}
+.f .n{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.02em}
+.f .l{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.4}
+section .wrap{padding-block:34px 40px;display:flex;flex-direction:column;gap:18px}
+.note{display:flex;gap:12px;padding:15px 18px;border-left:3px solid var(--accent);background:rgba(217,143,61,.07);font-size:13.5px;line-height:1.55;color:#c3d0dc;max-width:90ch}
+.note b{color:var(--ink)}
+.note.grn{border-left-color:var(--green);background:rgba(92,174,135,.07)}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+footer{background:var(--surface);border-top:1px solid var(--line)}
+footer .wrap{padding-block:26px 34px}
+footer p{font-size:12px;color:var(--dim2);line-height:1.6;max-width:92ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<header><div class="wrap">
+ <div class="brandrow">
+  <div class="brand"><i></i>CORRIDOR INTELLIGENCE</div>
+  <div class="meta"><span>PROJECT SCF-0412</span><span>T4N&ndash;R5W &middot; GRADY COUNTY, OK</span><span>PHASE 1 &middot; 100 MW</span></div>
+ </div>
+ <p class="eyebrow">The build &middot; illustrative sample</p>
+ <h1>What 1,822 acres actually becomes.</h1>
+ <p class="sub">A 100&nbsp;MW Phase 1 campus set on the real tract: public aerial imagery under the model, the recorded parcel lines drawn on it, and the setbacks that drove the layout. Drag to orbit, or let it turn.</p>
+</div></header>
+
+<div class="rail"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+ <div class="grp"><span class="gl">PHASE</span>
+  <button type="button" data-ph="1" aria-pressed="true">1 &middot; 100 MW</button>
+  <button type="button" data-ph="2" aria-pressed="false">2 &middot; 250 MW</button>
+  <button type="button" data-ph="3" aria-pressed="false">ULTIMATE &middot; 1 GW+</button></div>
+ <div class="grp"><span class="gl">VIEW</span>
+  <button type="button" data-view="orbit" aria-pressed="true">ORBIT</button>
+  <button type="button" data-view="low" aria-pressed="false">LOW AERIAL</button>
+  <button type="button" data-view="plan" aria-pressed="false">PLAN</button>
+  <button type="button" data-view="section" aria-pressed="false">GROUND</button>
+  <button type="button" data-view="drone" aria-pressed="false">DRONE FRAME</button></div>
+ <div class="grp"><span class="gl">GROUND</span>
+  <button type="button" id="gAerial" aria-pressed="false" disabled>AERIAL</button>
+  <button type="button" id="gModel" aria-pressed="true">MODEL</button>
+  <button type="button" id="gParcel" aria-pressed="true">PARCELS</button></div>
+ <div class="grp"><button type="button" id="spinbtn" aria-pressed="true">360&deg; ROTATING</button></div>
+</div></div>
+
+<div class="viewer">
+ <canvas id="scene"></canvas>
+ <div class="hud">
+  <div class="compass"><span class="n">N</span><span class="needle" id="needle"><svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,6 25,22 20,19 15,22" fill="#e2705f"></polygon><polygon points="20,34 15,18 20,21 25,18" fill="#8d99a6"></polygon></svg></span></div>
+  <div class="scalebar"><i id="sbar"></i><span id="slab">1,000 ft</span></div>
+  <div class="imgstat" id="imgstat">AERIAL IMAGERY &middot; LOADING</div>
+ </div>
+ <div class="hint">DRAG TO ORBIT &middot; SCROLL TO ZOOM</div>
+ <div class="fmv" id="fmv">
+  <div class="grain"></div>
+  <div class="tl"><div><span class="rec"></span>REC <span id="fTime">00:00</span></div><div id="fPos">&nbsp;</div><div id="fHdg">&nbsp;</div></div>
+  <div class="sim">SIMULATED FLIGHT &middot; MODELED CAMPUS &middot; USGS GROUND</div>
+  <div class="tr"><div id="fAlt">H 400 FT AGL</div><div id="fGim">&nbsp;</div><div id="fFov">&nbsp;</div></div>
+  <svg class="cx" viewBox="0 0 46 46" aria-hidden="true"><g stroke="#fff" stroke-width="1.5" fill="none"><path d="M23 4v13M23 29v13M4 23h13M29 23h13"/></g></svg>
+  <canvas id="inset" width="600" height="480"></canvas>
+  <div class="fmvbar"><button type="button" id="fPlay" aria-label="Play or pause">&#10074;&#10074;</button><input type="range" id="fScrub" min="0" max="1000" value="0" aria-label="Flight position"><span id="fTc">00:00 / 01:00</span></div>
+ </div>
+</div>
+
+<div class="facts">
+ <div class="f"><div class="n">150.5 ac</div><div class="l">fenced Phase 1 campus &mdash; 8.3% of the tract</div></div>
+ <div class="f"><div class="n">4 &times; 25 MW</div><div class="l">data hall pods at ~175,000 sf each</div></div>
+ <div class="f"><div class="n">683 ft</div><div class="l">nearest pod edge to the class-location envelope</div></div>
+ <div class="f"><div class="n">113 ft</div><div class="l">southern fence line clear of the same envelope</div></div>
+ <div class="f"><div class="n">~670 ac</div><div class="l">left at ultimate buildout, against 700.8 ac of Zone&nbsp;A</div></div>
+</div>
+
+<section><div class="wrap">
+ <div class="note"><div><b>Setbacks drove the layout, not the other way around.</b> The 36-inch mainline's easement runs south of the campus and its 150&nbsp;ft class-location envelope is drawn into the model. Class-location rules tighten as occupied structures are added nearby, so the switchyard sits between the halls and the envelope while the halls stay 683&nbsp;ft clear. The final position follows a measured easement schedule &mdash; $3,500 to $8,000, about two weeks.</div></div>
+ <div class="note grn"><div><b>The tract supports full buildout with the creek corridor left intact.</b> Ultimate development of roughly 1,150 acres leaves about 670 acres &mdash; close to the 700.8 acres of Zone&nbsp;A along Sandy Creek, which is ground that should not carry data halls in any case. The phasing and the floodplain align.</div></div>
+ <div class="note"><div><b>What is not shown.</b> Foundation design, hall orientation for prevailing wind, and the cooling architecture, which depends entirely on a water figure that has not been verified. An air-cooled or closed-loop design changes the cooling plant footprint by roughly an order of magnitude. Terrain is rendered flat; no topographic survey exists yet. The drone frame is a simulated flight: the modeled campus is placed over real USGS imagery and viewed through a virtual camera, so it is not captured footage. In aerial mode the parcel outlines come from the assessor GIS package, but the campus position and the easement envelope are schematic until the recorded centerline is georeferenced onto the imagery.</div></div>
+</div></section>
+
+<footer><div class="wrap">
+ <p>Massing study, not an engineering deliverable. Aerial mode drapes public USGS National Map imagery (capture date varies by source) on a flat ground plane; parcel outlines are from the Grady County Assessor roll as pulled 13 Oct 2026 and are not a boundary survey. Equipment shown is representative of the program, not a vendor selection. Model mode uses a generalised depiction of the section grid and the Sandy Creek corridor. Nothing here is a survey, a title opinion, an engineering certification, or a representation of available electrical capacity.</p>
+</div></footer>
+
+<script>
+(function(){
+/* ============ constants ============ */
+const U=3.048;                                   /* metres per model unit (1 unit = 10 ft) */
+const LON0=-97.711043, LAT0=34.836910;           /* tract centre (assessor GIS package) */
+const MX=111320*Math.cos(LAT0*Math.PI/180), MY=111132;
+const GW=2600, GH=2050;
+const RINGS=[[[756.4,-346.5],[756.5,-214.2],[822.8,-214.3],[822.7,-346.6],[756.4,-346.5]],[[493.2,-523.6],[475.5,-528.7],[464.7,-539.6],[453.0,-568.8],[447.2,-573.8],[437.2,-572.9],[422.2,-562.9],[409.7,-547.1],[401.4,-531.2],[390.6,-502.8],[366.4,-479.4],[368.1,-467.7],[376.4,-456.1],[376.4,-450.2],[370.6,-440.2],[349.6,-414.3],[232.2,-414.8],[230.3,-216.5],[229.6,-150.3],[361.3,-149.8],[493.1,-149.3],[624.8,-148.7],[625.1,-280.9],[756.4,-280.4],[756.4,-346.5],[756.2,-494.4],[727.8,-494.5],[687.9,-504.5],[672.9,-502.8],[645.0,-513.9],[629.1,-520.1],[594.6,-533.7],[578.8,-534.6],[571.3,-532.0],[566.3,-527.0],[566.3,-512.8],[583.8,-502.8],[589.6,-491.1],[582.9,-482.8],[556.3,-482.8],[541.4,-489.0],[530.5,-493.7],[516.4,-508.2],[504.7,-520.3],[493.2,-523.6]],[[-228.8,-488.5],[-228.8,-481.9],[-294.8,-482.0],[-295.2,-415.9],[-97.4,-415.5],[-96.9,-484.1],[-124.7,-483.5],[-124.8,-487.4],[-160.1,-487.6],[-228.8,-488.5]],[[-295.2,-415.9],[-296.9,-151.4],[-231.1,-151.3],[-229.7,-349.7],[-163.8,-349.5],[-163.4,-415.6],[-295.2,-415.9]],[[217.7,-365.6],[217.6,-361.3],[223.3,-354.7],[231.5,-345.0],[232.2,-414.8],[225.4,-414.8],[218.0,-414.8],[217.7,-365.6]],[[-164.8,-217.3],[-165.3,-151.2],[229.6,-150.3],[230.3,-216.5],[-164.8,-217.3]],[[-558.5,-350.6],[-558.8,-152.3],[-296.9,-151.4],[-296.5,-217.5],[-296.1,-283.7],[-295.6,-349.8],[-558.5,-350.6]],[[-296.9,-151.4],[-427.8,-151.9],[-429.6,244.5],[-560.3,243.7],[-821.7,242.0],[-821.8,307.9],[-822.0,373.7],[-299.6,377.6],[-296.9,-151.4]],[[-296.9,-151.4],[-297.6,-19.2],[-298.2,113.1],[-298.9,245.4],[-166.3,245.6],[-166.1,179.5],[-33.6,179.8],[-33.6,113.6],[-33.6,-150.9],[-296.9,-151.4]],[[-298.9,245.4],[-299.6,377.6],[-33.6,378.2],[-33.6,312.0],[-100.0,311.9],[-99.9,179.6],[-166.1,179.5],[-166.3,245.6],[-298.9,245.4]],[[229.6,-150.3],[-33.6,-150.9],[-33.6,113.6],[231.0,114.2],[229.6,-150.3]],[[231.0,114.2],[-33.6,113.6],[-33.6,179.8],[-99.9,179.6],[-100.0,311.9],[-33.6,312.0],[-33.6,378.2],[232.4,378.7],[231.0,114.2]],[[229.6,-150.3],[230.3,-18.1],[362.2,-17.6],[361.3,-149.8],[229.6,-150.3]],[[-33.6,378.2],[-34.0,510.6],[165.2,511.1],[231.6,511.3],[232.4,378.7],[-33.6,378.2]],[[-166.6,377.9],[-166.7,510.3],[-100.3,510.5],[-34.0,510.6],[-33.6,378.2],[-166.6,377.9]],[[-822.0,373.7],[-822.8,573.0],[-692.0,573.8],[-691.8,507.4],[-691.4,374.7],[-822.0,373.7]],[[-228.4,-548.0],[-228.8,-488.5],[-124.8,-487.4],[-124.7,-483.5],[-96.9,-484.1],[-96.4,-547.7],[-228.4,-548.0]]];
+
+let S=20261127; const rnd=()=>{S=(S*1664525+1013904223)%4294967296;return S/4294967296;};
+
+const CV=document.getElementById('scene'), HOST=CV.parentElement;
+const R=new THREE.WebGLRenderer({canvas:CV,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping; R.toneMappingExposure=1.0;
+R.outputColorSpace=THREE.SRGBColorSpace;
+const MAXANI=Math.min(16,R.capabilities.getMaxAnisotropy());
+
+const SC=new THREE.Scene();
+const SKY_TOP=new THREE.Color(0x3a649a), SKY_HZ=new THREE.Color(0xbccbd4);
+SC.fog=new THREE.Fog(0xbccbd4,900,3300);
+const CAM=new THREE.PerspectiveCamera(38,16/10,1.5,7000);
+
+/* ============ sky + image-based light ============ */
+function skyMesh(){
+ const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+  uniforms:{t:{value:SKY_TOP},h:{value:SKY_HZ}},
+  vertexShader:'varying float v;void main(){v=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying float v;uniform vec3 t;uniform vec3 h;void main(){float k=clamp(v*1.15+.07,0.,1.);gl_FragColor=vec4(mix(h,t,pow(k,.85)),1.);}'});
+ return new THREE.Mesh(new THREE.SphereGeometry(3200,32,20),m);
+}
+SC.add(skyMesh());
+{
+ const es=new THREE.Scene(); es.add(skyMesh());
+ const fl=new THREE.Mesh(new THREE.CircleGeometry(3000,24),new THREE.MeshBasicMaterial({color:0x6f6c52}));
+ fl.rotation.x=-Math.PI/2; fl.position.y=-40; es.add(fl);
+ const pm=new THREE.PMREMGenerator(R); SC.environment=pm.fromScene(es,0.02).texture; pm.dispose();
+}
+SC.add(new THREE.HemisphereLight(0xcfe0ef,0x5a5848,.55));
+const SUN=new THREE.DirectionalLight(0xfff1da,2.9);
+SUN.position.set(-430,470,300); SUN.castShadow=true;
+SUN.shadow.mapSize.set(4096,4096);
+const sc_=SUN.shadow.camera; sc_.left=-440;sc_.right=440;sc_.top=380;sc_.bottom=-380;sc_.near=80;sc_.far=1500;
+SUN.shadow.bias=-0.0006; SUN.shadow.normalBias=0.35; SUN.shadow.radius=2.2;
+SC.add(SUN); SC.add(SUN.target); SUN.target.position.set(0,0,10);
+
+/* ============ canvas texture toolkit ============ */
+function mk(w,h,fn,srgb){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');fn(x,w,h);
+ const t=new THREE.CanvasTexture(c); if(srgb!==false)t.colorSpace=THREE.SRGBColorSpace;
+ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=MAXANI; return t;}
+function grain(x,w,h,amt){const id=x.getImageData(0,0,w,h),d=id.data;for(let i=0;i<d.length;i+=4){const n=(rnd()-.5)*amt;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}x.putImageData(id,0,0);}
+const T={};
+T.wall=mk(256,256,(x,w,h)=>{x.fillStyle='#a9b0b6';x.fillRect(0,0,w,h);
+ for(let i=0;i<w;i+=8){x.fillStyle='rgba(0,0,0,.20)';x.fillRect(i,0,1.6,h);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(i+2,0,1,h);}
+ x.fillStyle='rgba(60,66,72,.55)';x.fillRect(0,0,w,34);              /* louver band */
+ for(let j=2;j<34;j+=4){x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,j,w,1.4);x.fillStyle='rgba(255,255,255,.13)';x.fillRect(0,j+1.6,w,1);}
+ const g=x.createLinearGradient(0,h*.55,0,h);g.addColorStop(0,'rgba(70,58,40,0)');g.addColorStop(1,'rgba(70,58,40,.34)');x.fillStyle=g;x.fillRect(0,h*.55,w,h*.45);
+ grain(x,w,h,12);});
+T.roof=mk(256,256,(x,w,h)=>{x.fillStyle='#a3a9ac';x.fillRect(0,0,w,h);
+ for(let i=0;i<w;i+=32){x.fillStyle='rgba(255,255,255,.4)';x.fillRect(i,0,1.6,h);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(i+2,0,1,h);}
+ for(let i=0;i<14;i++){const g=x.createRadialGradient(rnd()*w,rnd()*h,2,rnd()*w,rnd()*h,40+rnd()*50);}
+ for(let i=0;i<10;i++){const cx=rnd()*w,cy=rnd()*h,r=22+rnd()*46;const g=x.createRadialGradient(cx,cy,2,cx,cy,r);g.addColorStop(0,'rgba(88,84,72,.16)');g.addColorStop(1,'rgba(88,84,72,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r);}
+ grain(x,w,h,16);});
+T.asphalt=mk(256,128,(x,w,h)=>{x.fillStyle='#46453f';x.fillRect(0,0,w,h);grain(x,w,h,26);
+ x.strokeStyle='rgba(20,20,18,.5)';x.lineWidth=1;for(let i=0;i<6;i++){x.beginPath();let px=rnd()*w,py=rnd()*h;x.moveTo(px,py);for(let k=0;k<5;k++){px+=(rnd()-.5)*40;py+=(rnd()-.5)*20;x.lineTo(px,py);}x.stroke();}
+ x.fillStyle='rgba(222,190,70,.85)';for(let i=0;i<w;i+=64)x.fillRect(i,h/2-1.2,34,2.4);});
+T.gravel=mk(256,256,(x,w,h)=>{x.fillStyle='#8a8671';x.fillRect(0,0,w,h);grain(x,w,h,44);
+ for(let i=0;i<500;i++){x.fillStyle=rnd()>.5?'rgba(255,255,255,.12)':'rgba(0,0,0,.16)';x.fillRect(rnd()*w,rnd()*h,1+rnd()*2,1+rnd()*2);}});
+T.pad=mk(256,256,(x,w,h)=>{x.fillStyle='#8b7f62';x.fillRect(0,0,w,h);grain(x,w,h,32);
+ for(let j=0;j<h;j+=18){x.fillStyle='rgba(255,255,255,.018)';x.fillRect(0,j,w,6);x.fillStyle='rgba(0,0,0,.02)';x.fillRect(0,j+9,w,5);}
+ for(let i=0;i<14;i++){const cx=rnd()*w,cy=rnd()*h,r=14+rnd()*30;const g=x.createRadialGradient(cx,cy,1,cx,cy,r);g.addColorStop(0,'rgba(70,56,38,.2)');g.addColorStop(1,'rgba(70,56,38,0)');x.fillStyle=g;x.fillRect(cx-r,cy-r,2*r,2*r);}});
+T.louver=mk(128,128,(x,w,h)=>{x.fillStyle='#b4bcc1';x.fillRect(0,0,w,h);
+ for(let j=0;j<h;j+=6){x.fillStyle='rgba(0,0,0,.38)';x.fillRect(0,j,w,2);x.fillStyle='rgba(255,255,255,.2)';x.fillRect(0,j+2.4,w,1.2);}grain(x,w,h,8);});
+T.conc=mk(128,128,(x,w,h)=>{x.fillStyle='#a8a79f';x.fillRect(0,0,w,h);grain(x,w,h,24);x.strokeStyle='rgba(0,0,0,.18)';x.strokeRect(0,0,w,h);});
+T.tank=mk(128,128,(x,w,h)=>{x.fillStyle='#bcc5c8';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle='rgba(0,0,0,.14)';x.fillRect(i,0,1.5,h);}for(let j=0;j<h;j+=32){x.fillStyle='rgba(0,0,0,.2)';x.fillRect(0,j,w,1.5);}grain(x,w,h,10);});
+T.blob=mk(128,128,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,w*.18,w/2,h/2,w/2);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);},false);
+
+function tm(tex,rx,ry,o){o=o||{};const t=tex.clone();t.needsUpdate=true;t.repeat.set(rx,ry);
+ return new THREE.MeshStandardMaterial({map:t,roughness:o.r===undefined?.82:o.r,metalness:o.m===undefined?.1:o.m,envMapIntensity:o.e===undefined?.55:o.e});}
+function mat(col,r,m,e){return new THREE.MeshStandardMaterial({color:col,roughness:r===undefined?.72:r,metalness:m===undefined?.08:m,envMapIntensity:e===undefined?.6:e});}
+
+/* ============ procedural ground (model mode) ============ */
+const TX_W=2048,TX_H=1614;
+function groundTexture(){
+ const W=TX_W,H=TX_H,c=document.createElement('canvas');c.width=W;c.height=H;
+ const x=c.getContext('2d'); const px=W/GW, pz=H/GH;
+ const TX=u=>(u+GW/2)*px, TZ=u=>(u+GH/2)*pz;
+ x.fillStyle='#6b6a4b'; x.fillRect(0,0,W,H);
+ let seed=20261123; const r2=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+ const CROPS=['#7d7f52','#8a8355','#6f7a4a','#948a5d','#5f6f45','#9c9064','#74794e','#87835a','#6a6c46','#a09669'];
+ const step=132;
+ for(let wx=-GW/2; wx<GW/2; wx+=step){ for(let wz=-GH/2; wz<GH/2; wz+=step){
+   const jx=(r2()-.5)*10, jz=(r2()-.5)*10, w=step*(0.9+r2()*0.22), d=step*(0.9+r2()*0.22);
+   x.fillStyle=CROPS[(r2()*CROPS.length)|0]; x.fillRect(TX(wx+jx),TZ(wz+jz),w*px,d*pz);
+   x.save(); x.beginPath(); x.rect(TX(wx+jx),TZ(wz+jz),w*px,d*pz); x.clip();
+   const vert=r2()>.5, gap=2.2+r2()*2.4; x.strokeStyle='rgba(0,0,0,.09)'; x.lineWidth=1;
+   if(vert){ for(let i=0;i<w*px;i+=gap){x.beginPath();x.moveTo(TX(wx+jx)+i,TZ(wz+jz));x.lineTo(TX(wx+jx)+i,TZ(wz+jz)+d*pz);x.stroke();} }
+   else { for(let i=0;i<d*pz;i+=gap){x.beginPath();x.moveTo(TX(wx+jx),TZ(wz+jz)+i);x.lineTo(TX(wx+jx)+w*px,TZ(wz+jz)+i);x.stroke();} }
+   x.restore(); x.strokeStyle='rgba(60,58,40,.35)';x.lineWidth=1.3; x.strokeRect(TX(wx+jx),TZ(wz+jz),w*px,d*pz);
+ }}
+ x.strokeStyle='#9a8f74'; x.lineWidth=3.1;
+ for(let wx=-1056; wx<=1056; wx+=528){x.beginPath();x.moveTo(TX(wx),0);x.lineTo(TX(wx),H);x.stroke();}
+ for(let wz=-1056; wz<=1056; wz+=528){x.beginPath();x.moveTo(0,TZ(wz));x.lineTo(W,TZ(wz));x.stroke();}
+ const creekZ=w0=>330+Math.sin(w0/240)*52+Math.sin(w0/95+1.4)*19;
+ x.strokeStyle='#4e5c3b'; x.lineWidth=58*pz; x.lineCap='round'; x.beginPath();
+ for(let wx=-GW/2; wx<=GW/2; wx+=16){ const z=creekZ(wx); wx===-GW/2?x.moveTo(TX(wx),TZ(z)):x.lineTo(TX(wx),TZ(z)); } x.stroke();
+ x.strokeStyle='#2f4a52'; x.lineWidth=7*pz; x.beginPath();
+ for(let wx=-GW/2; wx<=GW/2; wx+=16){ const z=creekZ(wx); wx===-GW/2?x.moveTo(TX(wx),TZ(z)):x.lineTo(TX(wx),TZ(z)); } x.stroke();
+ for(let i=0;i<2600;i++){ const wx=-GW/2+r2()*GW, off=(r2()-.5)*62, wz=creekZ(wx)+off;
+   x.fillStyle=['#3c5230','#44603a','#334a2b','#4b6b3f'][(r2()*4)|0]; x.beginPath(); x.arc(TX(wx),TZ(wz),(2.4+r2()*4.6)*pz,0,7); x.fill(); }
+ (function(){ const za=150+(-GW/2+210)*(-18/420), zb=150+(GW/2+210)*(-18/420);
+  x.save(); x.strokeStyle='rgba(150,148,104,.92)'; x.lineWidth=34*pz; x.beginPath(); x.moveTo(TX(-GW/2),TZ(za)); x.lineTo(TX(GW/2),TZ(zb)); x.stroke();
+  x.strokeStyle='rgba(120,120,86,.5)'; x.lineWidth=2; x.beginPath(); x.moveTo(TX(-GW/2),TZ(za)); x.lineTo(TX(GW/2),TZ(zb)); x.stroke(); x.restore(); })();
+ const id=x.getImageData(0,0,W,H), d=id.data; for(let i=0;i<d.length;i+=4){ const n=(r2()-.5)*17; d[i]+=n; d[i+1]+=n; d[i+2]+=n; } x.putImageData(id,0,0);
+ const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=MAXANI; return t;
+}
+const GT=groundTexture();
+const groundMat=new THREE.MeshStandardMaterial({map:GT,roughness:.98,metalness:0,envMapIntensity:.25});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(GW,GH),groundMat);
+ground.rotation.x=-Math.PI/2; ground.position.y=-.25; ground.receiveShadow=true; SC.add(ground);
+const skirt=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),new THREE.MeshStandardMaterial({color:0x7d7a5c,roughness:1,envMapIntensity:.2}));
+skirt.rotation.x=-Math.PI/2; skirt.position.y=-.6; SC.add(skirt);
+
+/* ============ helpers ============ */
+const P1=new THREE.Group(), P2=new THREE.Group(), P3=new THREE.Group();
+SC.add(P1,P2,P3);
+const TREES=new THREE.Group(); SC.add(TREES);
+const marks=[]; const _d=new THREE.Object3D();
+function box(g,x,z,w,d,h,m,y0){
+  const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m.isMaterial||Array.isArray(m)?m:mat(m));
+  o.position.set(x,(y0||0)+h/2,z); o.castShadow=true; o.receiveShadow=true; g.add(o); return o;
+}
+function cyl(g,x,y,z,r,h,m,seg,rot){
+  const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg||14),m);
+  o.position.set(x,y,z); if(rot)o.rotation.z=Math.PI/2; o.castShadow=true; o.receiveShadow=true; g.add(o); return o;
+}
+function slab(g,x,z,w,d,m,y){
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d), m.isMaterial?m:new THREE.MeshStandardMaterial({color:m,roughness:.95,envMapIntensity:.3}));
+  o.rotation.x=-Math.PI/2; o.position.set(x,y===undefined?.07:y,z); o.receiveShadow=true;
+  const mt=o.material; mt.polygonOffset=true; mt.polygonOffsetFactor=-1-(y||.07)*30; mt.polygonOffsetUnits=mt.polygonOffsetFactor; g.add(o); return o;
+}
+function blob(g,x,z,w,d,op){
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),new THREE.MeshBasicMaterial({map:T.blob,transparent:true,opacity:op||.8,depthWrite:false}));
+  o.rotation.x=-Math.PI/2; o.position.set(x,.11,z); g.add(o);
+}
+function road(g,cx,cz,len,wid,vert){
+  const t=T.asphalt.clone(); t.needsUpdate=true; t.repeat.set(len/40,1);
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(len,wid),new THREE.MeshStandardMaterial({map:t,roughness:.92,envMapIntensity:.3}));
+  o.rotation.order='YXZ'; o.rotation.x=-Math.PI/2; o.rotation.y=vert?Math.PI/2:0; o.position.set(cx,.09,cz); o.receiveShadow=true; o.material.polygonOffset=true; o.material.polygonOffsetFactor=-3.7; o.material.polygonOffsetUnits=-3.7; g.add(o);
+}
+function label(x,z,y,txt,col,tag,ph){
+  const el=document.createElement('div'); el.className='lab'; el.textContent=txt; el.style.color=col;
+  HOST.appendChild(el); const m={v:new THREE.Vector3(x,y,z),el,tag,ph:ph||1}; marks.push(m); return m;
+}
+function line(g,pts,col,op){return g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:col,transparent:op!==undefined,opacity:op===undefined?1:op})));}
+
+/* ============ PHASE 1 ============ */
+const PADZ=-0.3;
+/* graded pad with berm and cut/fill shoulder */
+slab(P1,0,PADZ,296,242,0x7b6f55,.05);
+slab(P1,0,PADZ,285,230,tm(T.pad,285/40,230/40,{r:.97,m:0,e:.2}),.08);
+blob(P1,0,PADZ,300,246,.35);
+
+/* ---- data halls: 50 x 35 units = 500 x 350 ft ---- */
+const HALLS=[[-33,-10.8],[33,-10.8],[-33,40.2],[33,40.2]];
+const dockMat=mat(0x25282b,.9,.1), doorMat=mat(0x6c767d,.6,.4), lampMat=new THREE.MeshBasicMaterial({color:0xffe6a8});
+HALLS.forEach(([x,z])=>{
+  const W=50,D=35,H=4.5;
+  const wl=tm(T.wall,D/3,1.5,{r:.7,m:.25,e:.7}), wf=tm(T.wall,W/3,1.5,{r:.7,m:.25,e:.7}), rf=tm(T.roof,W/5,D/5,{r:.88,m:.04,e:.35});
+  const b=new THREE.Mesh(new THREE.BoxGeometry(W,H,D),[wl,wl,rf,dockMat,wf,wf]);
+  b.position.set(x,H/2,z); b.castShadow=true; b.receiveShadow=true; P1.add(b);
+  blob(P1,x,z,W+16,D+16,.7);
+  const cap=mat(0xc5cacd,.6,.3);
+  box(P1,x,z-D/2+.2,W+.6,.4,.7,cap,H); box(P1,x,z+D/2-.2,W+.6,.4,.7,cap,H);
+  box(P1,x-W/2+.2,z,.4,D-.6,.7,cap,H); box(P1,x+W/2-.2,z,.4,D-.6,.7,cap,H);
+  /* rooftop units: two rows of air handlers with fans, plus exhaust stacks and pipe runs */
+  const unit=mat(0xcfd4d6,.55,.3), fan=mat(0x2c3135,.5,.5), blade=mat(0x8a949a,.5,.6);
+  for(let r=0;r<2;r++) for(let i=0;i<7;i++){
+    const ux=x-21+i*7, uz=z-8+r*16;
+    box(P1,ux,uz,5.6,3.4,1.25,unit,H);
+    cyl(P1,ux-1.3,H+1.28,uz,1.0,.1,fan,18); cyl(P1,ux+1.3,H+1.28,uz,1.0,.1,fan,18);
+    box(P1,ux-1.3,uz,1.7,.12,.12,blade,H+1.36); box(P1,ux-1.3,uz,.12,1.7,.12,blade,H+1.36);
+    box(P1,ux+1.3,uz,1.7,.12,.12,blade,H+1.36); box(P1,ux+1.3,uz,.12,1.7,.12,blade,H+1.36);
+  }
+  for(let i=0;i<8;i++) cyl(P1,x-22+i*6.3,H+.75,z+(i%2?-1:1)*0.6,.34,1.5,mat(0x7d868c,.5,.5),10);
+  box(P1,x,z,44,.3,.3,mat(0x9aa2a7,.5,.5),H+.28);                    /* pipe rack along roof */
+  box(P1,x+14,z+.2,3.2,3,2.4,mat(0xb7bdc0,.7,.1),H);                  /* stair/penthouse */
+  /* dock doors and man doors on the +z face, lights */
+  for(let i=0;i<16;i++){ box(P1,x-22.5+i*3,z+D/2+.07,1.9,.14,2.0,doorMat,.2); }
+  for(let i=0;i<7;i++){ box(P1,x-23+i*7.7,z+D/2+.1,.5,.18,.3,lampMat,3.6); }
+  box(P1,x,z+D/2+2.0,40,3.6,.28,mat(0x858e94,.7,.3),2.9);            /* dock canopy */
+  /* concrete apron */
+  slab(P1,x,z+D/2+5.5,W+4,9,tm(T.conc,12,2.5,{r:.9,m:0,e:.2}),.1);
+});
+/* cooling spine + generator-side switchgear skids between hall rows */
+box(P1,-33,14.7,50,8,3.2,tm(T.wall,17,1.1,{r:.7,m:.25}));
+box(P1, 33,14.7,50,8,3.2,tm(T.wall,17,1.1,{r:.7,m:.25}));
+for(let i=0;i<10;i++){ cyl(P1,-54+i*5.2,3.9,14.7,.9,.7,mat(0x8f989d,.5,.5),16); cyl(P1,12+i*5.2,3.9,14.7,.9,.7,mat(0x8f989d,.5,.5),16); }
+
+/* ---- substation + switchyard ---- */
+const subM=tm(T.gravel,70/18,40/18,{r:.98,m:0,e:.2});
+slab(P1,0,90,70,40,subM,.1); slab(P1,0,90,74,44,0x5d594a,.07);
+(function(){
+  const steel=mat(0xaeb4b8,.5,.65,.9), tank=mat(0x7f9a91,.5,.4,.8), porc=mat(0xb89b6c,.45,.1,.8), conc=tm(T.conc,2,1,{r:.9,m:0,e:.2});
+  for(let i=0;i<6;i++){ const x=-27+i*10.8;
+    box(P1,x,97,8.4,9.2,3.6,tank,.4);                                   /* tank */
+    for(let k=0;k<3;k++){ cyl(P1,x-2.6+k*2.6,4.6,97,.26,1.8,porc,10); cyl(P1,x-2.6+k*2.6,5.7,97,.34,.3,mat(0x555d62,.5,.5),10); } /* bushings */
+    cyl(P1,x,4.4,92,.7,6.4,mat(0x8aa59c,.55,.35),14,true);               /* conservator */
+    for(let f=0;f<9;f++) box(P1,x-3.6+f*.9,102.2,.28,2.2,3.2,mat(0x8fa9a0,.6,.3),.5);   /* radiator fins */
+    for(let f=0;f<9;f++) box(P1,x-3.6+f*.9,91.8,.28,2.2,3.2,mat(0x8fa9a0,.6,.3),.5);
+    box(P1,x+5.4,97,.5,12,4.8,conc);                                     /* fire wall */
+  }
+  box(P1,30,97,10,14,3.4,tm(T.wall,3,1.2,{r:.8,m:.1}));                  /* control house */
+  box(P1,30,97,3,2.6,1.1,mat(0xd0d4d6,.6,.3),3.4);
+  for(let i=0;i<5;i++){ box(P1,-24+i*12,106,1.5,1.5,5.0,steel); cyl(P1,-24+i*12,5.6,106,.5,1.4,porc,10); }   /* breakers */
+  /* dead-end gantries with insulator strings */
+  for(let i=0;i<4;i++){ const gx=-27+i*18;
+    box(P1,gx-3.4,79,.8,.8,9.6,steel); box(P1,gx+3.4,79,.8,.8,9.6,steel); box(P1,gx,79,8,.6,.6,steel,9.0);
+    for(let k=-1;k<=1;k++) cyl(P1,gx+k*2.8,8.3,79,.14,1.4,porc,6);
+  }
+  for(let i=0;i<4;i++){ const mx=-31+i*20; cyl(P1,mx,7,111,.22,13.5,steel,6); }   /* lightning masts */
+  for(let k=0;k<3;k++){ const y=7.0-k*.9; const a=new THREE.Vector3(-27,y,79.2+k*.9), b=new THREE.Vector3(27,y,79.2+k*.9);
+    const cu=new THREE.CatmullRomCurve3([a,new THREE.Vector3(0,y-.6,a.z),b]); line(P1,cu.getPoints(24),0xd2d8dc); }
+  for(let i=0;i<6;i++){ const x=-27+i*10.8; const cu=new THREE.CatmullRomCurve3([new THREE.Vector3(x-2.6,6.0,97),new THREE.Vector3(x,7.2,88),new THREE.Vector3(x,7.0,79.6)]); line(P1,cu.getPoints(16),0xc9cfd3); }
+  for(let i=0;i<4;i++) slab(P1,-30+i*20,88,.9,20,0x2f2e2a,.13);       /* cable trench */
+})();
+
+/* ---- generator yard: 44 sets, instanced ---- */
+slab(P1,0,-84,152,30,tm(T.conc,38,7,{r:.9,m:0,e:.2}),.1);
+(function(){
+  const N=44, gm=tm(T.louver,3,1,{r:.55,m:.35,e:.7}); gm.color.setHex(0xb98a73);
+  const bodies=new THREE.InstancedMesh(new THREE.BoxGeometry(4.6,1.9,1.9),gm,N);
+  const stacks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.18,.22,1.9,8),mat(0x56524f,.6,.5),N);
+  const tanks=new THREE.InstancedMesh(new THREE.BoxGeometry(4.2,.45,1.6),mat(0x5f6a72,.6,.4),N);
+  let n=0; for(let r=0;r<2;r++) for(let i=0;i<22;i++){
+    const x=-71.4+i*6.8, z=-92+r*15;
+    _d.position.set(x,.45+.95,z); _d.updateMatrix(); bodies.setMatrixAt(n,_d.matrix);
+    _d.position.set(x+1.7,.45+1.9+.95,z); _d.updateMatrix(); stacks.setMatrixAt(n,_d.matrix);
+    _d.position.set(x,.22,z); _d.updateMatrix(); tanks.setMatrixAt(n,_d.matrix); n++; }
+  [bodies,stacks,tanks].forEach(m=>{m.castShadow=true;m.receiveShadow=true;P1.add(m);});
+  blob(P1,0,-84,160,40,.35);
+})();
+
+/* ---- chiller plant + cooling tower field ---- */
+box(P1,101,14.7,30,24,4.6,tm(T.wall,10,1.6,{r:.7,m:.25}));
+blob(P1,101,14.7,40,34,.6);
+(function(){
+  const lv=tm(T.louver,2,1,{r:.55,m:.4,e:.7}), ring=mat(0x7b858b,.5,.5), blade=mat(0x3b4247,.5,.4), hub=mat(0x20252a,.5,.5);
+  for(let i=0;i<8;i++){ const x=93+(i%4)*11, z=-34+Math.floor(i/4)*14;
+    box(P1,x,z,9.4,11.4,3.8,lv);
+    const rg=new THREE.Mesh(new THREE.CylinderGeometry(3.5,3.5,1.0,28,1,true),ring); rg.position.set(x,4.3,z); rg.castShadow=true; P1.add(rg);
+    cyl(P1,x,3.85,z,3.4,.12,mat(0x15191c,.9,0),28);
+    for(let k=0;k<4;k++){ const bl=new THREE.Mesh(new THREE.BoxGeometry(3.1,.07,.65),blade); bl.position.set(x,4.0,z); bl.rotation.y=k*Math.PI/2+.5; P1.add(bl); }
+    cyl(P1,x,4.05,z,.45,.3,hub,10);
+  }
+  for(let i=0;i<4;i++){ cyl(P1,86+i*11,.7,-12,.55,34,mat(0x93a0a8,.45,.6),14,false).rotation.x=Math.PI/2; }
+})();
+
+/* ---- water tanks ---- */
+[[-116,8],[-116,32]].forEach(([x,z])=>{
+  const tmx=tm(T.tank,5,1,{r:.6,m:.3,e:.8});
+  const t=new THREE.Mesh(new THREE.CylinderGeometry(8,8,5.2,32),tmx); t.position.set(x,2.6,z); t.castShadow=true;t.receiveShadow=true; P1.add(t);
+  const r=new THREE.Mesh(new THREE.ConeGeometry(8.2,1.5,32),mat(0xa3adb2,.6,.3)); r.position.set(x,5.95,z); r.castShadow=true; P1.add(r);
+  box(P1,x+8.6,z+3,.5,.5,5.6,mat(0x8d969b,.5,.4)); box(P1,x+8.6,z+3,.7,.7,.3,mat(0x8d969b,.5,.4),5.6);
+  blob(P1,x,z,22,22,.6);
+});
+
+/* ---- ponds ---- */
+const waterM=new THREE.MeshStandardMaterial({color:0x35575c,roughness:.12,metalness:.35,envMapIntensity:1.4});
+(function(){
+  const d=new THREE.Mesh(new THREE.PlaneGeometry(90,58),waterM); d.rotation.x=-Math.PI/2; d.position.set(92,.13,78); P1.add(d);
+  slab(P1,92,78,100,68,0x6f6a4e,.06);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(105,83),waterM); p.rotation.x=-Math.PI/2; p.position.set(-225,.13,18); P1.add(p);
+  slab(P1,-225,18,118,96,0x6a6a4f,.06);
+})();
+
+/* ---- admin, security, meet-me, parking ---- */
+box(P1,-112,-58,22,14,2.6,tm(T.wall,7,.9,{r:.75,m:.1}));
+box(P1,-112,-34,13,10,2.0,tm(T.wall,4,.8,{r:.75,m:.1}));
+box(P1,-134,-92,8,7,1.6,tm(T.wall,3,.7,{r:.75,m:.1}));
+box(P1,-134,-92,9.5,.6,7.6,mat(0xc8ccce,.6,.2),1.6);
+road(P1,-86,-58,36,26,false);
+(function(){
+  const cols=[0xb5bcc2,0x7f8a93,0x9c5f52,0x5f6b78,0xc9ccd0,0x2f3438,0xd8d4c8];
+  const N=34, bodies=new THREE.InstancedMesh(new THREE.BoxGeometry(1.05,.5,1.9),mat(0xffffff,.45,.5,1),N), cabins=new THREE.InstancedMesh(new THREE.BoxGeometry(.9,.36,1.0),mat(0x222a30,.2,.6,1.2),N);
+  for(let i=0;i<N;i++){ const x=-101+(i%17)*1.9, z=-66+Math.floor(i/17)*9.5;
+    _d.position.set(x,.3,z); _d.updateMatrix(); bodies.setMatrixAt(i,_d.matrix); bodies.setColorAt(i,new THREE.Color(cols[i%cols.length]));
+    _d.position.set(x,.72,z-.1); _d.updateMatrix(); cabins.setMatrixAt(i,_d.matrix); }
+  bodies.castShadow=cabins.castShadow=true; P1.add(bodies,cabins);
+  for(let i=0;i<18;i++){ const l=new THREE.Mesh(new THREE.PlaneGeometry(.1,3.2),new THREE.MeshBasicMaterial({color:0xe9e6dc})); l.rotation.x=-Math.PI/2; l.position.set(-102+i*1.9,.11,-66); P1.add(l); }
+})();
+
+/* ---- construction laydown ---- */
+slab(P1,-62,-40,112,58,tm(T.gravel,112/20,58/20,{r:.98,m:0,e:.2}),.09);
+(function(){ const st=mat(0xb09a72,.9,.05);
+  for(let i=0;i<9;i++) box(P1,-104+i*10,-56,6,14,1.1,st);
+  for(let i=0;i<5;i++) box(P1,-98+i*16,-30,10,2.6,2.6,mat(i%2?0x7a8a99:0x9b6a4f,.6,.4));      /* site containers */
+})();
+
+/* ---- roads ---- */
+road(P1,-205,-92,160,9,false); road(P1,0,110,258,7,false); road(P1,0,-108,258,7,false); road(P1,0,-62,258,7,false); road(P1,0,66,258,7,false);
+road(P1,-112,2,132,7,true); road(P1,112,2,132,7,true);
+
+/* ---- fence line + posts + barbed top, light poles ---- */
+(function(){
+  const pts=[[-142.5,PADZ-115],[142.5,PADZ-115],[142.5,PADZ+115],[-142.5,PADZ+115],[-142.5,PADZ-115]];
+  [2.4,1.2].forEach((y,i)=>line(P1,pts.map(([x,z])=>new THREE.Vector3(x,y,z)),0xdfe3e5,i?.35:.6));
+  const post=new THREE.BoxGeometry(.4,2.6,.4), im=new THREE.InstancedMesh(post,mat(0x9aa0a4,.8,.2),260);
+  const lp=new THREE.InstancedMesh(new THREE.CylinderGeometry(.14,.2,4.2,8),mat(0x7c858a,.6,.5),24), lh=new THREE.InstancedMesh(new THREE.BoxGeometry(1.1,.18,.5),lampMat,24);
+  let n=0,m=0;
+  for(let s=0;s<4;s++){ const a=pts[s],b=pts[s+1],len=Math.hypot(b[0]-a[0],b[1]-a[1]),k=Math.round(len/12);
+    for(let i=0;i<k&&n<260;i++){ const t=i/k; _d.position.set(a[0]+(b[0]-a[0])*t,1.3,a[1]+(b[1]-a[1])*t); _d.updateMatrix(); im.setMatrixAt(n++,_d.matrix);
+      if(i%4===0&&m<24){ const x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t; _d.position.set(x,2.1,z); _d.updateMatrix(); lp.setMatrixAt(m,_d.matrix); _d.position.set(x,4.3,z); _d.updateMatrix(); lh.setMatrixAt(m++,_d.matrix); } } }
+  im.count=n; lp.count=lh.count=m; im.castShadow=lp.castShadow=true; P1.add(im,lp,lh);
+})();
+
+/* ---- easement envelope (schematic) ---- */
+let easeMark;
+const EASE=new THREE.Group(); P1.add(EASE);
+(function(){
+  const a=new THREE.Vector3(-330,0,156), b=new THREE.Vector3(330,0,128);
+  const dir=b.clone().sub(a), len=dir.length(), ang=Math.atan2(dir.z,dir.x);
+  const env=new THREE.Mesh(new THREE.PlaneGeometry(len,30),new THREE.MeshBasicMaterial({color:0xe2705f,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));
+  env.rotation.x=-Math.PI/2; env.rotation.z=-ang; env.position.set((a.x+b.x)/2,.22,(a.z+b.z)/2); EASE.add(env);
+  [[-15,.55],[0,.95],[15,.55]].forEach(([off,op])=>{
+    const n=new THREE.Vector3(-dir.z,0,dir.x).normalize().multiplyScalar(off);
+    const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a.clone().add(n).setY(.5),b.clone().add(n).setY(.5)]),new THREE.LineDashedMaterial({color:0xe2705f,dashSize:off?6:9,gapSize:off?5:4,transparent:true,opacity:op})); l.computeLineDistances(); EASE.add(l); });
+  const mm=mat(0xd8c05a,.6,.2);
+  for(let i=0;i<=14;i++){ const t=i/14, p=a.clone().lerp(b,t); box(EASE,p.x,p.z,.6,.6,2.6,mm); }
+})();
+
+/* ---- transmission line ---- */
+(function(){
+  const pts=[[-640,214],[-470,208],[-310,203],[-176,198],[-74,172],[-18,128],[0,112]];
+  const steel=mat(0x8d9499,.55,.55,.9), porc=mat(0xc9b78c,.5,.1);
+  for(let i=0;i<pts.length-1;i++){ const [x,z]=pts[i];
+    box(P1,x,z,1.5,1.5,22,steel);
+    box(P1,x,z,14,1.1,1.1,steel,19.5); box(P1,x,z,11,1.1,1.1,steel,16.5);
+    box(P1,x,z,2.2,.5,.5,steel,21.8);
+    for(let k=-1;k<=1;k++){ const y1=k?19.9:16.9, off=k?k*6.4:0; const [x2,z2]=pts[i+1];
+      cyl(P1,x+off,y1-.5,z,.12,1.0,porc,6);
+      const cur=new THREE.CatmullRomCurve3([new THREE.Vector3(x+off,y1,z),new THREE.Vector3((x+x2)/2+off,y1-2.6,(z+z2)/2),new THREE.Vector3(x2+off,y1,z2)]);
+      line(P1,cur.getPoints(16),0x4e575d); } }
+})();
+
+/* ---- trees (model-ground mode only): clustered, lumpy canopies with colour variation ---- */
+(function(){
+  let s=7741; const r=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};
+  const creekZ=x=>330+Math.sin(x/240)*52+Math.sin(x/95+1.4)*19;
+  const N=620, trunk=new THREE.CylinderGeometry(.45,.7,4,5);
+  const can=new THREE.IcosahedronGeometry(4.2,1);
+  const ti=new THREE.InstancedMesh(trunk,mat(0x4a3e30,.95,0),N);
+  const c1=new THREE.InstancedMesh(can,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,flatShading:true,envMapIntensity:.3}),N);
+  const c2=new THREE.InstancedMesh(can,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.95,flatShading:true,envMapIntensity:.3}),N);
+  const gs=[0x35502c,0x3e5a33,0x466a3a,0x2f4a28,0x57703c,0x6a7a40]; let n=0;
+  while(n<N){
+    const x=-1200+r()*2400, off=(r()-.5)*70, z=creekZ(x)+off;
+    if(Math.abs(x)<200 && z<210 && z>-160) continue;
+    const sc=.7+r()*.9, col=new THREE.Color(gs[(r()*gs.length)|0]);
+    _d.position.set(x,2*sc,z); _d.scale.set(sc,sc,sc); _d.rotation.set(0,r()*6.28,0); _d.updateMatrix(); ti.setMatrixAt(n,_d.matrix);
+    _d.position.set(x,4.6*sc,z); _d.scale.set(sc*(.9+r()*.5),sc*(.7+r()*.4),sc*(.9+r()*.5)); _d.rotation.set(r()*.4,r()*6.28,r()*.4); _d.updateMatrix(); c1.setMatrixAt(n,_d.matrix); c1.setColorAt(n,col);
+    _d.position.set(x+(r()-.5)*3.2*sc,5.6*sc,z+(r()-.5)*3.2*sc); _d.scale.set(sc*.75,sc*.6,sc*.75); _d.updateMatrix(); c2.setMatrixAt(n,_d.matrix); c2.setColorAt(n,col.clone().offsetHSL(0,0,.05));
+    n++;
+  }
+  ti.count=c1.count=c2.count=n; ti.castShadow=c1.castShadow=c2.castShadow=true; TREES.add(ti,c1,c2);
+})();
+
+/* ---- parcel outlines from the assessor GIS package ---- */
+const PARC=new THREE.Group(); SC.add(PARC);
+RINGS.forEach(rg=>{ const v=rg.map(([x,z])=>new THREE.Vector3(x,.9,z));
+  PARC.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v),new THREE.LineBasicMaterial({color:0xffb14d,transparent:true,opacity:.95})));
+  PARC.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(v.map(p=>new THREE.Vector3(p.x,30,p.z))),new THREE.LineBasicMaterial({color:0xffb14d,transparent:true,opacity:.22}))); });
+
+/* ============ PHASE 2 / 3 (massing only) ============ */
+(function(){
+  const gm=new THREE.MeshStandardMaterial({color:0x7d878f,roughness:.8,transparent:true,opacity:.66});
+  slab(P2,235,PADZ,300,230,tm(T.pad,7,5,{r:.97,m:0,e:.2}),.08);
+  [[-33,-10.8],[33,-10.8],[-33,40.2],[33,40.2],[-33,-62],[33,-62]].forEach(([x,z])=>{
+    const b=new THREE.Mesh(new THREE.BoxGeometry(50,4.5,35),gm); b.position.set(x+235,2.25,z); b.castShadow=true; P2.add(b); });
+  const gm3=new THREE.MeshStandardMaterial({color:0x6d7780,roughness:.85,transparent:true,opacity:.5});
+  slab(P3,0,-360,780,340,tm(T.pad,19,8,{r:.97,m:0,e:.2}),.06);
+  for(let i=0;i<10;i++){ const b=new THREE.Mesh(new THREE.BoxGeometry(50,4.5,35),gm3); b.position.set(-330+(i%5)*160,2.25,-290-Math.floor(i/5)*120); P3.add(b);}
+})();
+
+/* ============ labels ============ */
+label(-33,-10.8,9,'DATA HALL POD · 25 MW · 175,000 sf','#cfe0f2','pod');
+label(0,96,15.5,'SUBSTATION · 138 kV','#f0c38a','sub');
+label(0,-84,5.5,'GENERATOR YARD · 44 × 2.5 MW','#f0a890','gen');
+label(101,14.7,8,'CHILLER PLANT · CLOSED LOOP','#c6dbe8','chill');
+label(92,78,3,'STORMWATER DETENTION','#9fd8c0','storm');
+label(-225,18,3,'RETENTION POND · 20 ac','#9fd2e8','pond');
+easeMark=label(4,146,3,'36" EASEMENT · 150 ft ENVELOPE · 683 ft CLEAR','#f0a08e','ease');
+label(-116,20,9,'WATER STORAGE','#9fd8c0','water');
+label(-112,-58,6,'ADMIN · SECURITY · MEET-ME','#c3ccd4','admin');
+label(-210,-96,5,'138 kV GEN-TIE · CANDIDATE ROUTE','#b9c6d2','tie');
+label(235,-130,10,'PHASE 2 · +150 MW · +195 ac','#9fb6cc','p2',2);
+label(0,-470,10,'PHASE 3 · +250 MW · +310 ac','#8ea6bd','p3',3);
+
+/* ============ real aerial imagery ============ */
+const stat=document.getElementById('imgstat'), bA=document.getElementById('gAerial'), bM=document.getElementById('gModel'), bP=document.getElementById('gParcel');
+let imgTex=null, mode='model';
+function setStat(t,c){stat.textContent=t;stat.className='imgstat'+(c?' '+c:'');}
+function setGround(m){
+  if(m==='aerial'&&!imgTex) return;
+  mode=m;
+  groundMat.map=(m==='aerial')?imgTex:GT; groundMat.color.setScalar(m==='aerial'?1.18:1); groundMat.needsUpdate=true;
+  TREES.visible=(m!=='aerial');
+  easeMark.el.textContent = m==='aerial' ? '36" EASEMENT · SCHEMATIC POSITION · 683 ft CLEAR' : '36" EASEMENT · 150 ft ENVELOPE · 683 ft CLEAR';
+  bA.setAttribute('aria-pressed',String(m==='aerial')); bM.setAttribute('aria-pressed',String(m!=='aerial'));
+  setStat(m==='aerial'?'USGS AERIAL IMAGERY':'MODEL GROUND', m==='aerial'?'ok':'');
+}
+function loadImagery(){
+  const lonW=LON0-(GW*U/2)/MX, lonE=LON0+(GW*U/2)/MX, latS=LAT0-(GH*U/2)/MY, latN=LAT0+(GH*U/2)/MY;
+  const url='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox='+[lonW,latS,lonE,latN].map(v=>v.toFixed(6)).join(',')+'&bboxSR=4326&imageSR=4326&size=4096,3228&format=jpg&f=image';
+  const im=new Image(); im.crossOrigin='anonymous'; let done=false;
+  const fail=()=>{ if(done)return; done=true; setStat('IMAGERY UNAVAILABLE · MODEL GROUND','bad'); };
+  im.onload=()=>{ if(done)return; done=true;
+    try{ const t=new THREE.Texture(im); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=MAXANI; t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; t.needsUpdate=true; imgTex=t; bA.disabled=false; setGround('aerial'); }
+    catch(e){ setStat('IMAGERY UNAVAILABLE · MODEL GROUND','bad'); } };
+  im.onerror=fail; setTimeout(fail,25000); im.src=url;
+}
+bA.addEventListener('click',()=>setGround('aerial')); bM.addEventListener('click',()=>setGround('model'));
+bP.addEventListener('click',()=>{ PARC.visible=!PARC.visible; bP.setAttribute('aria-pressed',String(PARC.visible)); });
+setGround('model'); setStat('AERIAL IMAGERY · LOADING'); loadImagery();
+
+window.CAMPUS={SC,CAM,R,HOST,CV,P1,P2,P3,marks,SUN,RINGS,GW,GH,LON0,LAT0,MX,MY,U,getImg:()=>imgTex?imgTex.image:null,hasImg:()=>!!imgTex};
+})();
+
+(function(){
+const {SC,CAM,R,HOST,CV,P1,P2,P3,marks,RINGS,GW,GH,LON0,LAT0,MX,MY,U,getImg,hasImg}=window.CAMPUS;
+const RADIUS={1:520,2:760,3:1120};
+const TGT={1:[-8,0,22],2:[120,0,10],3:[0,0,-150]};
+let phase=1, yaw=-0.62, pitch=0.46, rad=RADIUS[1], radT=RADIUS[1], radK=1;
+let tgt=new THREE.Vector3(...TGT[1]), tgtT=new THREE.Vector3(...TGT[1]);
+let spin=true, drag=false, px=0, py=0, idle=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+/* ============ drone frame ============ */
+const VW=HOST, FMV=document.getElementById('fmv'), INS=document.getElementById('inset'), IX=INS.getContext('2d');
+const fT=document.getElementById('fTime'),fP=document.getElementById('fPos'),fH=document.getElementById('fHdg'),fG=document.getElementById('fGim'),fF=document.getElementById('fFov'),fTc=document.getElementById('fTc'),fScrub=document.getElementById('fScrub'),fPlay=document.getElementById('fPlay');
+const D={on:false,t:0.18,play:true,dur:60,R:115,H:40,fov:50,T:new THREE.Vector3(-8,0,22)};
+let dragDrone=false;
+function dronePose(t){
+  const th=0.95+t*2.1, wob=Math.sin(t*37)*0.12;
+  const pos=new THREE.Vector3(D.T.x+Math.sin(th)*D.R, D.H+wob, D.T.z+Math.cos(th)*D.R);
+  const aim=D.T.clone(); aim.x+=Math.sin(t*5.0)*2.5; aim.z+=Math.cos(t*4.0)*2.5;
+  return {pos,aim};
+}
+function setDrone(on){
+  D.on=on; VW.classList.toggle('drone',on);
+  if(on){ spin=false; syncSpin(); CAM.fov=D.fov; CAM.near=0.8; CAM.updateProjectionMatrix(); }
+  else { CAM.fov=38; CAM.near=1.5; CAM.updateProjectionMatrix(); }
+}
+function fmt(s){ s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+const _p=new THREE.Vector3();
+function footprint(){
+  const out=[], cp=CAM.position;
+  [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(c=>{
+    _p.set(c[0],c[1],0.5).unproject(CAM); const d=_p.sub(cp).normalize();
+    let hx,hz;
+    if(d.y<-0.035){ const s=-cp.y/d.y; hx=cp.x+d.x*s; hz=cp.z+d.z*s; }
+    else { hx=cp.x; hz=cp.z; }
+    const dx=hx-cp.x, dz=hz-cp.z, L=Math.hypot(dx,dz);
+    if(d.y>=-0.035||L>650){ const n=Math.hypot(d.x,d.z)||1; hx=cp.x+d.x/n*650; hz=cp.z+d.z/n*650; }
+    out.push([hx,hz]);
+  });
+  return out;
+}
+function drawInset(fp){
+  const w=INS.width,h=INS.height, EX=900, EZ=EX*h/w, cx=D.T.x+20, cz=D.T.z-30;
+  const img=getImg();
+  IX.fillStyle='#16210f'; IX.fillRect(0,0,w,h);
+  const mx=x=>((x-cx)/EX+.5)*w, mz=z=>((z-cz)/EZ+.5)*h;
+  if(img){ const sx=((cx-EX/2)+GW/2)/GW*img.width, sy=((cz-EZ/2)+GH/2)/GH*img.height, sw=EX/GW*img.width, sh=EZ/GH*img.height;
+    try{ IX.drawImage(img,sx,sy,sw,sh,0,0,w,h);}catch(e){} }
+  IX.strokeStyle='rgba(255,255,255,.75)'; IX.lineWidth=2; IX.setLineDash([8,6]);
+  RINGS.forEach(r=>{IX.beginPath(); r.forEach((q,i)=>{const X=mx(q[0]),Z=mz(q[1]); i?IX.lineTo(X,Z):IX.moveTo(X,Z);}); IX.stroke();});
+  IX.setLineDash([]);
+  IX.beginPath(); fp.forEach((q,i)=>{const X=mx(q[0]),Z=mz(q[1]); i?IX.lineTo(X,Z):IX.moveTo(X,Z);}); IX.closePath();
+  IX.fillStyle='rgba(255,212,0,.14)'; IX.fill(); IX.strokeStyle='#ffd400'; IX.lineWidth=3; IX.stroke();
+  const px=mx(CAM.position.x), pz=mz(CAM.position.z), ax=mx(D.T.x), az=mz(D.T.z);
+  IX.setLineDash([10,7]); IX.lineWidth=2; IX.beginPath(); IX.moveTo(px,pz); IX.lineTo(ax,az); IX.stroke(); IX.setLineDash([]);
+  const ang=Math.atan2(az-pz,ax-px); IX.save(); IX.translate(px,pz); IX.rotate(ang); IX.fillStyle='#fff'; IX.strokeStyle='#111'; IX.lineWidth=1.5;
+  IX.beginPath(); IX.moveTo(14,0); IX.lineTo(-9,-9); IX.lineTo(-9,9); IX.closePath(); IX.fill(); IX.stroke(); IX.restore();
+  IX.fillStyle='rgba(7,11,17,.78)'; IX.fillRect(0,0,150,26); IX.fillStyle='#e8eef5'; IX.font='bold 15px monospace'; IX.fillText(img?'USGS AERIAL':'MODEL GROUND',8,18);
+}
+function droneUpdate(dt){
+  if(D.play&&!dragDrone){ D.t+=dt/D.dur; if(D.t>1)D.t-=1; }
+  const ps=dronePose(D.t); CAM.position.copy(ps.pos); CAM.up.set(0,1,0); CAM.lookAt(ps.aim);
+  CAM.updateMatrixWorld(); 
+  const fp=footprint(); drawInset(fp);
+  const dx=ps.aim.x-ps.pos.x, dz=ps.aim.z-ps.pos.z, hd=(Math.atan2(dx,-dz)*180/Math.PI+360)%360;
+  const dist=Math.hypot(dx,dz), gim=Math.atan2(ps.pos.y,dist)*180/Math.PI;
+  const hf=2*Math.atan(Math.tan(D.fov*Math.PI/360)*CAM.aspect)*180/Math.PI;
+  const lon=LON0+ps.pos.x*U/MX, lat=LAT0-ps.pos.z*U/MY;
+  fT.textContent=fmt(D.t*D.dur); fTc.textContent=fmt(D.t*D.dur)+' / '+fmt(D.dur);
+  fP.textContent=Math.abs(lat).toFixed(5)+(lat>=0?'N':'S')+'  '+Math.abs(lon).toFixed(5)+(lon>=0?'E':'W');
+  fH.textContent='HDG '+String(Math.round(hd)).padStart(3,'0')+'°';
+  fG.textContent='GIMBAL -'+Math.round(gim)+'°'; fF.textContent='FOV '+Math.round(hf)+'° H';
+  fScrub.value=Math.round(D.t*1000);
+}
+fScrub.addEventListener('input',()=>{D.t=fScrub.value/1000;});
+fScrub.addEventListener('pointerdown',()=>{dragDrone=true;}); ['pointerup','pointercancel'].forEach(e=>fScrub.addEventListener(e,()=>{dragDrone=false;}));
+fPlay.addEventListener('click',()=>{D.play=!D.play; fPlay.innerHTML=D.play?'&#10074;&#10074;':'&#9654;';});
+
+function setPhase(n){
+  phase=n; P2.visible=n>=2; P3.visible=n>=3; radT=RADIUS[n]*radK; tgtT.set(...TGT[n]);
+  document.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.ph===n)));
+}
+const PRESET={ orbit:{pitch:0.46,spin:true,k:1}, low:{pitch:0.17,spin:true,k:.62}, plan:{pitch:1.45,yaw:0,spin:false,k:1}, section:{pitch:0.10,yaw:-0.30,spin:false,k:1}, drone:{drone:true,pitch:0.30,spin:false,k:1} };
+function setView(k){
+  const p=PRESET[k]; if(!p)return;
+  setDrone(!!p.drone);
+  if(p.drone){ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===k))); return; }
+  if(p.yaw!==undefined) yaw=p.yaw; pitch=p.pitch; spin=p.spin; idle=0; radK=p.k; radT=RADIUS[phase]*radK;
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===k)));
+  syncSpin();
+}
+function syncSpin(){ const b=document.getElementById('spinbtn'); if(!b)return; b.setAttribute('aria-pressed',String(spin)); b.textContent = spin ? '⏸  360° ROTATING' : '▶  RESUME 360°'; }
+document.querySelectorAll('[data-ph]').forEach(b=>b.addEventListener('click',()=>setPhase(+b.dataset.ph)));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+const sb=document.getElementById('spinbtn'); if(sb) sb.addEventListener('click',()=>{spin=!spin;idle=0;syncSpin();});
+
+CV.style.touchAction='none';
+CV.addEventListener('pointerdown',e=>{if(D.on)return;drag=true;spin=false;syncSpin();px=e.clientX;py=e.clientY;CV.setPointerCapture(e.pointerId);});
+CV.addEventListener('pointermove',e=>{ if(!drag)return; yaw-=(e.clientX-px)*.0055; pitch=Math.min(1.50,Math.max(.045,pitch-(e.clientY-py)*.004)); px=e.clientX;py=e.clientY;});
+['pointerup','pointercancel'].forEach(t=>CV.addEventListener(t,()=>{drag=false;idle=0;}));
+CV.addEventListener('wheel',e=>{if(D.on)return;e.preventDefault(); radT=Math.min(RADIUS[phase]*2.1,Math.max(RADIUS[phase]*.22,radT*(1+Math.sign(e.deltaY)*.11)));},{passive:false});
+
+const NEEDLE=document.getElementById('needle'), SBAR=document.getElementById('sbar'), SLAB=document.getElementById('slab');
+const _a=new THREE.Vector3(), _b=new THREE.Vector3(), _r=new THREE.Vector3();
+function hud(w,h){
+  if(!NEEDLE) return;
+  _a.copy(tgt).project(CAM); _b.set(tgt.x,tgt.y,tgt.z-120).project(CAM);
+  const dx=(_b.x-_a.x)*w*.5, dy=-(_b.y-_a.y)*h*.5;
+  NEEDLE.style.transform='rotate('+(Math.atan2(dx,-dy)*180/Math.PI)+'deg)';
+  _r.setFromMatrixColumn(CAM.matrixWorld,0);
+  _b.copy(tgt).addScaledVector(_r,100).project(CAM); _a.copy(tgt).project(CAM);
+  const pxPer1000ft=Math.abs((_b.x-_a.x)*w*.5);
+  const STEPS=[200,500,1000,2000,5000,10000]; let pick=1000;
+  for(const ft of STEPS){ const p=pxPer1000ft*ft/1000; if(p>=60&&p<=150){pick=ft;break;} pick=ft; }
+  const pxw=Math.max(24,Math.min(170,pxPer1000ft*pick/1000));
+  SBAR.style.width=pxw+'px';
+  SLAB.textContent = pick>=5280 ? (pick/5280).toFixed(pick%5280?1:0)+' mi' : pick.toLocaleString()+' ft';
+}
+let lw=0,lh=0;
+function resize(){ const w=HOST.clientWidth,h=HOST.clientHeight; if(!w||!h||(w===lw&&h===lh))return; lw=w;lh=h;R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix(); }
+const SPIN_RATE=2*Math.PI/90; let last=performance.now();
+function place(w,h){
+  marks.forEach(m=>{ const q=m.v.clone().project(CAM);
+    const vis = q.z<1 && m.ph<=phase && (m.ph===phase||m.ph===1) && m.el.dataset.hide!=='1';
+    m.el.style.opacity=vis?1:0; m.el.style.left=((q.x*.5+.5)*w)+'px'; m.el.style.top=((-q.y*.5+.5)*h)+'px'; });
+}
+function tick(){
+  resize();
+  const now=performance.now(), dt=Math.min(.1,(now-last)/1000); last=now;
+  if(spin&&!reduce&&!drag) yaw+=SPIN_RATE*dt; else if(!spin&&!drag){ idle+=dt; if(idle>20){spin=true;syncSpin();} }
+  rad+=(radT-rad)*.075; tgt.lerp(tgtT,.075);
+  const cp=Math.cos(pitch);
+  if(!D.on) CAM.position.set(tgt.x+Math.sin(yaw)*cp*rad, tgt.y+Math.sin(pitch)*rad+14, tgt.z+Math.cos(yaw)*cp*rad);
+  if(D.on){ droneUpdate(dt); R.render(SC,CAM); requestAnimationFrame(tick); return; }
+  CAM.up.set(0,1,0); CAM.lookAt(tgt); R.render(SC,CAM);
+  const w=HOST.clientWidth,h=HOST.clientHeight; hud(w,h); place(w,h);
+  requestAnimationFrame(tick);
+}
+setPhase(1); syncSpin(); resize(); tick();
+
+window.shot=function(cfg){
+  spin=false;
+  if(cfg.drone!==undefined){ setDrone(true); D.play=false; D.t=cfg.drone; HOST.style.width=(cfg.w||1400)+'px'; HOST.style.height=(cfg.h||875)+'px'; lw=lh=0; resize(); droneUpdate(0); R.render(SC,CAM); return true; }
+  if(cfg.yaw!==undefined)yaw=cfg.yaw; if(cfg.pitch!==undefined)pitch=cfg.pitch;
+  if(cfg.rad!==undefined){rad=radT=cfg.rad;}
+  if(cfg.tgt){tgt.set(...cfg.tgt);tgtT.set(...cfg.tgt);}
+  if(cfg.w){HOST.style.width=cfg.w+'px';HOST.style.height=cfg.h+'px';lw=lh=0;}
+  if(cfg.labelSize!==undefined) marks.forEach(m=>m.el.style.fontSize=cfg.labelSize+'px');
+  if(cfg.labels) marks.forEach(m=>m.el.dataset.hide = cfg.labels==='all'?'0':(cfg.labels.indexOf(m.tag)>=0?'0':'1'));
+  resize();
+  const cp=Math.cos(pitch);
+  CAM.position.set(tgt.x+Math.sin(yaw)*cp*rad, tgt.y+Math.sin(pitch)*rad+14, tgt.z+Math.cos(yaw)*cp*rad);
+  CAM.lookAt(tgt); R.render(SC,CAM);
+  place(HOST.clientWidth,HOST.clientHeight); return true;
+};
+window.__ready=true;
+})();
+</script>
+</body></html>

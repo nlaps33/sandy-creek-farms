@@ -1,0 +1,361 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sandy Creek Power Routes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: single measured column of instrument panels, banded by route. Committed dark — the Corridor Intelligence reading surface. */
+:root{
+ --bg:#070b11; --surface:#0d141d; --raise:#131d28; --line:rgba(255,255,255,.085);
+ --ink:#e8eef4; --dim:#93a3b3; --dim2:#677787;
+ --accent:#d98f3d; --blue:#5b9bdd; --green:#5cae87; --amber:#e8c34a; --red:#e2705f;
+ --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+ color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:#0a121b}
+header{border-bottom:1px solid var(--line);background:linear-gradient(170deg,#0c1724 0%,var(--bg) 70%)}
+header .wrap{padding-block:32px 38px;display:flex;flex-direction:column;gap:22px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:13.5px;letter-spacing:.12em}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block}
+.meta{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--dim2)}
+h1{font-size:clamp(28px,5vw,46px);font-weight:700;line-height:1.08}
+.sub{color:var(--dim);font-size:clamp(15px,2vw,17.5px);max-width:64ch}
+.pills{display:flex;gap:9px;flex-wrap:wrap}
+.pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;padding:6px 11px;border-radius:3px;border:1px solid var(--line);color:var(--dim)}
+.pill.ok{color:var(--green);border-color:rgba(92,174,135,.42);background:rgba(92,174,135,.09)}
+.pill.warn{color:var(--amber);border-color:rgba(232,195,74,.42);background:rgba(232,195,74,.09)}
+.pill.acc{color:var(--accent);border-color:rgba(217,143,61,.45);background:rgba(217,143,61,.09)}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(10,18,27,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding-block:0}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--dim2);text-decoration:none;padding:13px 12px;white-space:nowrap;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+section{border-bottom:1px solid var(--line);scroll-margin-top:60px}
+section .wrap{padding-block:44px;display:flex;flex-direction:column;gap:22px}
+.shead{display:flex;flex-direction:column;gap:9px}
+.shead h2{font-size:clamp(21px,3vw,27px);font-weight:600}
+.lede{color:var(--dim);max-width:70ch}
+.lede b{color:var(--ink);font-weight:600}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(186px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--surface);padding:19px 20px;min-width:0}
+.kpi .n{font-family:var(--display);font-size:25px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.kpi .l{font-size:12.5px;color:var(--dim);margin-top:6px;line-height:1.42}
+
+.note{display:flex;gap:13px;padding:17px 20px;border-left:3px solid var(--accent);background:rgba(217,143,61,.07);font-size:14px;line-height:1.56;color:#c6d3de}
+.note b{color:var(--ink)}
+.note.red{border-left-color:var(--red);background:rgba(226,112,95,.07)}
+.note.grn{border-left-color:var(--green);background:rgba(92,174,135,.07)}
+.note.blu{border-left-color:var(--blue);background:rgba(91,155,221,.07)}
+
+.tw{overflow-x:auto;border:1px solid var(--line);min-width:0;max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--dim2);text-align:left;font-weight:600;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--raise);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top;color:#c6d3de}
+tbody tr:last-child td{border-bottom:none}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--dim)}
+td b{color:var(--ink);font-weight:600}
+.tag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:2px;font-weight:600;white-space:nowrap;letter-spacing:.04em}
+.t-rec{background:rgba(92,174,135,.15);color:var(--green)}
+.t-filed{background:rgba(91,155,221,.14);color:var(--blue)}
+.t-open{background:rgba(226,112,95,.15);color:var(--red)}
+.t-est{background:rgba(232,195,74,.14);color:var(--amber)}
+
+.routes{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line)}
+.route{background:var(--surface);padding:24px 22px;display:flex;flex-direction:column;gap:13px;border-left:3px solid var(--rc)}
+.route.r1{--rc:var(--green)} .route.r2{--rc:var(--accent)} .route.r3{--rc:var(--blue)} .route.r4{--rc:var(--dim2)}
+.rtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.route h3{font-size:18.5px;font-weight:600}
+.route .rn{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim2);margin-bottom:5px}
+.rmeta{display:flex;gap:8px;flex-wrap:wrap}
+.route p{font-size:14px;color:var(--dim);line-height:1.56;max-width:78ch}
+.route ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.route li{font-size:13.5px;color:#c6d3de;display:flex;gap:10px;line-height:1.5}
+.route li i{flex:0 0 4px;height:4px;border-radius:50%;background:var(--rc);margin-top:8px;display:block}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.step{background:var(--surface);padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.step .sn{font-family:var(--display);font-size:26px;font-weight:700;color:var(--accent);line-height:1}
+.step h3{font-size:15.5px;font-weight:600}
+.step p{font-size:13px;color:var(--dim);line-height:1.52}
+.step .cost{font-family:var(--mono);font-size:11.5px;color:var(--green)}
+
+footer{background:var(--surface)}
+footer .wrap{padding-block:30px 40px;display:flex;flex-direction:column;gap:14px}
+footer p{font-size:12.5px;color:var(--dim2);line-height:1.6;max-width:84ch}
+footer a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+.srcs{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--dim)}
+.srcs a{color:var(--blue);text-decoration:none}
+.srcs a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header>
+ <div class="wrap">
+  <div class="brandrow">
+   <div class="brand"><i></i>CORRIDOR INTELLIGENCE</div>
+   <div class="meta"><span>PROJECT SCF-0412</span><span>T4N&ndash;R5W &middot; GRADY COUNTY, OK</span><span>1 DEC 2026</span></div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:17px">
+   <p class="eyebrow">Power procurement &middot; 50-mile corridor scan</p>
+   <h1>Four routes to 100&nbsp;MW.</h1>
+   <p class="sub">The rules that govern this question changed three times in 2026. A curtailable bridge service now exists, paired generation has its own 150-day track, and Oklahoma legalised behind-the-meter generation at scale &mdash; which a 500&nbsp;MW project 20 miles away is already using.</p>
+   <div class="pills">
+    <span class="pill acc">SERVING UTILITY STILL UNCONFIRMED</span>
+    <span class="pill ok">4 VIABLE ROUTES</span>
+    <span class="pill warn">BEHIND-THE-METER FAVOURED</span>
+    <span class="pill">PUBLIC RECORD ONLY</span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <div class="wrap">
+  <a href="#verdict">VERDICT</a><a href="#utility">THE SERVING UTILITY</a><a href="#assets">WHAT'S WITHIN 50 MI</a><a href="#rules">THE 2026 RULE CHANGES</a><a href="#routes">THE FOUR ROUTES</a><a href="#act">NEXT 90 DAYS</a><a href="#sources">SOURCES</a>
+ </div>
+</nav>
+
+<section id="verdict">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">Bottom line</p>
+   <h2>The property's gas is worth more than its proximity to the wire.</h2>
+   <p class="lede">Two mainlines cross this tract on recorded easement. Under a law that took effect 1 July 2026, that is now a <b>generation asset, not just a utility</b> &mdash; and it is the single fastest route to 100&nbsp;MW on this site. The grid routes remain open and should be run in parallel, but they are governed by a queue carrying 26.4&nbsp;GW of load requests of which only about 27% have historically converted to service agreements.</p>
+  </div>
+  <div class="kpis">
+   <div class="kpi"><div class="n">~90 days</div><div class="l">SPP HILL target to support an interconnection decision, for loads 50&nbsp;MW and above</div></div>
+   <div class="kpi"><div class="n">150 days</div><div class="l">HILLGA review where generation sits within two substations of the load</div></div>
+   <div class="kpi"><div class="n" style="color:var(--green)">500 MW</div><div class="l">behind-the-meter gas plant already permitted 20&nbsp;mi away under the same statute</div></div>
+   <div class="kpi"><div class="n" style="color:var(--red)">26.4 GW</div><div class="l">of 100&nbsp;MW+ load requests into SPP since 2020; ~27% converted</div></div>
+  </div>
+  <div class="note grn"><div><b>The precedent is 20 miles from the property.</b> Lightfield Energy is developing a 500&nbsp;MW on-site natural gas plant at the Chickasha Airport Industrial Park, fed by an Energy Transfer connection, explicitly built under Oklahoma SB&nbsp;480 to serve a co-located data center rather than the grid. Phased at roughly 125&ndash;150&nbsp;MW every six months, first phase expected within 18&ndash;24 months of announcement. That is a working template in the same county, on the same regulatory footing, at five times the load being contemplated here.</div></div>
+ </div>
+</section>
+
+<section id="utility">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">The decisive unknown</p>
+   <h2>Which utility serves the premises &mdash; and why it matters more than first assessed</h2>
+   <p class="lede">This was already the top open item. The corridor scan makes it sharper: the likely incumbent is a cooperative far too small to serve this load from its own system, which changes who the counterparty actually is.</p>
+  </div>
+  <div class="tw"><table>
+   <thead><tr><th>Candidate</th><th>Evidence</th><th>What it means for a 100 MW load</th><th>Status</th></tr></thead>
+   <tbody>
+    <tr>
+     <td><b>Rural Electric Cooperative (REC)</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">Lindsay, OK</span></td>
+     <td>Serves Grady, Garvin, McClain, Carter, Murray and Stephens counties, Lindsay included. ~11,967 customers; 437,242&nbsp;MWh sold in 2020; industrial is 0.09% of its mix.</td>
+     <td>A 100&nbsp;MW data center at a realistic load factor consumes roughly <b>1.6 to 2.0 times the co-op's entire annual energy sales</b>. REC cannot serve this alone. The real counterparties become its generation-and-transmission cooperative and SPP.</td>
+     <td><span class="tag t-est">LIKELY</span></td>
+    </tr>
+    <tr>
+     <td><b>OG&amp;E</b></td>
+     <td>Transmission owner at the Minco 345&nbsp;kV substation in the same county; filed Oklahoma's large-load tariff in June 2026.</td>
+     <td>An investor-owned counterparty with a filed large-load tariff and a 345&nbsp;kV asset in county. Cleanest path if the premises fall in its certificated territory.</td>
+     <td><span class="tag t-est">POSSIBLE</span></td>
+    </tr>
+    <tr>
+     <td><b>PSO / AEP</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">Public Service Co. of Oklahoma</span></td>
+     <td>PSO's own list of cities and towns served includes <b>Chickasha, Tuttle, Ninnekah and Rush Springs</b> &mdash; all in Grady County. Rush Springs sits roughly 15&nbsp;mi south-west of the tract. Earlier site documents naming &ldquo;AEP&rdquo; and &ldquo;AEP/PSO&rdquo; are therefore plausible rather than errors.</td>
+     <td>A second investor-owned candidate with a Grady County presence and its own large-load proposal before the Commission. Territory in this county is genuinely split, which is why a certified map &mdash; not an assumption &mdash; has to settle it.</td>
+     <td><span class="tag t-est">POSSIBLE</span></td>
+    </tr>
+    <tr>
+     <td><b>Western Farmers Electric Cooperative</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">Anadarko, OK</span></td>
+     <td>Oklahoma's G&amp;T cooperative, headquartered ~30&nbsp;mi west. Expanding Anadarko plant to ~350&nbsp;MW on seven LM6000 turbines; building a 404&nbsp;MW gas project at Hugo for 2029.</td>
+     <td>If REC is the retail utility, WFEC is the wholesale supplier and the entity whose planning reserve margin the load has to fit inside. Its build-out is aimed at projected load growth, not at any named customer.</td>
+     <td><span class="tag t-filed">SUPPLIER</span></td>
+    </tr>
+   </tbody>
+  </table></div>
+  <div class="note red"><div><b>Nothing below this line is reliable until the territory is confirmed.</b> A certified service-territory map plus a written service-availability response settles it for under $500 in two to three weeks. If the answer is the cooperative, the tariff terms, the queue path, the load-letter process and the counterparty all change &mdash; and OG&amp;E's filed large-load tariff, which most of the market is modelling against, may not apply at all.</div></div>
+ </div>
+</section>
+
+<section id="assets">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">Corridor scan</p>
+   <h2>What exists within 50 miles</h2>
+   <p class="lede">Transmission, generation and competing load. The competing load matters: capacity committed to a neighbour is capacity unavailable here.</p>
+  </div>
+  <div class="tw"><table>
+   <thead><tr><th>Asset</th><th>Type</th><th>Distance</th><th>Relevance</th></tr></thead>
+   <tbody>
+    <tr><td><b>Minco 345 kV substation</b></td><td>Transmission &middot; OG&amp;E</td><td class="n">~35 mi N</td><td>The nearest 345&nbsp;kV interconnection point. A 345&nbsp;kV bus is the voltage class that comfortably carries 100&nbsp;MW+ without the source constraints that limit a 138&nbsp;kV circuit.</td></tr>
+    <tr><td><b>Minco&ndash;Pleasant Valley&ndash;Draper 345 kV</b></td><td>Transmission &middot; NEET Southwest</td><td class="n">from Minco</td><td>48-mile 345&nbsp;kV line into Cleveland County, in service January 2025. New capacity, recently energised, SPP-awarded.</td></tr>
+    <tr><td><b>Minco 345 kV battery (GEN-2025-SR6)</b></td><td>Storage &middot; 200 MW</td><td class="n">~35 mi N</td><td>Active in the SPP queue, queued June 2025, proposed completion November 2027. Indicates the Minco bus is attracting capacity.</td></tr>
+    <tr><td><b>138 kV lines and nodes</b></td><td>Transmission</td><td class="n">on/near tract</td><td>Five mapped nodes within 16&nbsp;mi; a line reported ~500&nbsp;ft north of the proposed pad. A line is a delivery-point candidate; the source substations behind it decide capacity.</td></tr>
+    <tr><td><b>WFEC Anadarko plant</b></td><td>Generation &middot; gas</td><td class="n">~30 mi W</td><td>Expanding to ~350&nbsp;MW on seven LM6000 aeroderivative turbines, work finishing late 2026. Fast-start units.</td></tr>
+    <tr><td><b>Two gas mainlines</b></td><td>Gas &middot; recorded easement</td><td class="n">on tract</td><td>The site's strongest single asset under SB&nbsp;480. Subject to line pressure, firm transport capacity and operator interconnect terms &mdash; none confirmed.</td></tr>
+    <tr><td><b>Lightfield Energy, Chickasha</b></td><td>Competing &middot; 500 MW BTM</td><td class="n">~20 mi NW</td><td>Behind-the-meter gas plant plus co-located data center on ~280 acres. Precedent and competitor at once.</td></tr>
+    <tr><td><b>Aligned Data Centers, Amber</b></td><td>Competing &middot; 800 ac</td><td class="n">~3 mi</td><td>Recorded July 2026 at over $17M, about $21,250/ac. Establishes the corridor clears a hyperscale siting standard and sets the price anchor.</td></tr>
+   </tbody>
+  </table></div>
+  <div class="note blu"><div><b>Two large loads inside 20 miles is a double-edged finding.</b> It proves the corridor works and it means the nearby substation headroom is being claimed. Whichever route is chosen, the queue position is worth more the earlier it is taken &mdash; and a study that returns "available capacity consumed by prior requests" is the most likely adverse outcome on the grid routes.</div></div>
+ </div>
+</section>
+
+<section id="rules">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">What changed in 2026</p>
+   <h2>Four rule changes, all of them in this project's favour</h2>
+   <p class="lede">Any power analysis of this site written before 2026 is out of date. These are the mechanisms that now exist.</p>
+  </div>
+  <div class="tw"><table>
+   <thead><tr><th>Mechanism</th><th>Effective</th><th>What it does</th><th>Applies here</th></tr></thead>
+   <tbody>
+    <tr><td><b>HILL</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">SPP Attachment BA</span></td><td class="n">15 Jan 2026</td><td>A dedicated study overlay for High Impact Large Loads &mdash; 50&nbsp;MW+ above 69&nbsp;kV, or 10&nbsp;MW+ at 69&nbsp;kV and below. Adds supplemental load connection and delivery point studies, targeting about 90 days to support an interconnection decision. Requires forecasts, remote disconnect, phasor measurement and ride-through.</td><td><span class="tag t-rec">YES &mdash; 100 MW</span></td></tr>
+    <tr><td><b>HILLGA</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">SPP Attachment BB</span></td><td class="n">15 Jan 2026</td><td>An optional accelerated track for generation built to support a HILL load, where that generation sits within two substations of the load. 150-day review; the generation must reach commercial operation within five years and roll into the standard generation queue.</td><td><span class="tag t-rec">YES &mdash; with gas</span></td></tr>
+    <tr><td><b>CHILLS</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">Conditional HILL Service</span></td><td class="n">1 Jul 2026</td><td>A curtailable bridge service. The load connects on available transmission capacity and begins operating while firm network upgrades are built, for a term of up to seven years. Service is curtailable and not planned for.</td><td><span class="tag t-rec">YES &mdash; bridge</span></td></tr>
+    <tr><td><b>SB 480</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">Oklahoma statute</span></td><td class="n">1 Jul 2026</td><td>Expands behind-the-meter generation: a qualifying business may build, own and operate its own generation to serve its own load rather than depending on the public grid.</td><td><span class="tag t-rec">YES &mdash; two mainlines</span></td></tr>
+    <tr><td><b>HB 2992</b><br><span class="mono" style="font-size:11.5px;color:var(--dim2)">17 O.S. &sect;&sect;900&ndash;906</span></td><td class="n">May 2026</td><td>Allocates large-load infrastructure cost to customers adding 75&nbsp;MW or more rather than to residential ratepayers. Reported to carry a notice obligation to neighbours, the county and the Commission within 60 days of acquiring land.</td><td><span class="tag t-open">OBLIGATION</span></td></tr>
+    <tr><td><b>OG&amp;E large-load tariff</b></td><td class="n">Filed Jun 2026</td><td>New loads of 75&nbsp;MW+, or existing customers adding 75&nbsp;MW or exceeding 125&nbsp;MW. 15-year term, ramp of up to five years, billing minimums, early termination and capacity reduction fees, strong collateral. Data centers pay their own connection costs. OCC review expected to run about six months.</td><td><span class="tag t-est">IF OG&amp;E</span></td></tr>
+   </tbody>
+  </table></div>
+  <div class="note"><div><b>The notice obligation is the one with a clock on it.</b> Reported under HB&nbsp;2992 as notice to adjoining landowners, the county and the Corporation Commission within 60 days of acquiring the land. How it applies to options, phased closings and a consultant-marketed tract should be confirmed with Oklahoma counsel before any acquisition structure is set &mdash; not after.</div></div>
+ </div>
+</section>
+
+<section id="routes">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">The four routes</p>
+   <h2>Ranked by what this specific property can actually do</h2>
+   <p class="lede">These are not alternatives to choose between. Routes 1 and 2 should run in parallel from the same week; routes 3 and 4 are what the studies either confirm or kill.</p>
+  </div>
+  <div class="routes">
+
+   <div class="route r1">
+    <div class="rtop">
+     <div><p class="rn">ROUTE 01 &middot; STRONGEST FIT</p><h3>Behind-the-meter gas generation under SB 480</h3></div>
+     <div class="rmeta"><span class="pill ok">FASTEST TO POWER</span><span class="pill">NO QUEUE DEPENDENCY</span></div>
+    </div>
+    <p>Build generation on the tract, fed from the two mainlines already crossing it on recorded easement, and serve the load directly rather than through the grid. This is what Lightfield is doing 20 miles away at 500&nbsp;MW.</p>
+    <ul>
+     <li><i></i>Removes the interconnection queue from the critical path entirely</li>
+     <li><i></i>The property already holds the fuel asset &mdash; most competing sites must build a lateral to reach one</li>
+     <li><i></i>Phaseable: capacity can be added in 125&ndash;150&nbsp;MW increments as the campus fills</li>
+     <li><i></i>Fuel demand at 100&nbsp;MW runs roughly <b>16&ndash;25 MMcf/d</b> depending on machine &mdash; about 16 for combined cycle, 21 for aeroderivative simple cycle, 25 for a frame machine</li>
+     <li><i></i>Midship, the 36-inch line through this county, is a 200-mile system rated near <b>1.1 Bcf/d</b> &mdash; so a 100&nbsp;MW campus needs on the order of <b>2% of one line's throughput</b>. Operating control passed from Cheniere to <b>Howard Energy Partners</b> in 2025, which is who the interconnect request now goes to</li>
+     <li><i></i>Design capacity is not available capacity. What is uncommitted is non-public, and only the operator can answer it &mdash; which is precisely what the feasibility letter is for</li>
+     <li><i></i>Mainline pressure of 800&ndash;1,200&nbsp;psig against a turbine inlet need of 300&ndash;600&nbsp;psig means the station reduces pressure rather than boosting it &mdash; the favourable direction</li>
+     <li><i></i>Gated by line pressure, firm transport capacity and operator interconnect terms &mdash; none of which are confirmed</li>
+     <li><i></i>Carries an ODEQ air permit, 90&ndash;270 days, and a materially larger one than backup-only gensets</li>
+     <li><i></i>Turbines, not the diesel standby sets &mdash; a different machine, a different permit, a different cost base</li>
+    </ul>
+   </div>
+
+   <div class="route r2">
+    <div class="rtop">
+     <div><p class="rn">ROUTE 02 &middot; RUN IN PARALLEL</p><h3>HILL study plus CHILLS curtailable bridge</h3></div>
+     <div class="rmeta"><span class="pill warn">CURTAILABLE</span><span class="pill">~90-DAY DECISION TARGET</span></div>
+    </div>
+    <p>File the load interconnection request under the HILL overlay, and use CHILLS to energise on whatever transmission capacity is available while firm network upgrades are built behind it.</p>
+    <ul>
+     <li><i></i>HILL targets roughly 90 days to support an interconnection decision &mdash; far shorter than the 12&ndash;24 months a conventional study implies</li>
+     <li><i></i>CHILLS runs up to seven years, which is long enough to cover the upgrade build</li>
+     <li><i></i>Service is curtailable and not planned for &mdash; a hyperscale tenant will price that risk, and some will refuse it outright</li>
+     <li><i></i>Requires remote disconnect, phasor measurement units and ride-through capability on the load</li>
+     <li><i></i>Pairs naturally with Route 01: on-site generation is what makes curtailment survivable</li>
+    </ul>
+   </div>
+
+   <div class="route r3">
+    <div class="rtop">
+     <div><p class="rn">ROUTE 03</p><h3>HILLGA &mdash; pair the load with generation</h3></div>
+     <div class="rmeta"><span class="pill">150-DAY REVIEW</span><span class="pill">2-SUBSTATION RULE</span></div>
+    </div>
+    <p>Co-develop or toll generation within two substations of the load and take the accelerated HILLGA track, which exists specifically to solve the resource-availability problem that stalls large loads in SPP.</p>
+    <ul>
+     <li><i></i>Defined 150-day review rather than an open-ended wait</li>
+     <li><i></i>Generation must reach commercial operation within five years and move into the standard queue</li>
+     <li><i></i>A tolling arrangement with an existing nearby generator may satisfy this without building anything</li>
+     <li><i></i>WFEC's Anadarko fleet and the Minco-area battery are the obvious counterparties to approach</li>
+    </ul>
+   </div>
+
+   <div class="route r4">
+    <div class="rtop">
+     <div><p class="rn">ROUTE 04 &middot; BASELINE</p><h3>Conventional firm service with network upgrades</h3></div>
+     <div class="rmeta"><span class="pill">SLOWEST</span><span class="pill">COST UNCERTAIN</span></div>
+    </div>
+    <p>The traditional path: request firm service, accept the study outcome, and pay for whatever network upgrades it assigns. This remains the only route that produces unconditional firm capacity.</p>
+    <ul>
+     <li><i></i>Under the provisional load process, required network upgrade costs are assigned directly and temporarily to the requesting load rather than socialised &mdash; the cost exposure is real and unquantified until the study returns</li>
+     <li><i></i>Historically about 27% of 100&nbsp;MW+ load requests into SPP converted to service agreements</li>
+     <li><i></i>Transformer lead times of 18&ndash;22 months mean equipment must be ordered before the study confirms the point of interconnection</li>
+     <li><i></i>Worth filing regardless, because it establishes queue position and the study is what reveals the real headroom</li>
+    </ul>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section id="act">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">Sequenced</p>
+   <h2>The next 90 days</h2>
+   <p class="lede">In this order. Each step either unlocks the next or kills a route cheaply.</p>
+  </div>
+  <div class="steps">
+   <div class="step"><div class="sn">1</div><h3>Confirm the serving utility</h3><p>Certified service-territory map and a written service-availability response. Until this lands, every other power conclusion risks being addressed to the wrong party.</p><p class="cost">&lt;$500 &middot; 2&ndash;3 weeks</p></div>
+   <div class="step"><div class="sn">2</div><h3>Gas operator capacity inquiry</h3><p>Written inquiry to both mainline operators: line pressure, firm transport availability, interconnect terms and tap feasibility. This decides whether Route 01 is real.</p><p class="cost">$0&ndash;5k &middot; 30&ndash;60 days</p></div>
+   <div class="step"><div class="sn">3</div><h3>Identify the 500 ft line</h3><p>Owner, voltage class, conductor rating, current loading, and whether a tap or loop-in point exists. Distinguishes a delivery point from a decoration.</p><p class="cost">$2&ndash;8k &middot; 2&ndash;4 weeks</p></div>
+   <div class="step"><div class="sn">4</div><h3>File the load letter</h3><p>State the MW target and the energization window to the confirmed utility. Takes queue position under HILL and starts the ~90-day decision clock.</p><p class="cost">deposits &middot; file week 4</p></div>
+   <div class="step"><div class="sn">5</div><h3>Counsel on HB 2992 notice</h3><p>Confirm how the 60-day notice obligation applies to the acquisition structure being contemplated, before the structure is set.</p><p class="cost">$3&ndash;8k &middot; 2&ndash;3 weeks</p></div>
+   <div class="step"><div class="sn">6</div><h3>Scope the BTM plant</h3><p>If the gas inquiry returns favourably: turbine configuration, air permit path, and a phasing plan on the 125&ndash;150&nbsp;MW increment the Chickasha project is using.</p><p class="cost">$25&ndash;60k &middot; 60&ndash;90 days</p></div>
+  </div>
+  <div class="note grn"><div><b>The whole sequence is under $80,000 and inside 90 days</b> &mdash; against a site cost to pad-ready with a $47.6M midpoint and a build near $800M at 100&nbsp;MW. It resolves which of the four routes is real, and it does so before any capital is committed to the ground.</div></div>
+ </div>
+</section>
+
+<section id="sources">
+ <div class="wrap">
+  <div class="shead">
+   <p class="eyebrow">Sources</p>
+   <h2>Everything above traces to a public document</h2>
+  </div>
+  <div class="srcs">
+   <a href="https://www.wrightlaw.com/2026/01/the-hills-have-ayes-ferc-unanimously-approves-spps-high-impact-large-load-study-process-and-high-impact-large-load-generation-assessment-process/">FERC approval of SPP's HILL and HILLGA processes &mdash; Wright &amp; Talisman, January 2026</a>
+   <a href="https://ces-ltd.com/resources/byline-articles/large-load-interconnection-in-spp-the-demand-shock-thats-reshaping-the-grid-and-the-opportunity-it-creates/">Large load interconnection in SPP: queue volumes, conversion rates, Attachments AX / BA / BB, CHILLS &mdash; CES Ltd</a>
+   <a href="https://www.genloop.energy/insights/data-center-rulebook/spp">SPP data center rulebook: HILL thresholds, HILLGA 150-day review, CHILLS effective date &mdash; Genloop</a>
+   <a href="https://spp.org/documents/76880/20260605_order%20-%20revisions%20to%20add%20the%20conditional%20high%20impact%20large%20load%20service_er26-1323.pdf">FERC order adding Conditional High Impact Large Load Service, ER26-1323 &mdash; SPP</a>
+   <a href="https://www.oge.com/web/portal/-/205-press-release">OG&amp;E proposed large-load tariff &mdash; OG&amp;E, June 2026</a>
+   <a href="https://www.blackforgedatacenters.com/guides/data-center-site-selection-in-oklahoma">Oklahoma data center site selection: OG&amp;E, PSO, SPP, HB 2992 notice obligation &mdash; Black Forge</a>
+   <a href="https://www.news9.com/politics/oklahoma-sb-480-behind-the-meter-energy">Oklahoma SB 480 behind-the-meter generation signed into law &mdash; News 9</a>
+   <a href="https://www.compute-atlas.com/facilities/lightfield-energy-chickasha-airport-ok">Lightfield Energy 500 MW behind-the-meter plant, Chickasha Airport Industrial Park &mdash; Compute Atlas</a>
+   <a href="https://www.compute-atlas.com/counties/grady-ok">Data centers in Grady County, Oklahoma &mdash; Compute Atlas</a>
+   <a href="https://nearbydatacenters.org/ok/">Oklahoma data center projects by county, including the Aligned site north of Amber &mdash; Nearby Data Centers</a>
+   <a href="https://www.interconnection.fyi/project/spp-gen-2025-sr6">Minco 345 kV substation battery project GEN-2025-SR6 &mdash; SPP interconnection queue</a>
+   <a href="https://www.nexteraenergytransmission.com/subsidiaries/neetsw/projects/mpvd.html">Minco&ndash;Pleasant Valley&ndash;Draper 345 kV line &mdash; NEET Southwest</a>
+   <a href="https://findenergy.com/providers/rural-electric-cooperative/">Rural Electric Cooperative, Lindsay OK: counties served, customer count, 2020 MWh sold &mdash; FindEnergy</a>
+   <a href="https://www.gevernova.com/news/press-releases/ge-vernova-aeroderivative-units-add-additional-capacity-wfec-anadarko-plant-oklahoma">WFEC Anadarko plant expansion to ~350 MW &mdash; GE Vernova</a>
+   <a href="https://okenergytoday.com/2026/06/electric-cooperative-expands-power-needs/">WFEC 404 MW Hugo gas project, 2029 commercial operation &mdash; Oklahoma Energy Today</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><b>What this document does not claim.</b> No available megawatts, no energization date, no confirmed point of interconnection, and no confirmed serving utility. Capacity is a study output, a date follows a load letter, and territory follows a certified map. None of those three exists yet. Distances to Minco, Chickasha and Anadarko are approximate and measured to the named place rather than to a surveyed point. Tariff terms described as filed are proposals under Commission review, not approved rates. The HB 2992 notice obligation is reported from secondary sources and should be confirmed against the statute with Oklahoma counsel before it is relied on.</p>
+  <p>Assembled from public records and public filings. Nothing here is a survey, an engineering certification, legal advice, or a representation of available electrical capacity.</p>
+ </div>
+</footer>
+
+</body></html>
