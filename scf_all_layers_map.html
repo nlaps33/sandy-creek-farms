@@ -168,11 +168,11 @@ hit(gt,function(){return card('Gen-tie, plant to campus',[['What','Private power
 // Route C alternate lateral
 el(G.routec,'path',{d:pth(E.routeC),fill:'none',stroke:'#ff8a5c','stroke-width':2.2,'stroke-dasharray':'10 6','vector-effect':'non-scaling-stroke'});
 var rc=el(G.routec,'path',{d:pth(E.routeC),fill:'none',stroke:'transparent','stroke-width':14,'vector-effect':'non-scaling-stroke'});
-hit(rc,function(){return card('Route C gas lateral (alternate)',[['Length','16,933 ft, tap STA 0+00 to site STA 169+33'],['Crossings','Bores under E1520 Rd at STA 19+88; enters SCF land at STA 92+55'],['Status','Longer alternative. Option D (1.38 mi to the south-edge plant) is the working plan'],['Note','Desk estimate, not surveyed']],'t0','Alternate')});
+hit(rc,function(){return card('Route C gas lateral (alternate)',[['Length','16,933 ft, tap STA 0+00 to site STA 169+33'],['Crossings','Bores under E1520 Rd at STA 19+88; enters SCF land at STA 92+55'],['Status','Longer alternative. Option D (about 1.4 mi, 7,443 ft, to the south-edge plant) is the working plan'],['Note','Desk estimate, not surveyed']],'t0','Alternate')});
 [['bore','E1520 Rd bore, STA 19+88'],['entry','Enters SCF land, STA 92+55']].forEach(function(x){var p=st[x[0]];var m=mk(G.routec,p[0],p[1]);el(m,'rect',{x:-4,y:-4,width:8,height:8,fill:'#ff8a5c',stroke:'#fff','stroke-width':1.2,transform:'rotate(45)'});lbl(m,9,4,x[1])});
 // site summary pin
 var sp=mk(G.parcels,C[0]-95,C[1]-128);var sd=el(sp,'circle',{r:6,fill:'#f2a33a',stroke:'#fff','stroke-width':1.5});
-hit(sd,function(){return card('Sandy Creek Farms site',[['Total','17 parcels, 1,822.0 ac (16 entity parcels 1,804.6 ac; 1 parcel 17.4 ac held individually)'],['Location','T4N-R5W, Sections 01, 02, 03, 04, 09, 10, 11, 15, 16, Grady County, OK'],['Nearest 138 kV line','About 0.07 mi (about 350 ft): HIFLD line 118156 along the north road, owner not listed'],['Gas','Midship 36-in crosses the tract on recorded easement; Energy Transfer tap at Bradley Gas Plant 2 is 1.38 mi from the south-edge plant site'],['Best spots','A data halls (87 ac), B gas plant (~40 ac), C interconnect yard (29 ac). See the A · B · C button'],['Recorded easements',(E.bands.length-1)+' instruments drawn'],['Wells on or near',E.wells.length+' OCC wells']],'t2','Site summary')});
+hit(sd,function(){return card('Sandy Creek Farms site',[['Total','17 parcels, 1,822.0 ac (16 entity parcels 1,804.6 ac; 1 parcel 17.4 ac held individually)'],['Location','T4N-R5W, Sections 01, 02, 03, 04, 09, 10, 11, 15, 16, Grady County, OK'],['Nearest 138 kV line','About 0.07 mi (about 350 ft): HIFLD line 118156 along the north road, owner not listed'],['Gas','Midship 36-in crosses the tract on recorded easement; Energy Transfer tap at Bradley Gas Plant 2 is about 1.4 mi from the south-edge plant site'],['Best spots','A data halls (87 ac), B gas plant (~40 ac), C interconnect yard (29 ac). See the A · B · C button'],['Recorded easements',(E.bands.length-1)+' instruments drawn'],['Wells on or near',E.wells.length+' OCC wells']],'t2','Site summary')});
 
 // ---- siting exhibit A / B / C (Preliminary Power Feasibility Report, Rev 0, Dec 2026, sec 2.1)
 var o0=IM(0,0),o1=IM(1900,1640);
@@ -200,7 +200,7 @@ var ZN=[['North Tier',[3,4,5,7,17],'#2fd27a','213 ac outside flood and wetland, 
  ['Creek and east',[1,2,6],'#ff6b6b','65 ac outside both, 36 ac under 5%. Not for halls: FEMA Zone A along Sandy Creek. Use for stormwater, laydown, buffer']];
 ZN.forEach(function(z){z[1].forEach(function(i){var p=D.parcels[i-1];if(!p)return;
  var a=el(G.zones,'path',{d:pth(p.pts,1),fill:z[2],'fill-opacity':.28,stroke:z[2],'stroke-width':1.4,'vector-effect':'non-scaling-stroke'});
- hit(a,function(){return card('Zone: '+z[0],[['Parcels',z[1].join(', ')],['Screening',z[3]],['Site total','1,092 ac outside flood and wetland; 382 ac under 5% slope; 561 ac at 5 to 10%'],['Source','SCF hyperscale siting draft, 2 Dec 2026. Parcel-level totals, not a survey']],'t2','Siting draft')})})});
+ hit(a,function(){return card('Zone: '+z[0],[['Parcels',z[1].join(', ')],['Screening',z[3]],['Site total','1,063.6 ac outside floodplain and wetland (deeded tract); of the zoned ground, 382 ac under 5% slope and 561 ac at 5 to 10%'],['Source','SCF hyperscale siting draft, 2 Dec 2026. Parcel-level totals, not a survey']],'t2','Siting draft')})})});
 
 // Lateral landowners (private build only)
 if(E.latown&&G.latown){E.latown.forEach(function(t){var pg=el(G.latown,'path',{d:pth(t.r,1),fill:'rgba(255,159,28,.16)',stroke:'#ff9f1c','stroke-width':1.4,'vector-effect':'non-scaling-stroke'});
@@ -250,7 +250,7 @@ var ICON={spot:function(c){return '<svg class="ic" viewBox="0 0 22 22"><circle c
 var LAY=[
  ['SITE & BUILD',[
   ['plant','Gas plant build','Sized to the gas, 50 to 400 MMcf/d tiers','plant','#c8f56a',1,['plant']],
-  ['gas','Energy Transfer gas supply','Tap to plant, 1.38 mi, Option D','et','#c8f56a',1,['gas']],
+  ['gas','Energy Transfer gas supply','Tap to plant, about 1.4 mi, Option D','et','#c8f56a',1,['gas']],
   ['campus','Phase 1 data center campus','150.5 ac, 4 x 25 MW pods, around Spot A','camp','#7ef0ff',1,['campus']],
   ['gentie','Gen-tie, plant to campus','Private line, plant to Spot A. Concept','line','#7ef0ff',1,['gentie']],
   ['fiber','Fiber carriers and routes','Carrier status, plus known fiber routes and exchanges from public sources. Dashed = approximate','spot','#b388ff',1,['fiber']],
