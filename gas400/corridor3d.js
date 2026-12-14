@@ -28,7 +28,7 @@ function tube(pts,rad,c){const path=new THREE.CurvePath(); for(let i=0;i<pts.len
 function Bx(p,w,h,d,c,y=0){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c)); m.position.set(p.x,y+h/2,p.z); sc.add(m); return m}
 // parcels
 for(const pc of D.parcels){const pts=pc.pts.map(p=>P(p,.5)); const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:pc.bar?0xFF7A1A:0x8FD0FF})); sc.add(l)}
-// two 20-inch laterals, Option D: tap to plant (1.38 mi), width exaggerated so they read from the air
+// two 20-inch laterals, Option D: tap to plant (1.41 mi), width exaggerated so they read from the air
 const latPts=[D.stations.tap,D.stations.bore,D.stations.plant];
 for(const dx of [-1.1,1.1]){const rt=latPts.map(p=>P(p,1.2).add(new THREE.Vector3(dx,0,0))); tube(rt,.7,0xFF7A1A); const dk=tube(rt,.85,0x1a1a1a); dk.material.transparent=true; dk.material.opacity=.45}
 // station posts every 1,000 ft along the laterals
