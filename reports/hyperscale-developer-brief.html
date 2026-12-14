@@ -118,10 +118,10 @@ const SITE_DATA = {
   "weekOf": "Dec 14 to 18, 2026",
   "location": "Grady County, Oklahoma (T4N-R5W, near Bradley)",
   "tagline": "Gas-first speed to power, grid-second resilience and scale",
-  "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has indicated 400 MMcf/d of firm gas, enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas, then OG&E grid service is added for resilience and scale. Written capacity letters from gas, power and fiber providers are expected by Thursday, Dec 17.",
+  "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has confirmed by email that its Bradley plants could support 200 to 400 MMcf/d (signed letter pending), enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas, then OG&E grid service is added for resilience and scale. Signed capacity letters are expected by Thursday, Dec 17.",
   "disclaimer": "Figures are screening estimates from public records and provider conversations unless marked Confirmed in Writing. Acreage is assessor acreage, subject to ALTA survey. Not an engineering study, title opinion or offer.",
   "lettersDue": "2026-12-17",
-  "lettersLine": "Written capacity letters are expected by Thursday, Dec 17, 2026. Each one is marked Confirmed in Writing only when it is in hand."
+  "lettersLine": "Energy Transfer confirmed 200 to 400 MMcf/d of capacity by email on Dec 14. Signed capacity letters are expected by Thursday, Dec 17; the rest are pending capacity letters. Nothing is marked Confirmed in Writing until it is in hand."
  },
  "statusDefs": {
   "CW": {
@@ -287,8 +287,8 @@ const SITE_DATA = {
  "gas": {
   "mmcfd": {
    "value": 400,
-   "status": "ETW",
-   "source": "Energy Transfer, Dec 11 call (firm, non-interruptible, no compression). Letter requested Dec 11."
+   "status": "CW",
+   "source": "Energy Transfer email Dec 14: Bradley capacity could support 200 to 400 MMcf/d. Signed capacity letter pending."
   },
   "mmbtuDay": 412000,
   "mmbtuHr": 17200,
@@ -495,27 +495,28 @@ const SITE_DATA = {
    "id": "et",
    "name": "Energy Transfer",
    "type": "Gas",
-   "status": "ETW",
+   "status": "CW",
    "anchor": true,
-   "indicated": "400 MMcf/d firm",
+   "indicated": "200 to 400 MMcf/d (email); 400 phased requested",
    "expected": "2026-12-17",
    "uw": {
-    "firm": "verbal",
-    "volume": "verbal",
+    "firm": "written",
+    "volume": "written",
     "delivery": "verbal",
     "ramp": "open",
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal: 400 MMcf/d, firm, non-interruptible, pipeline quality, no compression. Written letter requested."
+   "publicNote": "In writing (email, Dec 14): Bradley processing capacity could support 200 to 400 MMcf/d; recommends firm transportation service. Modeling inputs sent Dec 14 (meter location, 600 psig minimum, 400 MMcf/d phased). Signed capacity letter pending.",
+   "received": "2026-12-14"
   },
   {
    "id": "ong",
    "name": "Oklahoma Natural Gas",
    "type": "Gas",
-   "status": "ETW",
+   "status": "VP",
    "indicated": "Local delivery (LDC)",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -524,7 +525,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Wants to be local delivery provider. Has asked for full load and an intake form."
+   "publicNote": "Replied; wants to be the local delivery provider. Pending capacity letter."
   },
   {
    "id": "oneok",
@@ -558,7 +559,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Pending capacity letter."
+   "publicNote": "Capacity letter request being mailed to the Midcontinent office. Pending capacity letter."
   },
   {
    "id": "oge",
@@ -576,7 +577,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal Dec 11: can serve the site, but service must be built. Transmission analysis next. NDA and information package promised."
+   "publicNote": "Verbal Dec 11: can serve the site; facilities must be built. NDA and information package pending. Pending capacity letter."
   },
   {
    "id": "aep",
@@ -593,7 +594,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Pending capacity letter."
+   "publicNote": "Follow-up sent Dec 14. Pending capacity letter."
   },
   {
    "id": "rec",
@@ -610,7 +611,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Met Dec 4. Working with Western Farmers on capacity. Verbal only."
+   "publicNote": "Reminder sent; preliminary letter requested by Dec 17. Pending capacity letter."
   },
   {
    "id": "pioneer",
@@ -628,7 +629,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "In writing (email, Dec 8): can provide fiber to the site. Second separate route possible. No capacity or price stated."
+   "publicNote": "In writing (email, Dec 8): can provide fiber to the site; second separate route possible. Letterhead letter requested Dec 14; call Dec 15."
   },
   {
    "id": "dobson",
@@ -645,7 +646,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal Dec 8: can provide fiber to the site. Written email promised, not yet received."
+   "publicNote": "Verbal Dec 8 plus Dec 7 email on services. Letterhead capacity letter requested Dec 14, due Dec 17."
   },
   {
    "id": "spectrum",
@@ -662,15 +663,15 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal Dec 10: committed to provide another fiber line. Written confirmation expected this week."
+   "publicNote": "Verbal Dec 10. Letterhead capacity letter requested Dec 14, due Dec 17."
   },
   {
    "id": "lumen",
    "name": "Lumen",
    "type": "Fiber",
-   "status": "ETW",
+   "status": "VP",
    "indicated": "Two diverse feeds under review",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -679,11 +680,11 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Reviewing the site for two diverse feeds."
+   "publicNote": "Engaged; reviewing the site for two diverse feeds. Pending capacity letter."
   },
   {
    "id": "zayo",
-   "name": "Zayo",
+   "name": "Zayo / Uniti",
    "type": "Fiber",
    "status": "VP",
    "indicated": "Long-haul (inquiry)",
@@ -820,7 +821,7 @@ function renderHeader(){
   document.getElementById('hdrDue').textContent = m.lettersLine || '';
   document.getElementById('kGas').textContent = fmt(g.mmcfd.value) + ' MMcf/d';
   document.getElementById('kGasSub').textContent = `~${fmt(g.mmbtuDay)} MMBtu/day · ~${fmt(g.mmbtuHr)} MMBtu/hr · ${g.source}`;
-  document.getElementById('kGasBadge').innerHTML = badge(et.status, et.status==='CW' && et.received ? 'received '+fd(et.received) : '');
+  document.getElementById('kGasBadge').innerHTML = badge(et.status, et.status==='CW' && et.received ? 'email '+fd(et.received)+', 200 to 400 · signed letter pending' : '');
   const k = [
     [fmt(D.land.assessorAcres.value,1)+' ac', 'Assessor acres, '+D.land.parcels+' parcels', D.land.assessorAcres.status],
     [fmt(D.land.buildableAcres.value,1)+' ac', 'Buildable, outside flood and wetland', D.land.buildableAcres.status],
@@ -852,7 +853,7 @@ function hubPanel(){
   <div class="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
     ${card(`${h2('A gas-first data center hub with grid backup', esc(D.meta.pitch))}
       <div class="grid gap-3 sm:grid-cols-3">
-        <div class="rounded border border-line p-3"><div class="font-semibold">Gas</div><div class="text-[15px]">${fmt(D.gas.mmcfd.value)} MMcf/d indicated by Energy Transfer</div><div class="mt-2">${badge(et.status)}</div></div>
+        <div class="rounded border border-line p-3"><div class="font-semibold">Gas</div><div class="text-[15px]">Up to ${fmt(D.gas.mmcfd.value)} MMcf/d, Energy Transfer (email; signed letter pending)</div><div class="mt-2">${badge(et.status)}</div></div>
         <div class="rounded border border-line p-3"><div class="font-semibold">Grid</div><div class="text-[15px]">OG&amp;E service indicated, to be built</div><div class="mt-2">${badge(oge.status)}</div></div>
         <div class="rounded border border-line p-3"><div class="font-semibold">Fiber</div><div class="text-[15px]">${dv.fiberCW} of ${dv.fiber} carriers in writing, ${dv.fiberETW} expected this week</div><div class="mt-2">${badge(dv.fiberCW>=2?'CW':(dv.fiberCW+dv.fiberETW>=2?'ETW':'VP'))}</div></div>
       </div>`)}
@@ -994,10 +995,10 @@ function briefText(){
     `${D.meta.tagline}.`,
     ``,
     `LAND: ${fmt(L.assessorAcres.value,1)} assessor acres in ${L.parcels} parcels (subject to ALTA survey). ${fmt(L.buildableAcres.value,1)} buildable acres outside flood and wetland (screening estimate). Three sited areas: ${L.spots.map(s=>`Spot ${s.id} ${s.use.toLowerCase()} ${s.approx?'~':''}${s.acres} ac`).join('; ')}. Surface estate only; minerals severed.`,
-    `GAS: Energy Transfer has indicated ${fmt(g.mmcfd.value)} MMcf/d firm (~${fmt(g.mmbtuDay)} MMBtu/day, ~${fmt(g.mmbtuHr)} MMBtu/hr) from its Bradley Plant 2 tap: ${statusWords(et.status)}. ${g.lateral.name}: ~${g.lateral.miles} mi (${fmt(g.lateral.feet)} ft), ${g.lateral.lines}, ~$${g.lateral.cost.base}M base ($${g.lateral.cost.low}M to $${g.lateral.cost.high}M), screening estimate.`,
+    `GAS: ${et.status==='CW'?'Energy Transfer confirmed by email (Dec 14) that its Bradley plants could support 200 to 400 MMcf/d and recommends firm transportation; signed capacity letter pending.':'Energy Transfer has indicated '+fmt(g.mmcfd.value)+' MMcf/d firm: '+statusWords(et.status)+'.'} Full build: ${fmt(g.mmcfd.value)} MMcf/d (~${fmt(g.mmbtuDay)} MMBtu/day, ~${fmt(g.mmbtuHr)} MMBtu/hr) from the Bradley Plant 2 tap. ${g.lateral.name}: ~${g.lateral.miles} mi (${fmt(g.lateral.feet)} ft), ${g.lateral.lines}, ~$${g.lateral.cost.base}M base ($${g.lateral.cost.low}M to $${g.lateral.cost.high}M), screening estimate.`,
     `POWER: Hybrid on-site plant ~${fmt(P.installedMw.value)} MW installed, ~${fmt(P.facilityMw.value)} MW facility load, ~1.4 GW IT load at PUE ${D.basis.pue} (screening estimate). OG&E grid service indicated, to be built: ${statusWords(oge.status)}.`,
     `PHASING (screening estimates): ${D.phases.map(p=>`${p.name} ${p.year}: ~${p.mmcfd} MMcf/d, ~${fmt(p.installedMw)} MW installed, ~${fmt(p.loadMw)} MW load`).join('. ')}. ${P.decision.what}: ${P.decision.when}.`,
-    `FIBER: ${dv.fiberCW} of ${dv.fiber} carriers in writing${fl('CW')?' ('+fl('CW')+')':''}; expected this week: ${fl('ETW')||'none'}; in discussion: ${fl('VP')||'none'}.`,
+    `FIBER: ${dv.fiberCW} of ${dv.fiber} carriers in writing${fl('CW')?' ('+fl('CW')+')':''}; expected this week: ${fl('ETW')||'none'}; pending capacity letters: ${fl('VP')||'none'}.`,
     `WATER: Active permit for ${fmt(L.water.permitAfy.value)} acre-feet per year; pumping capacity being verified.`,
     `SITE COST: Pad-ready with utilities at the fence ~$${D.costs.padReady.base}M base ($${D.costs.padReady.low}M to $${D.costs.padReady.high}M), screening estimate. Data halls and power plant developer-funded.`,
     `STATUS: ${dv.cw} of ${dv.total} provider confirmations in writing; ${dv.etw} written letters expected by Thursday, ${fd(D.meta.lettersDue)}; ${dv.vp} pending. Each is marked confirmed only when it is in hand.`,
