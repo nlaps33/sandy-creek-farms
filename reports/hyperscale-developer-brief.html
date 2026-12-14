@@ -118,10 +118,10 @@ const SITE_DATA = {
   "weekOf": "Dec 14 to 18, 2026",
   "location": "Grady County, Oklahoma (T4N-R5W, near Bradley)",
   "tagline": "Gas-first speed to power, grid-second resilience and scale",
-  "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has indicated 400 MMcf/d of firm gas, enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas, then OG&E grid service is added for resilience and scale. Written capacity letters from all gas, power and fiber providers are expected by Thursday, Dec 17.",
+  "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has indicated 400 MMcf/d of firm gas, enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas, then OG&E grid service is added for resilience and scale. Written capacity letters from gas, power and fiber providers are expected by Thursday, Dec 17.",
   "disclaimer": "Figures are screening estimates from public records and provider conversations unless marked Confirmed in Writing. Acreage is assessor acreage, subject to ALTA survey. Not an engineering study, title opinion or offer.",
   "lettersDue": "2026-12-17",
-  "lettersLine": "Written capacity letters from all providers are expected by Thursday, Dec 17, 2026. Each one is marked Confirmed in Writing only when it is in hand."
+  "lettersLine": "Written capacity letters are expected by Thursday, Dec 17, 2026. Each one is marked Confirmed in Writing only when it is in hand."
  },
  "statusDefs": {
   "CW": {
@@ -530,9 +530,9 @@ const SITE_DATA = {
    "id": "oneok",
    "name": "ONEOK",
    "type": "Gas",
-   "status": "ETW",
+   "status": "VP",
    "indicated": "Backup gas supply",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -541,15 +541,15 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Information request sent Dec 6. No reply."
+   "publicNote": "Pending capacity letter."
   },
   {
    "id": "dcp",
    "name": "DCP / Phillips 66",
    "type": "Gas",
-   "status": "ETW",
+   "status": "VP",
    "indicated": "Backup gas supply",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -558,7 +558,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Letter signed. No reply."
+   "publicNote": "Pending capacity letter."
   },
   {
    "id": "oge",
@@ -582,9 +582,9 @@ const SITE_DATA = {
    "id": "aep",
    "name": "AEP / PSO",
    "type": "Power",
-   "status": "ETW",
+   "status": "VP",
    "indicated": "Grid alternative (138 kV owner nearby)",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -593,7 +593,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Information request sent Dec 6. No reply."
+   "publicNote": "Pending capacity letter."
   },
   {
    "id": "rec",
@@ -685,9 +685,9 @@ const SITE_DATA = {
    "id": "zayo",
    "name": "Zayo",
    "type": "Fiber",
-   "status": "ETW",
+   "status": "VP",
    "indicated": "Long-haul (inquiry)",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -696,7 +696,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Inquiry in progress. No reply."
+   "publicNote": "Pending capacity letter."
   }
  ],
  "gates": [
@@ -1000,7 +1000,7 @@ function briefText(){
     `FIBER: ${dv.fiberCW} of ${dv.fiber} carriers in writing${fl('CW')?' ('+fl('CW')+')':''}; expected this week: ${fl('ETW')||'none'}; in discussion: ${fl('VP')||'none'}.`,
     `WATER: Active permit for ${fmt(L.water.permitAfy.value)} acre-feet per year; pumping capacity being verified.`,
     `SITE COST: Pad-ready with utilities at the fence ~$${D.costs.padReady.base}M base ($${D.costs.padReady.low}M to $${D.costs.padReady.high}M), screening estimate. Data halls and power plant developer-funded.`,
-    `STATUS: ${dv.cw} of ${dv.total} provider confirmations in writing; written letters from the other ${dv.etw} expected by Thursday, ${fd(D.meta.lettersDue)}. Each is marked confirmed only when it is in hand.`,
+    `STATUS: ${dv.cw} of ${dv.total} provider confirmations in writing; ${dv.etw} written letters expected by Thursday, ${fd(D.meta.lettersDue)}; ${dv.vp} pending. Each is marked confirmed only when it is in hand.`,
     ``,
     D.meta.disclaimer
   ];
