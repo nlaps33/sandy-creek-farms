@@ -114,14 +114,14 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 const SITE_DATA = {
  "meta": {
   "title": "Sandy Creek Farms Data Center Hub",
-  "asOf": "2026-12-14",
+  "asOf": "2026-12-16",
   "weekOf": "Dec 14 to 18, 2026",
   "location": "Grady County, Oklahoma (T4N-R5W, near Bradley)",
   "tagline": "Gas-first speed to power, grid-second resilience and scale",
-  "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has confirmed in a signed letter (Dec 14) firm transport for about 400,000 MMBtu/day, roughly 388 MMcf/d, enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas, then OG&E grid service is added for resilience and scale. Signed capacity letters are expected by Thursday, Dec 17.",
+  "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has confirmed in a signed letter (Dec 14) firm transport for about 400,000 MMBtu/day, roughly 388 MMcf/d, enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas; grid service is added later for resilience and scale (AEP/PSO staff have indicated about 200 MW verbally; OG&E will review only after an NDA). Fiber: Pioneer has committed two separate 400G feeds, with Dobson and Spectrum also committed.",
   "disclaimer": "Figures are screening estimates from public records and provider conversations unless marked Confirmed in Writing. Acreage is assessor acreage, subject to ALTA survey. Not an engineering study, title opinion or offer.",
   "lettersDue": "2026-12-17",
-  "lettersLine": "Energy Transfer capacity letter received Dec 14: firm transport for ~400,000 MMBtu/day (~388 MMcf/d) at 450 psig minimum, for a data center commissioned in 2029. Other providers' letters are expected by Thursday, Dec 17 or pending."
+  "lettersLine": "Energy Transfer capacity letter received Dec 14: firm transport for ~400,000 MMBtu/day (~388 MMcf/d) at 450 psig minimum, for a data center commissioned in 2029. Pioneer's executed fiber letter was promised Dec 15 or 16 (not yet received). Dobson and Spectrum letters are hoped for by Thu Dec 17; the rest are pending."
  },
  "statusDefs": {
   "CW": {
@@ -130,7 +130,7 @@ const SITE_DATA = {
   },
   "ETW": {
    "label": "Expected This Week",
-   "help": "Written letter expected by Thu Dec 17; not yet in hand."
+   "help": "Written letter promised or expected by Thu Dec 17; not yet in hand."
   },
   "VP": {
    "label": "Verbal / Pending",
@@ -363,7 +363,8 @@ const SITE_DATA = {
    "when": "Mid-2027",
    "what": "Combined cycle vs. all-engine decision for Phases 2 and 3"
   },
-  "grid": "OG&E has said verbally it can serve the site but the service has to be built; a high-level transmission analysis is next. Five mapped 138 kV nodes within 16 mi, the nearest about 2.2 mi away."
+  "grid": "Grid is the second source. AEP/PSO staff said verbally about 200 MW is likely available; management is to follow up, nothing in writing. OG&E (Dec 15) says the site sits outside its certified service area, about 12 miles from it, and will not issue a capacity letter until an NDA is signed and a transmission review is done. Five mapped 138 kV nodes within 16 mi, the nearest about 2.2 mi away.",
+  "gridLine": "~200 MW indicated verbally (AEP/PSO); OG&E review only after an NDA"
  },
  "phases": [
   {
@@ -401,11 +402,11 @@ const SITE_DATA = {
     "B",
     "C"
    ],
-   "footprint": "Spot A built out, Spot B expanded, Spot C substation for the first OG&E grid tie.",
+   "footprint": "Spot A built out, Spot B expanded, Spot C substation for the first grid tie.",
    "plant": "More engines or the first combined cycle block, per the mid-2027 decision",
    "milestones": [
     "Mid-2027 combined cycle vs. engines decision",
-    "OG&E transmission study and service agreement",
+    "Utility transmission study and service agreement",
     "Second diverse fiber route live",
     "Gas ramp to about 210 MMcf/d"
    ]
@@ -551,7 +552,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Pending capacity letter."
+   "publicNote": "Follow-up sent Dec 15. Pending capacity letter."
   },
   {
    "id": "dcp",
@@ -568,32 +569,15 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Capacity letter request being mailed to the Midcontinent office. Pending capacity letter."
+   "publicNote": "Signed capacity letter request mailed Dec 15. Pending capacity letter."
   },
   {
    "id": "oge",
    "name": "OG&E",
    "type": "Power",
-   "status": "ETW",
-   "anchor": true,
-   "indicated": "Grid service (to be built); on-site generation offer",
-   "expected": "2026-12-17",
-   "uw": {
-    "firm": "open",
-    "volume": "open",
-    "delivery": "open",
-    "ramp": "open",
-    "term": "open",
-    "assign": "open"
-   },
-   "publicNote": "Verbal Dec 11: can serve the site; facilities must be built. NDA and information package pending. Pending capacity letter."
-  },
-  {
-   "id": "aep",
-   "name": "AEP / PSO",
-   "type": "Power",
    "status": "VP",
-   "indicated": "Grid alternative (138 kV owner nearby)",
+   "anchor": false,
+   "indicated": "Transmission review after an NDA",
    "expected": "",
    "uw": {
     "firm": "open",
@@ -603,7 +587,24 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Follow-up sent Dec 14. Pending capacity letter."
+   "publicNote": "Dec 15: OG&E says the site sits outside its certified service area (about 12 mi away) and would serve only under the state large-load exception. No capacity letter until an NDA is signed and a high-level transmission review is done. NDA details sent Dec 15. Not confirmed."
+  },
+  {
+   "id": "aep",
+   "name": "AEP / PSO",
+   "type": "Power",
+   "status": "VP",
+   "indicated": "~200 MW indicated verbally (staff)",
+   "expected": "",
+   "uw": {
+    "firm": "open",
+    "volume": "open",
+    "delivery": "open",
+    "ramp": "open",
+    "term": "open",
+    "assign": "open"
+   },
+   "publicNote": "Staff said verbally about 200 MW is likely available; management to follow up. Follow-up sent Dec 14. Pending capacity letter."
   },
   {
    "id": "rec",
@@ -620,15 +621,15 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Reminder sent. Pending capacity letter."
+   "publicNote": "Reminders sent Dec 14 and 15. Pending capacity letter."
   },
   {
    "id": "pioneer",
    "name": "Pioneer Telephone",
    "type": "Fiber",
    "status": "CW",
-   "indicated": "Fiber to site; second separate route possible",
-   "expected": "",
+   "indicated": "Two separate, diverse 400G feeds",
+   "expected": "2026-12-16",
    "received": "2026-12-08",
    "uw": {
     "firm": "open",
@@ -638,7 +639,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "In writing (email, Dec 8): can provide fiber to the site; second separate route possible. Letterhead letter requested Dec 14; call Dec 15."
+   "publicNote": "In writing (email, Dec 8). Dec 15 call: two separate, diverse fiber feeds at 400G; executed capacity letter promised Dec 15 or 16, not yet received."
   },
   {
    "id": "dobson",
@@ -655,11 +656,11 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal Dec 8 plus Dec 7 email on services. Letterhead capacity letter requested Dec 14, due Dec 17."
+   "publicNote": "Dec 7 email on services plus Dec 8 call. Letterhead capacity letter requested Dec 14 (broker add-on points sent Dec 15), hoped for by Dec 17."
   },
   {
    "id": "spectrum",
-   "name": "Spectrum / Cox (Charter)",
+   "name": "Spectrum (Charter)",
    "type": "Fiber",
    "status": "ETW",
    "indicated": "Additional fiber line",
@@ -672,7 +673,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal Dec 10. Letterhead capacity letter requested Dec 14, due Dec 17."
+   "publicNote": "Verbal Dec 10: committed to a new fiber line to the site. Account moved to Spectrum Enterprise Dec 15; handoff call being scheduled. Letterhead letter hoped for by Dec 17."
   },
   {
    "id": "lumen",
@@ -713,7 +714,7 @@ const SITE_DATA = {
   {
    "id": "g0",
    "name": "Written capacity letters",
-   "detail": "Energy Transfer gas, OG&E power, and at least two fiber carriers in writing. All expected by Thu Dec 17.",
+   "detail": "Energy Transfer gas (signed Dec 14), a utility power letter, and at least two fiber carriers in writing. Pioneer, Dobson and Spectrum letters expected this week; utility letters pending.",
    "status": "ETW",
    "unlocks": "Developer LOI and funding for site work"
   },
@@ -864,7 +865,7 @@ function hubPanel(){
     ${card(`${h2('A gas-first data center hub with grid backup', esc(D.meta.pitch))}
       <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded border border-line p-3"><div class="font-semibold">Gas</div><div class="text-[15px]">~400,000 MMBtu/day firm transport, signed Energy Transfer letter (Dec 14)</div><div class="mt-2">${badge(et.status)}</div></div>
-        <div class="rounded border border-line p-3"><div class="font-semibold">Grid</div><div class="text-[15px]">OG&amp;E service indicated, to be built</div><div class="mt-2">${badge(oge.status)}</div></div>
+        <div class="rounded border border-line p-3"><div class="font-semibold">Grid</div><div class="text-[15px]">${esc(D.power.gridLine)}</div><div class="mt-2">${badge('VP')}</div></div>
         <div class="rounded border border-line p-3"><div class="font-semibold">Fiber</div><div class="text-[15px]">${dv.fiberCW} of ${dv.fiber} carriers in writing, ${dv.fiberETW} expected this week</div><div class="mt-2">${badge(dv.fiberCW>=2?'CW':(dv.fiberCW+dv.fiberETW>=2?'ETW':'VP'))}</div></div>
         <div class="rounded border border-line p-3"><div class="font-semibold">Water</div><div class="text-[15px]"><b>~442M gal/yr</b> available supply from a 1,357 AF/yr Washita River right (irrigation permit)</div><div class="mt-2">${badge(D.land.water.permitAfy.status)}</div></div>
       </div>`)}
@@ -933,7 +934,7 @@ function lettersPanel(){
 
 function pathPanel(){
   const dv = derived(), et = prov('et'), oge = prov('oge');
-  const g0 = et.status==='CW' && oge.status==='CW' && dv.fiberCW>=2 ? 'CW' : 'ETW';
+  const g0 = et.status==='CW' && D.providers.some(p=>p.type==='Power'&&p.status==='CW') && dv.fiberCW>=2 ? 'CW' : 'ETW';
   const gates = D.gates.map(g => g.id==='g0' ? {...g, status:g0} : g);
   const max = Math.max(...[D.costs.padReady.high, D.gas.lateral.cost.high]) * 1.05;
   const rng = (lbl, c) => `<div class="py-2"><div class="flex justify-between text-[15px]"><span class="font-semibold">${esc(lbl)}</span><span>~$${c.base}M base</span></div>
@@ -1007,7 +1008,7 @@ function briefText(){
     ``,
     `LAND: ${fmt(L.assessorAcres.value,1)} assessor acres in ${L.parcels} parcels (subject to ALTA survey). ${fmt(L.buildableAcres.value,1)} buildable acres outside flood and wetland (screening estimate). Three sited areas: ${L.spots.map(s=>`Spot ${s.id} ${s.use.toLowerCase()} ${s.approx?'~':''}${s.acres} ac`).join('; ')}. Surface estate only; minerals severed.`,
     `GAS: ${et.status==='CW'?'Signed Energy Transfer capacity letter received Dec 14 (Enable Oklahoma Intrastate Transmission): firm transport for ~400,000 MMBtu/day (~388 MMcf/d) at 450 psig minimum to the site meter, for a data center commissioned in 2029; EOIT has 2.4 Bcf/d peak throughput, 2,200 mi of pipe and 24 Bcf of storage, and its gathering affiliate has ~850,000/d of area production.':'Energy Transfer has indicated '+fmt(g.mmcfd.value)+' MMcf/d firm: '+statusWords(et.status)+'.'} Full build: ${fmt(g.mmcfd.value)} MMcf/d (~${fmt(g.mmbtuDay)} MMBtu/day, ~${fmt(g.mmbtuHr)} MMBtu/hr) from the Bradley Plant 2 tap. ${g.lateral.name}: ~${g.lateral.miles} mi (${fmt(g.lateral.feet)} ft), ${g.lateral.lines}, ~$${g.lateral.cost.base}M base ($${g.lateral.cost.low}M to $${g.lateral.cost.high}M), screening estimate.`,
-    `POWER: Hybrid on-site plant ~${fmt(P.installedMw.value)} MW installed, ~${fmt(P.facilityMw.value)} MW facility load, ~1.4 GW IT load at PUE ${D.basis.pue} (screening estimate). OG&E grid service indicated, to be built: ${statusWords(oge.status)}.`,
+    `POWER: Hybrid on-site plant ~${fmt(P.installedMw.value)} MW installed, ~${fmt(P.facilityMw.value)} MW facility load, ~1.4 GW IT load at PUE ${D.basis.pue} (screening estimate). GRID (second source): ${D.power.gridLine}; nothing in writing yet.`,
     `PHASING (screening estimates): ${D.phases.map(p=>`${p.name} ${p.year}: ~${p.mmcfd} MMcf/d, ~${fmt(p.installedMw)} MW installed, ~${fmt(p.loadMw)} MW load`).join('. ')}. ${P.decision.what}: ${P.decision.when}.`,
     `FIBER: ${dv.fiberCW} of ${dv.fiber} carriers in writing${fl('CW')?' ('+fl('CW')+')':''}; expected this week: ${fl('ETW')||'none'}; pending capacity letters: ${fl('VP')||'none'}.`,
     `WATER: Available water supply ~442 million gallons per year (~1.2M gal/day): existing Washita River water right OWRB #19980023, ${fmt(L.water.permitAfy.value)} acre-feet per year, currently permitted for irrigation. 18-ac retention pond and two frac ponds on site. Pumping capacity being verified.`,
