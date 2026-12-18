@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCF speed-to-power timeline</title><meta name="claude:search" content="SCF speed-to-power timeline: a printable landscape developer brief for a 1,822-acre gas-first data center site in Grady County, Oklahoma. Navy-bordered letter pages with status labels, phase tables and a timeline. Also called a pitch sheet or site brief."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet"><style>@page { size: 11in 8.5in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+:root { --navy:#0f2a4d; --steel:#3b5b80; --sky:#7fb4e6; --lt:#e8f0fa; --neon:#c8f56a; --ink:#14243b; --mute:#4b617d; }
+body { font-family: Inter, "Inter Display", Arial, sans-serif; color: var(--ink); background: #fff; font-size: 9.6pt; line-height: 1.32; }
+.page { width: 11in; height: 8.5in; padding: 0.32in 0.4in 0.26in; display: flex; flex-direction: column; position: relative; overflow: hidden; page-break-after: always; break-after: page; background:#fff; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* header */
+.hdr { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; padding-bottom: 7px; border-bottom: 3px solid var(--navy); }
+.kick { font-size: 8.4pt; font-weight: 700; color: var(--steel); }
+h1 { font-family: "Inter Display", Inter, sans-serif; font-size: 21pt; font-weight: 800; color: var(--navy); line-height: 1.08; margin-top: 2px; letter-spacing: -.01em; }
+.sub { font-size: 10.2pt; color: var(--mute); margin-top: 3px; }
+.asof { flex: none; text-align: right; font-size: 8pt; color: var(--mute); line-height: 1.4; white-space: nowrap; }
+.asof b { display: block; font-size: 10.5pt; color: var(--navy); }
+.ci { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 6.8pt; color: #7d8ea5; margin-top: 3px; }
+.ci i { width: 6px; height: 6px; border-radius: 50%; background: #b87333; display: inline-block; }
+.ci b { letter-spacing: .12em; font-weight: 700; color: #6f8098; }
+
+/* KPI strip */
+.kpis { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 7px; margin-top: 9px; }
+.kpi { border: 2.5px solid var(--navy); border-radius: 8px; padding: 6px 8px; background: #fff; }
+.kpi.hot { background: var(--neon); }
+.kpi .v { font-family: "Inter Display", Inter; font-size: 17pt; font-weight: 800; color: var(--navy); line-height: 1.02; }
+.kpi .v small { font-size: 9pt; font-weight: 700; }
+.kpi .l { font-size: 7.8pt; color: var(--ink); margin-top: 2px; line-height: 1.22; }
+.kpi .t { font-size: 6.9pt; font-weight: 800; color: var(--steel); margin-top: 2px; text-transform: uppercase; letter-spacing: .03em; }
+
+h2 { font-size: 10pt; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+h3 { font-size: 9.4pt; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+.box { border: 2.5px solid var(--navy); border-radius: 9px; padding: 8px 10px; background: #fff; }
+.box.lt { background: var(--lt); }
+.note { font-size: 7.6pt; color: var(--mute); line-height: 1.3; }
+
+/* status pills */
+.pill { display: inline-block; font-size: 6.9pt; font-weight: 800; padding: 1.5px 6px; border-radius: 9px; white-space: nowrap; text-transform: uppercase; letter-spacing: .03em; border: 1.5px solid var(--navy); color: var(--navy); background: #fff; vertical-align: 1px; }
+.p-sig { background: var(--neon); }
+.p-wr { background: var(--sky); }
+.p-vb { background: var(--lt); border-color: var(--steel); color: var(--steel); }
+.p-rec { background: #fff; }
+.p-est { background: #fff; border-style: dashed; border-color: var(--steel); color: var(--steel); }
+.p-open { background: #fff; border-color: #8aa0bb; color: #5a6f8a; }
+
+/* gantt */
+.gantt { margin-top: 9px; border: 2.5px solid var(--navy); border-radius: 9px; padding: 7px 10px 6px; }
+.g-head, .g-row { display: grid; grid-template-columns: 2.55in minmax(0,1fr); align-items: center; }
+.g-yrs { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); }
+.g-yrs div { font-size: 8pt; font-weight: 800; color: var(--navy); text-align: center; border-left: 1.5px solid #b9cbe0; padding-bottom: 2px; }
+.g-row { border-top: 1px solid #e1e9f3; min-height: 29px; }
+.g-row.grp { border-top: 2px solid var(--navy); }
+.g-lab { font-size: 8.5pt; line-height: 1.15; padding: 2px 6px 2px 0; }
+.g-lab b { color: var(--navy); }
+.g-lab span { color: var(--mute); font-size: 7.2pt; display: block; }
+.g-track { position: relative; height: 100%; min-height: 29px; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100%/6 - 1.5px), #e1e9f3 calc(100%/6 - 1.5px), #e1e9f3 calc(100%/6)); }
+.bar { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; background: var(--steel); color: #fff; font-size: 6.9pt; font-weight: 700; display: flex; align-items: center; padding: 0 5px; white-space: nowrap; overflow: hidden; }
+.bar.navy { background: var(--navy); }
+.bar.sky { background: var(--sky); color: var(--navy); }
+.bar.opt { background: repeating-linear-gradient(135deg, var(--lt) 0 5px, #fff 5px 10px); color: var(--navy); border: 1.5px dashed var(--steel); }
+.bar.neon { background: var(--neon); color: var(--navy); border: 1.5px solid var(--navy); }
+.ms { position: absolute; top: 50%; width: 11px; height: 11px; background: var(--neon); border: 2px solid var(--navy); transform: translate(-50%,-50%) rotate(45deg); }
+.mslab { position: absolute; top: 50%; transform: translateY(-50%); font-size: 7pt; font-weight: 800; color: var(--navy); white-space: nowrap; }
+.g-leg { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 5px; font-size: 7.3pt; color: var(--mute); }
+.g-leg i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; vertical-align: -0.5px; margin-right: 4px; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 7.4pt; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--steel); text-align: left; padding: 0 6px 3px 0; border-bottom: 2px solid var(--navy); }
+td { padding: 4px 6px 4px 0; border-bottom: 1px solid #dfe8f2; vertical-align: top; font-size: 8.6pt; line-height: 1.27; }
+td.n { text-align: right; white-space: nowrap; font-weight: 700; color: var(--navy); }
+th.n { text-align: right; }
+td b { color: var(--navy); }
+
+ul.l { list-style: none; }
+ul.l li { position: relative; padding-left: 12px; margin-bottom: 3px; font-size: 8.6pt; line-height: 1.3; }
+ul.l li::before { content: ""; position: absolute; left: 0; top: 5px; width: 6px; height: 6px; border-radius: 1.5px; background: var(--navy); }
+ul.l li.ok::before { background: var(--neon); border: 1.5px solid var(--navy); width: 7px; height: 7px; top: 4px; }
+ul.l li.op::before { background: #fff; border: 1.5px solid var(--steel); width: 7px; height: 7px; top: 4px; border-radius: 50%; }
+ul.l b { color: var(--navy); }
+
+.foot { margin-top: auto; padding-top: 5px; border-top: 2px solid var(--navy); display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
+.disc { font-size: 6.7pt; color: #6a7c94; line-height: 1.3; max-width: 7.6in; }
+.pgn { font-size: 7pt; color: #6a7c94; text-align: right; white-space: nowrap; }
+
+.map { border: 2.5px solid var(--navy); border-radius: 9px; overflow: hidden; }
+.map img { display: block; width: 100%; height: 1.25in; object-fit: cover; object-position: 50% 45%; }
+.map .cap { font-size: 7pt; color: var(--mute); padding: 3px 7px 4px; line-height: 1.25; background: var(--lt); }
+
+/* screen view for artifact */
+@media screen {
+  html { background: #c9d6e6; }
+  body { background: #c9d6e6; padding: 18px 0; }
+  .sheet { width: 11in; margin: 0 auto 18px; box-shadow: 0 4px 18px rgba(15,42,77,.25); transform-origin: top left; }
+  .topnote { max-width: 11in; margin: 0 auto 12px; font: 14px/1.45 Inter, sans-serif; color: #0f2a4d; padding: 0 4px; }
+  .topnote a { color: #0f2a4d; font-weight: 700; }
+}
+@media print { .topnote { display: none; } .sheet { box-shadow: none; } }
+
+.after { position:absolute; top:50%; transform:translateY(-50%); font-size:7.2pt; color:var(--steel); font-weight:700; white-space:nowrap; }
+.dt td { font-size: 9.2pt; padding: 4.5px 6px 4.5px 0; }
+.big ul.l li { font-size: 9.7pt; margin-bottom: 4px; }
+.big .box h2 { font-size: 11pt; }
+.big td { font-size: 9.6pt; }
+.big .box h3 { font-size: 10pt; }
+</style></head><body><div class="topnote"><b>SCF speed-to-power timeline</b> · Sandy Creek Farms developer pack, as of December 18, 2026. Built from site data and provider records; status labels show what is in writing.</div><div class="sheet"><div class="page"><div class="hdr"><div><div class="kick">Speed-to-power timeline</div><h1>Power on site in 2029 without waiting for the grid</h1><div class="sub">Gas, engines and grid run side by side. The gas is already sized in a signed Energy Transfer capacity letter.</div></div>
+<div class="asof"><b>Developer pack · 1 of 3</b>Sandy Creek Farms, Inc.<br>As of December 18, 2026
+<div class="ci"><i></i>Mapping &amp; GIS by <b>CORRIDOR INTELLIGENCE</b></div></div></div><div class="kpis"><div class="kpi hot"><div class="v">~400,000<small> MMBtu/d</small></div><div class="l">Firm transport in a signed EOIT capacity letter, 450 psig minimum</div><div class="t">Signed letter</div></div><div class="kpi"><div class="v">~10<small> months</small></div><div class="l">Gas at the site after the transport contract is signed</div><div class="t">EOIT email, Dec 14</div></div><div class="kpi"><div class="v">2029</div><div class="l">Phase 1: ~414 MW installed, ~330 MW load</div><div class="t">Matches the letter</div></div><div class="kpi"><div class="v">~24<small> months</small></div><div class="l">Engine order to online, vs. 5+ years for large gas turbines</div><div class="t">Industry, Nov 2026</div></div><div class="kpi"><div class="v">~2.25<small> GW</small></div><div class="l">Installed at full build, ~1.4 GW IT at PUE 1.3</div><div class="t">Screening estimate</div></div><div class="kpi"><div class="v">~200<small> MW</small></div><div class="l">Grid indicated by AEP/PSO staff, second source</div><div class="t">Verbal</div></div></div><div class="gantt"><div class="g-head"><div class="g-lab"><b>Workstream</b></div><div class="g-yrs"><div>2027</div><div>2028</div><div>2029</div><div>2030</div><div>2031</div><div>2032</div></div></div><div class="g-row grp"><div class="g-lab"><b>Commercial</b><span>Month 0 = developer commits</span></div><div class="g-track"><div class="ms" style="left:6.667%"></div><div class="mslab" style="left:calc(6.667% + 11px)">Developer LOI or option, then EOIT firm transport contract (Month 0)</div></div></div><div class="g-row "><div class="g-lab"><b>EOIT hydraulics study</b><span>Named in the Dec 14 letter</span></div><div class="g-track"><div class="bar sky" style="left:4.167%;width:calc(8.333% - 2px)">Study</div><div class="after" style="left:calc(12.500% + 5px)">Facilities and contract terms set with the project company</div></div></div><div class="g-row grp"><div class="g-lab"><b>Gas to the fence</b><span>1.41 mi lateral, two 20-in lines (concept)</span></div><div class="g-track"><div class="bar sky" style="left:8.333%;width:calc(8.333% - 2px)">ROW</div><div class="bar navy" style="left:16.667%;width:calc(8.333% - 2px)">Build</div><div class="ms" style="left:25.625%"></div><div class="mslab" style="left:calc(25.625% + 11px)">Gas at the fence ~10 months after contract</div></div></div><div class="g-row "><div class="g-lab"><b>Meter station</b><span>Pad beside the plant site</span></div><div class="g-track"><div class="bar navy" style="left:12.500%;width:calc(12.500% - 2px)">Design + build</div></div></div><div class="g-row grp"><div class="g-lab"><b>On-site plant, Phase 1</b><span>Reciprocating engines</span></div><div class="g-track"><div class="bar sky" style="left:0.000%;width:calc(25.000% - 2px)">ODEQ air permit</div><div class="after" style="left:calc(25.000% + 5px)">Pre-application planned Jan 2027</div></div></div><div class="g-row "><div class="g-lab"><b>Engine orders to online</b><span>~24 months industry lead time</span></div><div class="g-track"><div class="bar " style="left:8.333%;width:calc(33.333% - 2px)">Order engines at Month 0 · install 2028–29</div></div></div><div class="g-row "><div class="g-lab"><b>Bridge power (optional)</b><span>Modular gas units once gas flows</span></div><div class="g-track"><div class="bar opt" style="left:25.000%;width:calc(16.667% - 2px)">Bridge units</div><div class="after" style="left:calc(41.667% + 5px)">Early halls, if the schedule needs it</div></div></div><div class="g-row "><div class="g-lab"><b>Phase 1 online, 2029</b><span>~414 MW installed · ~330 MW load</span></div><div class="g-track"><div class="bar neon" style="left:41.667%;width:calc(58.333% - 2px)">Phase 1 operating · ~330 MW load</div></div></div><div class="g-row grp"><div class="g-lab"><b>Phase 2, 2030</b><span>~1,050 MW installed · ~840 MW load</span></div><div class="g-track"><div class="ms" style="left:10.833%"></div><div class="mslab" style="left:calc(10.833% + 11px)">Engines vs. combined cycle decision</div><div class="bar navy" style="left:50.000%;width:calc(16.667% - 2px)">Build + commission</div><div class="bar neon" style="left:66.667%;width:calc(33.333% - 2px)">Operating</div></div></div><div class="g-row "><div class="g-lab"><b>Phase 3, 2031–2032</b><span>~2,250 MW installed · ~1.4 GW IT</span></div><div class="g-track"><div class="bar navy" style="left:58.333%;width:calc(33.333% - 2px)">Combined cycle blocks + engines</div><div class="bar neon" style="left:91.667%;width:calc(8.333% - 2px)">Full</div></div></div><div class="g-row grp"><div class="g-lab"><b>Grid, second source</b><span>REC / WFEC, AEP/PSO, OG&amp;E</span></div><div class="g-track"><div class="ms" style="left:0.208%"></div><div class="mslab" style="left:calc(0.208% + 11px)">REC + WFEC call Jan 7, 2027</div></div></div><div class="g-row "><div class="g-lab"><b>Utility study + service terms</b><span>SPP large-load path (HILL)</span></div><div class="g-track"><div class="bar sky" style="left:4.167%;width:calc(20.833% - 2px)">Study + service terms</div><div class="after" style="left:calc(25.000% + 5px)">Developer signs the service agreement</div></div></div><div class="g-row "><div class="g-lab"><b>Grid tie at Spot C</b><span>Substation, 29 ac</span></div><div class="g-track"><div class="bar " style="left:25.000%;width:calc(29.167% - 2px)">Transmission + substation build</div><div class="ms" style="left:55.417%"></div><div class="mslab" style="left:calc(55.417% + 11px)">Grid tie, Phase 2</div></div></div><div class="g-leg"><span><i style="background:#7fb4e6"></i>Studies, permits, easements</span><span><i style="background:#0f2a4d"></i>Construction</span><span><i style="background:#3b5b80"></i>Equipment lead time</span><span><i style="background:repeating-linear-gradient(135deg,#e8f0fa 0 3px,#fff 3px 6px);border:1px dashed #3b5b80"></i>Option</span><span><i style="background:#c8f56a;border:1px solid #0f2a4d"></i>Power flowing</span><span>Illustrative calendar if a developer commits by mid-2027. Durations are screening estimates.</span></div></div><div class="foot"><div class="disc">Screening estimates from public records, provider letters and provider conversations unless a status says otherwise. The Energy Transfer (EOIT) letter is a signed capacity letter, not a supply contract: EOIT contracts terms and holds capacity only once the project owner commits. Acreage is assessor acreage, subject to survey. Not an engineering study, title opinion or offer.</div>
+<div class="pgn">Confidential · Sandy Creek Farms, Inc.<br>Page 1 of 2</div></div></div></div><div class="sheet"><div class="page"><div class="hdr"><div><div class="kick">Speed-to-power timeline</div><h1>Three power paths, and what is in hand today</h1><div class="sub">Gas-fired generation leads; bridge units can start earlier; the grid adds resilience and scale.</div></div>
+<div class="asof"><b>Developer pack · 1 of 3</b>Sandy Creek Farms, Inc.<br>As of December 18, 2026
+<div class="ci"><i></i>Mapping &amp; GIS by <b>CORRIDOR INTELLIGENCE</b></div></div></div><div class="box" style="margin-top:9px"><h2>Phase by phase (screening estimates)</h2>
+<table><tr><th>Phase</th><th>Online</th><th class="n">Gas MMcf/d</th><th class="n">Installed MW</th><th class="n">Facility MW</th><th class="n">IT MW</th><th>Plant</th><th>Where on the site</th></tr><tr><td style="white-space:nowrap"><b>Phase 1</b></td><td>2029</td><td class="n">~85</td><td class="n">~414</td><td class="n">~330</td><td class="n">~254</td><td>Reciprocating engines (fast to build, modular)</td><td>First data halls on Spot A (87 ac) and the first engine blocks on Spot B (~40 ac).</td></tr><tr><td style="white-space:nowrap"><b>Phase 2</b></td><td>2030</td><td class="n">~210</td><td class="n">~1,050</td><td class="n">~840</td><td class="n">~646</td><td>More engines or the first combined cycle block, per the mid-2027 decision</td><td>Spot A built out, Spot B expanded, Spot C substation for the first grid tie.</td></tr><tr><td style="white-space:nowrap"><b>Phase 3</b></td><td>2031 to 2032</td><td class="n">~390</td><td class="n">~2,250</td><td class="n">~1,850</td><td class="n">~1,423</td><td>Hybrid: 56 engines plus 2 combined cycle units (screening configuration)</td><td>Full hub: all three Spots plus expansion into the 1,063.6 buildable acres (master plan to size).</td></tr></table>
+<div class="note" style="margin-top:4px">IT load = facility load / PUE 1.3. Gas at 1,030 Btu/cf. Phase 3 at ~390 MMcf/d is about 401,700 MMBtu/d, right at the letter's ~400,000 MMBtu/d, so growth past Phase 3 would need a larger transport request.</div></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:9px">
+<div class="box lt"><h2>1 · On-site gas generation <span class="pill p-sig">Signed letter</span></h2><ul class="l">
+<li class="ok"><b>EOIT (Energy Transfer)</b> signed a capacity letter Dec 14 for firm transport of ~400,000 MMBtu/d at a 450 psig minimum, for a data center commissioned in 2029.</li>
+<li class="ok"><b>Tap ~1.4 mi away</b> at the Bradley plants. EOIT's system moves 2.4 Bcf/d peak with two Oklahoma storage fields (24 Bcf, 605 MMcf/d withdrawal).</li>
+<li><b>Engines first:</b> modular blocks avoid the large-turbine queue. Combined cycle is added for Phases 2 and 3 if the mid-2027 decision favors it.</li>
+<li class="op"><b>Next:</b> EOIT hydraulics study, transport contract with the project company, ODEQ air permit.</li></ul></div>
+<div class="box"><h2>2 · Bridge power <span class="pill p-est">Option</span></h2><ul class="l">
+<li><b>Why:</b> once gas reaches the fence (~10 months after contract), modular gas units can energize the first halls while the main engine blocks are installed.</li>
+<li><b>Fit:</b> trailer or skid units are commonly offered from tens of MW per site, as bridge or permanent capacity.</li>
+<li class="op"><b>Status:</b> no bridge partner engaged yet. Scope, siting on the plant pad and permits to be set with the developer.</li></ul></div>
+<div class="box"><h2>3 · Grid, second source <span class="pill p-vb">Verbal</span></h2><ul class="l">
+<li><b>AEP/PSO:</b> staff said about 200 MW is likely available; management to follow up. Nothing in writing yet.</li>
+<li><b>REC + WFEC:</b> REC serves the site today at distribution scale (about 1 MW). A WFEC transmission call is set for Jan 7, 2027.</li>
+<li><b>OG&amp;E:</b> review only after an NDA; not confirmed.</li>
+<li><b>Grid nodes:</b> five mapped 138 kV nodes within 16 mi, nearest ~2.2 mi. Spot C (29 ac) holds the substation.</li>
+<li class="op"><b>SPP's large-load process</b> (HILL) targets ~90-day studies for loads paired with on-site generation.</li></ul></div></div><div class="box" style="margin-top:9px"><h2>What has to happen, in order</h2>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+<div><h3>1 · Commit</h3><div class="note" style="font-size:8pt;color:#14243b">Developer LOI or option. Transport contract with EOIT in the project company's name.</div></div>
+<div><h3>2 · Gas path</h3><div class="note" style="font-size:8pt;color:#14243b">Easements on 6 neighbor parcels (none on SCF land), then a 3 to 6 month lateral build.</div></div>
+<div><h3>3 · Permits</h3><div class="note" style="font-size:8pt;color:#14243b">ODEQ air permit for engines; adjoining-owner and county notices under HB 2992.</div></div>
+<div><h3>4 · Equipment</h3><div class="note" style="font-size:8pt;color:#14243b">Engine delivery slots reserved at Month 0; inquiries planned Jan 2027.</div></div>
+<div><h3>5 · Grid</h3><div class="note" style="font-size:8pt;color:#14243b">Written utility indication, study and service agreement, signed by the developer.</div></div></div></div><div class="foot"><div class="disc">Sources: EOIT letter to Sandy Creek Farms, Dec 14, 2026; EOIT email, Dec 14 (Phase 1 in service ~10 months); REC email, Dec 16, and WFEC invitation, Dec 17; Enverus, "Reciprocating engine backlogs hit record highs," Nov 10, 2026 (~24 months engines; 5+ years large turbines); SPP High Impact Large Load policy, accepted by FERC in Docket ER26-247. Screening estimates from public records, provider letters and provider conversations unless a status says otherwise. The Energy Transfer (EOIT) letter is a signed capacity letter, not a supply contract: EOIT contracts terms and holds capacity only once the project owner commits. Acreage is assessor acreage, subject to survey. Not an engineering study, title opinion or offer.</div>
+<div class="pgn">Confidential · Sandy Creek Farms, Inc.<br>Page 2 of 2</div></div></div></div><script>{const f=()=>{const w=Math.min(document.documentElement.clientWidth-16,1056);const k=w/1056;document.querySelectorAll('.sheet').forEach(s=>{s.style.transform=k<1?`scale(${k})`:'';s.style.marginBottom=k<1?`${-816*(1-k)+12}px`:'18px';s.style.marginLeft=k<1?'8px':'auto'})};addEventListener('resize',f);f()}</script></body></html>
