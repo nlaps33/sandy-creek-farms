@@ -25,6 +25,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .badge{display:inline-flex;align-items:center;gap:.35em;font-size:13px;font-weight:600;line-height:1.2;padding:.28em .6em;border-radius:4px;white-space:nowrap;border:1.5px solid transparent}
 .b-CW{background:var(--ok);color:#fff}
 .b-ETW{background:light-dark(#fff1dc,#3a2a10);color:var(--warn);border-color:var(--warn)}
+.b-AL{background:light-dark(#e3effb,#12263c);color:light-dark(#1d4f86,#9cc8f5);border-color:currentColor}
 .b-VP{background:var(--steel);color:var(--ink);border-color:var(--line)}
 .b-SE{background:transparent;color:var(--mute);border:1.5px dashed var(--mute)}
 .b-OVR{background:var(--alarm);color:#fff}
@@ -114,23 +115,27 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 const SITE_DATA = {
  "meta": {
   "title": "Sandy Creek Farms Data Center Hub",
-  "asOf": "2026-12-16",
-  "weekOf": "Dec 14 to 18, 2026",
+  "asOf": "2026-12-22",
+  "weekOf": "Dec 21 to 23, 2026",
   "location": "Grady County, Oklahoma (T4N-R5W, near Bradley)",
   "tagline": "Gas-first speed to power, grid-second resilience and scale",
   "pitch": "A 1,822-acre tract in Grady County, Oklahoma, positioned as a multi-phase regional data center hub. Energy Transfer's Bradley processing plants sit about 1.4 miles south of the tract, and Energy Transfer has confirmed in a signed letter (Dec 14) firm transport for about 400,000 MMBtu/day, roughly 388 MMcf/d, enough for roughly 2.25 GW of on-site generation. Power starts behind the meter on gas; grid service is added later for resilience and scale (AEP/PSO staff have indicated about 200 MW verbally; OG&E will review only after an NDA). Fiber: Pioneer has committed two separate 400G feeds, with Dobson and Spectrum also committed.",
   "disclaimer": "Figures are screening estimates from public records and provider conversations unless marked Confirmed in Writing. Acreage is assessor acreage, subject to ALTA survey. Not an engineering study, title opinion or offer.",
   "lettersDue": "2026-12-17",
-  "lettersLine": "Energy Transfer capacity letter received Dec 14: firm transport for ~400,000 MMBtu/day (~388 MMcf/d) at 450 psig minimum, for a data center commissioned in 2029. Pioneer's executed fiber letter was promised Dec 15 or 16 (not yet received). Dobson and Spectrum letters are hoped for by Thu Dec 17; the rest are pending."
+  "lettersLine": "Energy Transfer capacity letter received Dec 14: firm transport for ~400,000 MMBtu/day (~388 MMcf/d) at 450 psig minimum, for a data center commissioned in 2029. Oklahoma Natural Gas availability letter received Dec 21: gas lines in the area, no capacity stated. Pioneer's executed fiber letter is promised, not yet received. Dobson and Spectrum letters are requested; the rest are pending."
  },
  "statusDefs": {
   "CW": {
    "label": "Confirmed in Writing",
    "help": "We hold a signed letter, email or record that states it."
   },
+  "AL": {
+   "label": "Availability Letter",
+   "help": "Provider letter in hand saying it has facilities in the area; it states no volume and commits no capacity."
+  },
   "ETW": {
-   "label": "Expected This Week",
-   "help": "Written letter promised or expected by Thu Dec 17; not yet in hand."
+   "label": "Letter Requested",
+   "help": "Written letter promised or requested; not yet in hand."
   },
   "VP": {
    "label": "Verbal / Pending",
@@ -524,8 +529,8 @@ const SITE_DATA = {
    "id": "ong",
    "name": "Oklahoma Natural Gas",
    "type": "Gas",
-   "status": "VP",
-   "indicated": "Local delivery (LDC)",
+   "status": "AL",
+   "indicated": "Local delivery (LDC); gas lines in the area",
    "expected": "",
    "uw": {
     "firm": "open",
@@ -535,7 +540,8 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Replied; wants to be the local delivery provider. Pending capacity letter."
+   "publicNote": "Gas availability letter dated Dec 21, addressed to Sandy Creek Farms, Inc., or its successors and assigns: ONG has gas lines in the area. ONG will verify whether its current system is sufficient or a line extension is needed once the site plan, gas load and pressure are set. No volume, pressure or capacity commitment.",
+   "received": "2026-12-21"
   },
   {
    "id": "oneok",
@@ -629,7 +635,7 @@ const SITE_DATA = {
    "type": "Fiber",
    "status": "CW",
    "indicated": "Two separate, diverse 400G feeds",
-   "expected": "2026-12-16",
+   "expected": "",
    "received": "2026-12-08",
    "uw": {
     "firm": "open",
@@ -639,7 +645,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "In writing (email, Dec 8). Dec 15 call: two separate, diverse fiber feeds at 400G; executed capacity letter promised Dec 15 or 16, not yet received."
+   "publicNote": "In writing (email, Dec 8). Dec 15 call: two separate, diverse fiber feeds at 400G; executed capacity letter promised for mid-December, not yet received."
   },
   {
    "id": "dobson",
@@ -647,7 +653,7 @@ const SITE_DATA = {
    "type": "Fiber",
    "status": "ETW",
    "indicated": "Fiber and dark fiber ~3 mi north (SH-19)",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -656,7 +662,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Dec 7 email on services plus Dec 8 call. Letterhead capacity letter requested Dec 14 (broker add-on points sent Dec 15), hoped for by Dec 17."
+   "publicNote": "Dec 7 email on services plus Dec 8 call. Letterhead capacity letter requested Dec 14 (broker add-on points sent Dec 15), not in yet."
   },
   {
    "id": "spectrum",
@@ -664,7 +670,7 @@ const SITE_DATA = {
    "type": "Fiber",
    "status": "ETW",
    "indicated": "Additional fiber line",
-   "expected": "2026-12-17",
+   "expected": "",
    "uw": {
     "firm": "open",
     "volume": "open",
@@ -673,7 +679,7 @@ const SITE_DATA = {
     "term": "open",
     "assign": "open"
    },
-   "publicNote": "Verbal Dec 10: committed to a new fiber line to the site. Account moved to Spectrum Enterprise Dec 15; handoff call being scheduled. Letterhead letter hoped for by Dec 17."
+   "publicNote": "Verbal Dec 10: committed to a new fiber line to the site. Account moved to Spectrum Enterprise Dec 15, then to its Oklahoma team Dec 21. Letterhead letter requested, not in yet."
   },
   {
    "id": "lumen",
@@ -714,7 +720,7 @@ const SITE_DATA = {
   {
    "id": "g0",
    "name": "Written capacity letters",
-   "detail": "Energy Transfer gas (signed Dec 14), a utility power letter, and at least two fiber carriers in writing. Pioneer, Dobson and Spectrum letters expected this week; utility letters pending.",
+   "detail": "Energy Transfer gas (signed Dec 14), a utility power letter, and at least two fiber carriers in writing. Pioneer, Dobson and Spectrum letters requested, not in yet; utility letters pending.",
    "status": "ETW",
    "unlocks": "Developer LOI and funding for site work"
   },
@@ -799,12 +805,12 @@ applyOverrides();
 const SD = D.statusDefs;
 const badge = (code, extra='') => `<span class="badge b-${code}" title="${esc(SD[code]?.help||'')}">${code==='CW'?'&#10003; ':''}${esc(SD[code]?.label||code)}${extra?' · '+esc(extra):''}</span>`;
 const bmini = code => badge(code);
-const statusWords = c => ({CW:'confirmed in writing', ETW:'written letter expected this week', VP:'verbal, pending written confirmation', SE:'screening estimate'})[c];
+const statusWords = c => ({CW:'confirmed in writing', ETW:'written letter requested, not yet in hand', AL:'availability letter in hand, no capacity stated', VP:'verbal, pending written confirmation', SE:'screening estimate'})[c];
 const prov = id => D.providers.find(p => p.id === id);
 const derived = () => {
   const P = D.providers, by = t => P.filter(p => p.type === t);
   const cnt = (arr, s) => arr.filter(p => p.status === s).length;
-  return { total:P.length, cw:cnt(P,'CW'), etw:cnt(P,'ETW'), vp:cnt(P,'VP'),
+  return { total:P.length, cw:cnt(P,'CW'), etw:cnt(P,'ETW'), vp:cnt(P,'VP'), al:cnt(P,'AL'),
     fiberCW:cnt(by('Fiber'),'CW'), fiberETW:cnt(by('Fiber'),'ETW'), fiber:by('Fiber').length,
     overdue: INTERNAL ? P.filter(p => p.status!=='CW' && p._followUp && pd(p._followUp) < today()) : [] };
 };
@@ -837,7 +843,7 @@ function renderHeader(){
     [fmt(D.land.buildableAcres.value,1)+' ac', 'Buildable, outside flood and wetland', D.land.buildableAcres.status],
     ['~'+fmt(D.power.installedMw.value)+' MW', 'Installed at full build (~'+fmt(D.power.facilityMw.value)+' MW load)', D.power.installedMw.status],
     ['~442M gal/yr', 'Water supply, '+fmt(D.land.water.permitAfy.value)+' AF/yr river right', D.land.water.permitAfy.status],
-    [dv.cw+' of '+dv.total, 'Providers in writing ('+dv.etw+' expected this week)', dv.cw===dv.total?'CW':'ETW']
+    [dv.cw+' of '+dv.total, 'Capacity or service in writing ('+dv.etw+' letters requested, '+dv.al+' availability letter)', dv.cw===dv.total?'CW':'ETW']
   ];
   document.getElementById('kStrip').innerHTML = k.map(([v,l,s],i) => `<div class="rounded-md bg-[#16191c] border border-[#2a3036] p-3 flex flex-col justify-between gap-2${i===k.length-1?' sm:col-span-2':''}">
     <div><div class="disp text-[24px] font-bold leading-tight">${esc(v)}</div><div class="text-[13px] text-[#d5dbe0]">${esc(l)}</div></div><div>${bmini(s)}</div></div>`).join('');
@@ -866,7 +872,7 @@ function hubPanel(){
       <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded border border-line p-3"><div class="font-semibold">Gas</div><div class="text-[15px]">~400,000 MMBtu/day firm transport, signed Energy Transfer letter (Dec 14)</div><div class="mt-2">${badge(et.status)}</div></div>
         <div class="rounded border border-line p-3"><div class="font-semibold">Grid</div><div class="text-[15px]">${esc(D.power.gridLine)}</div><div class="mt-2">${badge('VP')}</div></div>
-        <div class="rounded border border-line p-3"><div class="font-semibold">Fiber</div><div class="text-[15px]">${dv.fiberCW} of ${dv.fiber} carriers in writing, ${dv.fiberETW} expected this week</div><div class="mt-2">${badge(dv.fiberCW>=2?'CW':(dv.fiberCW+dv.fiberETW>=2?'ETW':'VP'))}</div></div>
+        <div class="rounded border border-line p-3"><div class="font-semibold">Fiber</div><div class="text-[15px]">${dv.fiberCW} of ${dv.fiber} carriers in writing, ${dv.fiberETW} letters requested</div><div class="mt-2">${badge(dv.fiberCW>=2?'CW':(dv.fiberCW+dv.fiberETW>=2?'ETW':'VP'))}</div></div>
         <div class="rounded border border-line p-3"><div class="font-semibold">Water</div><div class="text-[15px]"><b>~442M gal/yr</b> available supply from a 1,357 AF/yr Washita River right (irrigation permit)</div><div class="mt-2">${badge(D.land.water.permitAfy.status)}</div></div>
       </div>`)}
     ${card(`<h3 class="m-0 text-[20px]">Three sited areas</h3><p class="text-mute text-[15px] mt-1">Inside ${fmt(D.land.buildableAcres.value,1)} buildable acres.</p>
@@ -907,7 +913,7 @@ function lettersPanel(){
   const pipFor = (p, it) => { const v = p.uw[it.key]; const ch = v==='written'?'&#10003;':v==='verbal'?'~':'&middot;';
     return INTERNAL && mode==='war' ? `<button class="pip ${v}" data-pip="${p.id}:${it.key}" title="${esc(it.label)}: ${v}. Click to change.">${ch}</button>` : `<span class="pip ${v}" title="${esc(it.label)}: ${v}">${ch}</span>`; };
   const overdue = p => INTERNAL && p.status!=='CW' && p._followUp && pd(p._followUp) < today();
-  return card(`${h2('Capacity letters and underwriting', `${dv.cw} of ${dv.total} providers in writing, ${dv.etw} expected this week, ${dv.vp} verbal or pending. A letter only counts when it lands; each checklist dot shows whether that term is in writing (&#10003;), said verbally (~), or still open (&middot;).`)}
+  return card(`${h2('Capacity letters and underwriting', `${dv.cw} of ${dv.total} providers in writing, ${dv.etw} letters requested, ${dv.al} availability letter (no capacity stated), ${dv.vp} verbal or pending. A letter only counts when it lands; each checklist dot shows whether that term is in writing (&#10003;), said verbally (~), or still open (&middot;).`)}
     <div class="flex flex-wrap gap-3 items-end mb-3 noprint">
       ${sel('fType', [['All','All types'],['Gas','Gas'],['Power','Power'],['Fiber','Fiber']], f.type, 'Type')}
       ${sel('fStatus', [['All','All statuses'],...Object.entries(SD).map(([k,v])=>[k,v.label])], f.status, 'Status')}
@@ -920,7 +926,7 @@ function lettersPanel(){
         <td>${esc(p.type)}</td>
         <td class="text-[15px]">${esc(p.indicated)}</td>
         <td><div class="flex flex-col gap-1 items-start">${badge(p.status)}${overdue(p)?'<span class="badge b-OVR int">Overdue since '+fd(p._followUp)+'</span>':''}</div></td>
-        <td class="text-[14px] whitespace-nowrap">${p.status==='CW'?(p.received?'Received '+fd(p.received):'Received'):p.expected?'Due by '+fd(p.expected):'No date'}
+        <td class="text-[14px] whitespace-nowrap">${p.status==='CW'||p.status==='AL'?(p.received?'Received '+fd(p.received):'Received'):p.expected?'Due by '+fd(p.expected):'No date'}
           ${INTERNAL?`<div class="int mt-1">${p.status==='CW'?`<button class="min-h-[44px] px-3 rounded border border-line text-[13px]" data-undo="${p.id}">Undo</button>`:`<button class="min-h-[44px] px-3 rounded bg-ok text-white text-[13px] font-semibold" data-confirm="${p.id}">Mark in writing</button>`}</div>`:''}</td>
         <td><div class="flex gap-1">${D.underwritingItems.map(it=>pipFor(p,it)).join('')}</div></td>
         <td class="int text-[14px] max-w-[36ch]">${INTERNAL?`<div>${esc(p._contact)}</div><div class="text-mute mt-1">Last touch ${fd(p._lastTouch)} · follow up ${fd(p._followUp)} · letter ${p._letterSent?'sent':'not sent'}</div><div class="mt-1">${esc(p._next)}</div>`:''}</td>
@@ -1010,10 +1016,10 @@ function briefText(){
     `GAS: ${et.status==='CW'?'Signed Energy Transfer capacity letter received Dec 14 (Enable Oklahoma Intrastate Transmission): firm transport for ~400,000 MMBtu/day (~388 MMcf/d) at 450 psig minimum to the site meter, for a data center commissioned in 2029; EOIT has 2.4 Bcf/d peak throughput, 2,200 mi of pipe and 24 Bcf of storage, and its gathering affiliate has ~850,000/d of area production.':'Energy Transfer has indicated '+fmt(g.mmcfd.value)+' MMcf/d firm: '+statusWords(et.status)+'.'} Full build: ${fmt(g.mmcfd.value)} MMcf/d (~${fmt(g.mmbtuDay)} MMBtu/day, ~${fmt(g.mmbtuHr)} MMBtu/hr) from the Bradley Plant 2 tap. ${g.lateral.name}: ~${g.lateral.miles} mi (${fmt(g.lateral.feet)} ft), ${g.lateral.lines}, ~$${g.lateral.cost.base}M base ($${g.lateral.cost.low}M to $${g.lateral.cost.high}M), screening estimate.`,
     `POWER: Hybrid on-site plant ~${fmt(P.installedMw.value)} MW installed, ~${fmt(P.facilityMw.value)} MW facility load, ~1.4 GW IT load at PUE ${D.basis.pue} (screening estimate). GRID (second source): ${D.power.gridLine}; nothing in writing yet.`,
     `PHASING (screening estimates): ${D.phases.map(p=>`${p.name} ${p.year}: ~${p.mmcfd} MMcf/d, ~${fmt(p.installedMw)} MW installed, ~${fmt(p.loadMw)} MW load`).join('. ')}. ${P.decision.what}: ${P.decision.when}.`,
-    `FIBER: ${dv.fiberCW} of ${dv.fiber} carriers in writing${fl('CW')?' ('+fl('CW')+')':''}; expected this week: ${fl('ETW')||'none'}; pending capacity letters: ${fl('VP')||'none'}.`,
+    `FIBER: ${dv.fiberCW} of ${dv.fiber} carriers in writing${fl('CW')?' ('+fl('CW')+')':''}; letters requested: ${fl('ETW')||'none'}; pending capacity letters: ${fl('VP')||'none'}.`,
     `WATER: Available water supply ~442 million gallons per year (~1.2M gal/day): existing Washita River water right OWRB #19980023, ${fmt(L.water.permitAfy.value)} acre-feet per year, currently permitted for irrigation. 18-ac retention pond and two frac ponds on site. Pumping capacity being verified.`,
     `SITE COST: Pad-ready with utilities at the fence ~$${D.costs.padReady.base}M base ($${D.costs.padReady.low}M to $${D.costs.padReady.high}M), screening estimate. Data halls and power plant developer-funded.`,
-    `STATUS: ${dv.cw} of ${dv.total} provider confirmations in writing; ${dv.etw} written letters expected by Thursday, ${fd(D.meta.lettersDue)}; ${dv.vp} pending. Each is marked confirmed only when it is in hand.`,
+    `STATUS: ${dv.cw} of ${dv.total} provider confirmations in writing; ${dv.etw} written letters requested; ${dv.al} availability letter (Oklahoma Natural Gas, Dec 21: gas lines in the area, capacity not stated); ${dv.vp} pending. Each is marked confirmed only when it is in hand.`,
     ``,
     D.meta.disclaimer
   ];
